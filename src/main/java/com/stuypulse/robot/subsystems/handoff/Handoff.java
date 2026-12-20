@@ -5,22 +5,32 @@
 /***************************************************************/
 package com.stuypulse.robot.subsystems.handoff;
 
-import com.stuypulse.robot.Robot;
-import com.stuypulse.robot.constants.Settings;
-import dev.doglog.DogLog;
-import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import static edu.wpi.first.units.Units.Amps;
 
-public abstract class Handoff extends SubsystemBase {
+import java.util.function.BooleanSupplier;
+
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
+
+import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
+import com.stuypulse.robot.constants.Settings;
+import com.stuypulse.robot.subsystems.handoff.HandoffIO.HandoffIOOutputs;
+import com.stuypulse.robot.util.FullSubsystem;
+
+import edu.wpi.first.math.filter.Debouncer;
+import edu.wpi.first.math.filter.Debouncer.DebounceType;
+import edu.wpi.first.units.measure.Voltage;
+
+public class Handoff extends FullSubsystem {
     private static final Handoff instance;
 
-    private HandoffState state;
-
     static {
-        if (Robot.isReal()) {
-            instance = new HandoffImpl();
-        } else {
-            instance = new HandoffSim();
+        switch (Settings.CURRENT_MODE) {
+            case REAL -> instance = new Handoff(new HandoffIOReal());
+
+            case SIM -> instance = new Handoff(new HandoffIOSim());
+
+            default -> instance = new Handoff(new HandoffIO() {});
         }
     }
 
@@ -28,8 +38,24 @@ public abstract class Handoff extends SubsystemBase {
         return instance;
     }
 
-    protected Handoff() {
+    private final HandoffIO io;
+    private final HandoffIOInputsAutoLogged inputs;
+    private final HandoffIOOutputs outputs;
+
+    @AutoLogOutput(key = "States/Handoff")
+    private HandoffState state;
+
+    private final BooleanSupplier handoffStalling;
+    private final Debouncer handoffDebouncer;
+
+    private Handoff(HandoffIO io) {
+        this.io = io;
+        this.inputs = new HandoffIOInputsAutoLogged();
+        this.outputs = new HandoffIOOutputs();
         this.state = HandoffState.IDLE;
+
+        this.handoffStalling = () -> inputs.handoffMotorInputs.statorCurrent.abs(Amps) > HandoffConstants.HandoffSettings.STALL_CURRENT;
+        this.handoffDebouncer = new Debouncer(HandoffConstants.HandoffSettings.STALL_DEBOUNCE, DebounceType.kRising);
     }
 
     public void setState(HandoffState state) {
@@ -43,11 +69,11 @@ public abstract class Handoff extends SubsystemBase {
     /** Enum representing the different possible states of the handoff. */
     public enum HandoffState {
         /** Handoff is stopped. */
-        IDLE(Settings.Handoff.IDLE_VOLTAGE),
+        IDLE(HandoffConstants.HandoffSettings.IDLE_VOLTAGE),
         /** The handoff runs forward. */
-        FORWARD(Settings.Handoff.FORWARD_VOLTAGE),
+        FORWARD(HandoffConstants.HandoffSettings.FORWARD_VOLTAGE),
         /** The handoff runs backward. */
-        REVERSE(Settings.Handoff.REVERSE_VOLTAGE);
+        REVERSE(HandoffConstants.HandoffSettings.REVERSE_VOLTAGE);
 
         /** The target voltage of the handoff motor. */
         private Voltage targetVoltage;
@@ -69,15 +95,39 @@ public abstract class Handoff extends SubsystemBase {
         }
     }
 
-    protected abstract void stopMotors();
-    protected abstract boolean handoffStalling();
+    @AutoLogOutput(key = "Handoff/isStalling")
+    public boolean handoffStalling() {
+        return handoffDebouncer.calculate(this.handoffStalling.getAsBoolean());
+    };
 
     @Override
     public void periodic() {
-        final HandoffState currentState = getState();
-        DogLog.log("Handoff/State", currentState.name());
-        DogLog.forceNt.log("States/Handoff", currentState.name());
-        DogLog.log("Handoff/Handoff Target Voltage", currentState.getTargetVoltage());
-        DogLog.forceNt.log("Handoff/Stalling", handoffStalling());
+        io.updateInputs(inputs);
+        Logger.processInputs("Handoff", inputs);
+        
+        if (!Settings.EnabledSubsystems.HANDOFF.get()) {
+            stopMotor();
+            return;
+        }
+
+        if (state == HandoffState.IDLE) {
+            stopMotor();
+        } else {
+            runVoltage(state.getTargetVoltage());
+        }
+    }
+
+    @Override
+    public void periodicAfterScheduler() {
+        io.applyOutputs(outputs);
+    }
+
+    private void runVoltage(Voltage voltage) {
+        outputs.mode = HandoffIO.HandoffIOOutputMode.VOLTAGE;
+        outputs.voltage = voltage;
+    }
+
+    private void stopMotor() {
+        outputs.mode = HandoffIO.HandoffIOOutputMode.STOP;
     }
 }

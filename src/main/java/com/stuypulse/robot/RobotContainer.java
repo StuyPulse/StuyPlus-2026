@@ -5,28 +5,34 @@
 /***************************************************************/
 package com.stuypulse.robot;
 
-import com.stuypulse.robot.commands.auton.DoNothingAuton;
-import com.stuypulse.robot.commands.auton.LBDisrupt;
-import com.stuypulse.robot.commands.auton.LBFerry;
-import com.stuypulse.robot.commands.auton.RBDisrupt;
-import com.stuypulse.robot.commands.auton.RBFerry;
-import com.stuypulse.robot.commands.auton.depot.CenterDepot;
-import com.stuypulse.robot.commands.auton.shooting.FrontHubShootPreloads;
-import com.stuypulse.robot.commands.auton.shooting.LBDumpy;
-import com.stuypulse.robot.commands.auton.shooting.RBDumpy;
+import com.stuypulse.robot.commands.auton.bline.BLineAuton;
+import com.stuypulse.robot.commands.auton.bline.CenterDepotBLine;
+import com.stuypulse.robot.commands.auton.bline.FrontHubShootBLine;
+import com.stuypulse.robot.commands.auton.bline.LBDumpyBLine;
+import com.stuypulse.robot.commands.auton.bline.OutpostOnlyBLine;
+import com.stuypulse.robot.commands.auton.bline.RBDumpyBLine;
+import com.stuypulse.robot.commands.auton.bline.TwoMeterTestBLine;
+// import com.stuypulse.robot.commands.auton.defensive.LBDisrupt;
+// import com.stuypulse.robot.commands.auton.defensive.LBFerry;
+// import com.stuypulse.robot.commands.auton.defensive.RBDisrupt;
+// import com.stuypulse.robot.commands.auton.defensive.RBFerry;
+// import com.stuypulse.robot.commands.auton.shooting.FrontHubShootPreloads;
+// import com.stuypulse.robot.commands.auton.shooting.LBDumpy;
+// import com.stuypulse.robot.commands.auton.shooting.RBDumpy;
+// import com.stuypulse.robot.commands.auton.structures.CenterDepot;
+import com.stuypulse.robot.commands.auton.test.DoNothingAuton;
+// import com.stuypulse.robot.commands.auton.test.TwoMeterTest;
 import com.stuypulse.robot.commands.compound.StopShooting;
 import com.stuypulse.robot.commands.feeder.FeederScramble;
 import com.stuypulse.robot.commands.feeder.FeederSetForward;
-import com.stuypulse.robot.commands.feeder.FeederSetReverse;
 import com.stuypulse.robot.commands.handoff.HandoffSetForward;
 import com.stuypulse.robot.commands.intake.IntakeAgitateFastOnce;
+import com.stuypulse.robot.commands.intake.IntakeSetDown;
 import com.stuypulse.robot.commands.intake.IntakeSetIdle;
 import com.stuypulse.robot.commands.intake.IntakeSetIntake;
 import com.stuypulse.robot.commands.intake.IntakeSetOuttake;
 import com.stuypulse.robot.commands.leds.LEDDefaultCommand;
-import com.stuypulse.robot.commands.shooter.ShooterAddToBonusVelocity;
 import com.stuypulse.robot.commands.shooter.ShooterFirstShotIncrease;
-import com.stuypulse.robot.commands.shooter.ShooterResetBonusVelocity;
 import com.stuypulse.robot.commands.shooter.ShooterSetFerry;
 import com.stuypulse.robot.commands.shooter.ShooterSetManual;
 import com.stuypulse.robot.commands.shooter.ShooterSetShoot;
@@ -34,6 +40,9 @@ import com.stuypulse.robot.commands.shooter.ShooterWaitForSpinUp;
 import com.stuypulse.robot.commands.swerve.SwerveDriveDrive;
 import com.stuypulse.robot.commands.swerve.SwerveDriveResetRotation;
 import com.stuypulse.robot.commands.swerve.SwerveDriveXMode;
+import com.stuypulse.robot.commands.swerve.SwerveIgnoreJoysticks;
+import com.stuypulse.robot.commands.swerve.SwerveResetPose;
+import com.stuypulse.robot.commands.swerve.SwerveUseJoysticks;
 import com.stuypulse.robot.commands.swerve.driveAligned.SwerveDriveAlignToFerryZone;
 import com.stuypulse.robot.commands.swerve.driveAligned.SwerveDriveAlignToHub;
 import com.stuypulse.robot.constants.Field;
@@ -43,9 +52,10 @@ import com.stuypulse.robot.subsystems.handoff.Handoff;
 import com.stuypulse.robot.subsystems.intake.Intake;
 import com.stuypulse.robot.subsystems.leds.LEDController;
 import com.stuypulse.robot.subsystems.shooter.Shooter;
-import com.stuypulse.robot.subsystems.swerve.CommandSwerveDrivetrain;
-import com.stuypulse.robot.subsystems.vision.LimelightVision;
-import com.stuypulse.robot.util.PathUtil.AutonConfig;
+import com.stuypulse.robot.subsystems.swerve.Swerve;
+import com.stuypulse.robot.subsystems.swerve.SwerveConstants;
+import com.stuypulse.robot.subsystems.vision.Vision;
+import com.stuypulse.robot.util.BlineUtil.BLineConfig;
 
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -53,6 +63,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
 /**
  * <h2>Robot Container Class</h2>
@@ -74,26 +85,29 @@ public class RobotContainer {
 
     private final Shooter shooter = Shooter.getInstance();
 
-    private final CommandSwerveDrivetrain swerve = CommandSwerveDrivetrain.getInstance();
+    private final Swerve swerve = Swerve.getInstance();
 
-    private final LimelightVision vision = LimelightVision.getInstance();
+    private final Vision vision = Vision.getInstance();
 
     private final LEDController leds = LEDController.getInstance();
 
     private final Handoff handoff = Handoff.getInstance();
 
     // Autons
-    private static SendableChooser<Command> autonChooser = new SendableChooser<>();
+    private static SendableChooser<BLineAuton> autonChooser = new SendableChooser<>();
 
     // Robot container
 
     /** The container for the robot. Contains subsystems, OI devices, and commands. */
     public RobotContainer() {
-        swerve.configureAutoBuilder();
+        // swerve.configureAutoBuilder(); // done in swerve constructor
         configureDefaultCommands();
         configureButtonBindings();
         configureAutons();
         SmartDashboard.putData("Field", Field.FIELD2D);
+
+        // COMMENT OUT BEFORE MATCHES
+        configureSysID();
     }
 
     /** ************ */
@@ -122,7 +136,8 @@ public class RobotContainer {
         driver.leftBumper().onFalse(new IntakeSetIntake());
 
         rightTrigger.whileTrue(
-                new WaitCommand(1.5).raceWith(new SwerveDriveAlignToHub())
+                new SwerveIgnoreJoysticks()
+                .andThen(new WaitCommand(1.5).raceWith(new SwerveDriveAlignToHub()))
                 .andThen(new SwerveDriveXMode())
                 .andThen(new ShooterSetShoot())
                 .andThen(new ShooterWaitForSpinUp().withDeadline(new FeederScramble()))
@@ -131,7 +146,7 @@ public class RobotContainer {
                         new IntakeAgitateFastOnce().repeatedly(),
                         new ShooterFirstShotIncrease())));
         rightTrigger.onFalse(
-            new StopShooting()
+            new StopShooting().alongWith(new SwerveUseJoysticks())
         );
 
         // Top Left Paddle
@@ -163,6 +178,8 @@ public class RobotContainer {
                             new FeederSetForward(),
                             new IntakeAgitateFastOnce().repeatedly(),
                             new ShooterFirstShotIncrease())));
+        // driver.a()
+        //     .whileTrue(new SwerveResetPose(Field::getManualShotPose).repeatedly());
         driver.a()
             .onFalse(
                 new StopShooting()
@@ -185,7 +202,9 @@ public class RobotContainer {
             );
 
         // Bottom Left Paddle
-        driver.x().whileTrue(new SwerveDriveXMode());
+        driver.x().onTrue(new IntakeSetDown());
+        
+        // driver.x().whileTrue(new SwerveDriveXMode());
 
         driver.povLeft().onTrue(new SwerveDriveResetRotation());
         
@@ -209,65 +228,104 @@ public class RobotContainer {
         autonChooser.addOption("Do Nothing", new DoNothingAuton());
         // SHOOT
 
-        AutonConfig centerDepot = new AutonConfig("Center Depot", CenterDepot::new,
-            "Hub to Depot",
-            "Tower shoot");
-        centerDepot.register(autonChooser);
+        // AutonConfig centerDepot = new AutonConfig("Center Depot", CenterDepot::new,
+        //     "Hub to Depot",
+        //     "Tower shoot");
+        // centerDepot.register(autonChooser);
 
-        AutonConfig frontHubShootPreloads = new AutonConfig("Front Hub Shoot Preloads", FrontHubShootPreloads::new,
-            "Front Hub Shoot Preloads"
+        // AutonConfig frontHubShootPreloads = new AutonConfig("Front Hub Shoot Preloads", FrontHubShootPreloads::new,
+        //     "Front Hub Shoot Preloads"
+        // );
+        // frontHubShootPreloads.register(autonChooser);
+
+        // AutonConfig LB_Dumpy = new AutonConfig("LB Dumpy", LBDumpy::new,
+        //     "LB to N Dumpy",
+        //     "LB Intake Dumpy",
+        //     "LB Backsweep Dumpy",
+        //     "LB Shoot Dumpy",
+        //     "LB Shoot to Depot");
+        // LB_Dumpy.register(autonChooser);
+
+        // AutonConfig RB_Dumpy = new AutonConfig("RB Dumpy", RBDumpy::new, 
+        //     "RB to N Dumpy",
+        //     "RB Intake Dumpy",
+        //     "RB Backsweep Dumpy",
+        //     "RB Shoot Dumpy"
+        // );
+        // RB_Dumpy.register(autonChooser);
+
+        // // FERRY
+        // AutonConfig LB_Ferry = new AutonConfig("LB Disrupt", LBFerry::new, 
+        //     "LB to N Ferry",
+        //     "N to LT Ferry",
+        //     "LT Hub Ferry",
+        //     "N to Depot Ferry"
+        // );
+        // LB_Ferry.register(autonChooser);
+
+        // AutonConfig RB_Ferry = new AutonConfig("LB Disrupt", RBFerry::new, 
+        //     "RB to N Ferry",
+        //     "N to RT Ferry",
+        //     "RT Hub Ferry",
+        //     "N to Outpost Ferry"
+        // );
+        // RB_Ferry.register(autonChooser);
+
+        // // DISRUPT
+        // AutonConfig LB_Disrupt = new AutonConfig("LB Disrupt", LBDisrupt::new, 
+        //     "LB to CN Disrupt",
+        //     "LN Disrupt Circle",
+        //     "LN Disrupt Circle",
+        //     "LB Disrupt Return"
+        // );
+        // LB_Disrupt.register(autonChooser);
+
+        // AutonConfig RB_Disrupt = new AutonConfig("RB Disrupt", RBDisrupt::new, 
+        //     "RB to CN Disrupt",
+        //     "RN Circle Disrupt",
+        //     "RN Circle Disrupt",
+        //     "RB Disrupt Return"
+        // );
+        // RB_Disrupt.register(autonChooser);
+
+        BLineConfig LB_DUMPY_BLINE = new BLineConfig("LB Dumpy Bline", LBDumpyBLine::new,
+        "dumpy-lb-to-nz",
+            "dumpy-lb-nz-intake",
+            "dumpy-lb-backsweep",
+            "dumpy-lb-shoot"
         );
-        frontHubShootPreloads.register(autonChooser);
+        LB_DUMPY_BLINE.register(autonChooser);
 
-        AutonConfig LB_Dumpy = new AutonConfig("LB Dumpy", LBDumpy::new,
-            "LB to N Dumpy",
-            "LB Intake Dumpy",
-            "LB Backsweep Dumpy",
-            "LB Shoot Dumpy",
-            "LB Shoot to Depot");
-        LB_Dumpy.register(autonChooser);
-
-        AutonConfig RB_Dumpy = new AutonConfig("RB Dumpy", RBDumpy::new, 
-            "RB to N Dumpy",
-            "RB Intake Dumpy",
-            "RB Backsweep Dumpy",
-            "RB Shoot Dumpy"
+        BLineConfig RB_DUMPY_BLINE = new BLineConfig("RB Dumpy Bline", RBDumpyBLine::new,
+            "dumpy-rb-to-nz",
+            "dumpy-rb-nz-intake",
+            "dumpy-rb-backsweep",
+            "dumpy-rb-shoot"
         );
-        RB_Dumpy.register(autonChooser);
+        RB_DUMPY_BLINE.register(autonChooser);
 
-        // FERRY
-        AutonConfig LB_Ferry = new AutonConfig("LB Disrupt", LBFerry::new, 
-            "LB to N Ferry",
-            "N to LT Ferry",
-            "LT Hub Ferry",
-            "N to Depot Ferry"
+        BLineConfig FRONT_HUB_SHOOT_BLINE = new BLineConfig("Front Hub Shoot Bline", FrontHubShootBLine::new,
+            "front-hub-shoot"
         );
-        LB_Ferry.register(autonChooser);
+        FRONT_HUB_SHOOT_BLINE.register(autonChooser);
 
-        AutonConfig RB_Ferry = new AutonConfig("LB Disrupt", RBFerry::new, 
-            "RB to N Ferry",
-            "N to RT Ferry",
-            "RT Hub Ferry",
-            "N to Outpost Ferry"
+        BLineConfig CENTER_DEPOT_BLINE = new BLineConfig("Center Depot Bline", CenterDepotBLine::new,
+            "hub-to-depot",
+            "tower-shoot"
         );
-        RB_Ferry.register(autonChooser);
+        CENTER_DEPOT_BLINE.register(autonChooser);
 
-        // DISRUPT
-        AutonConfig LB_Disrupt = new AutonConfig("LB Disrupt", LBDisrupt::new, 
-            "LB to CN Disrupt",
-            "LN Disrupt Circle",
-            "LN Disrupt Circle",
-            "LB Disrupt Return"
+        BLineConfig OUTPOST_ONLY_BLINE = new BLineConfig("Outpost Only Bline", OutpostOnlyBLine::new,
+            "outpost"
         );
-        LB_Disrupt.register(autonChooser);
+        OUTPOST_ONLY_BLINE.register(autonChooser);
 
-        AutonConfig RB_Disrupt = new AutonConfig("RB Disrupt", RBDisrupt::new, 
-            "RB to CN Disrupt",
-            "RN Circle Disrupt",
-            "RN Circle Disrupt",
-            "RB Disrupt Return"
+        BLineConfig TWO_METER_TEST_BLINE = new BLineConfig("Two Meter Test Bline", TwoMeterTestBLine::new,
+            "two-meter"
         );
-        RB_Disrupt.register(autonChooser);
+        TWO_METER_TEST_BLINE.register(autonChooser);
+
+        
 
         // autonChooser.addOption("SysID Module Translation Dynamic Forwards",
         // swerve.sysIdDynamic(Direction.kForward));
@@ -287,12 +345,25 @@ public class RobotContainer {
         // swerve.sysidRotationQuasiStatic(Direction.kReverse));
         SmartDashboard.putData("Autonomous", autonChooser);
     }
+    
+    public void configureSysID() {
+        autonChooser.addOption("SysID Module Translation Dynamic Forwards",
+        swerve.sysIdDynamic(Direction.kForward));
+        autonChooser.addOption("SysID Module Translation Dynamic Backwards",
+        swerve.sysIdDynamic(Direction.kReverse));
+        autonChooser.addOption("SysID Module Translation Quasi Forwards",
+        swerve.sysIdQuasistatic(Direction.kForward));
+        autonChooser.addOption("SysID Module Translation Quasi Backwards",
+        swerve.sysIdQuasistatic(Direction.kReverse));
+
+        autonChooser.addOption("Swerve FF Characterization", swerve.feedforwardCharacterization());
+    }
 
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.
      * @return The command to run in autonomous
      */
-    public Command getAutonomousCommand() {
+    public BLineAuton getAutonomousCommand() {
         return autonChooser.getSelected();
     }
 }

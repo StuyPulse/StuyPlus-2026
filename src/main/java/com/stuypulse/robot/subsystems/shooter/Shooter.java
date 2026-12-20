@@ -9,31 +9,26 @@ import static edu.wpi.first.units.Units.RPM;
 
 import java.util.function.DoubleSupplier;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.stuypulse.robot.Robot;
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
+
 import com.stuypulse.robot.constants.Settings;
+import com.stuypulse.robot.subsystems.shooter.ShooterIO.ShooterIOOutputs;
+import com.stuypulse.robot.util.FullSubsystem;
 import com.stuypulse.robot.util.shooter.InterpolationCalculator;
-import dev.doglog.DogLog;
+
 import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 
-public abstract class Shooter extends SubsystemBase {
-
+public class Shooter extends FullSubsystem {
     private static final Shooter instance;
 
-    private static AngularVelocity bonusVelocity;
-
-    private ShooterState state;
-
-    protected int gainSlot;
-
     static {
-        if (Robot.isReal()) {
-            instance = new ShooterImpl();
-        } else {
-            instance = new ShooterSim();
+        switch (Settings.CURRENT_MODE) {
+            case REAL -> instance = new Shooter(new ShooterIOReal());
+
+            case SIM -> instance = new Shooter(new ShooterIOSim());
+
+            default -> instance = new Shooter(new ShooterIO() {});
         }
     }
 
@@ -41,32 +36,36 @@ public abstract class Shooter extends SubsystemBase {
         return instance;
     }
 
-    protected Shooter() {
-        setState(ShooterState.SHOOT);
+    private final ShooterIO io;
+    private final ShooterIOInputsAutoLogged inputs;
+    private final ShooterIOOutputs outputs;
 
-        setGainSlot(0);
+    @AutoLogOutput(key = "States/Shooter")
+    private ShooterState state;
 
-        bonusVelocity = RPM.of(0);
-    }
+    private AngularVelocity bonusVelocity;
 
-    public void setState(ShooterState state) {
-        this.state = state;
+    private Shooter(ShooterIO io) {
+        this.io = io;
+        this.inputs = new ShooterIOInputsAutoLogged();
+        this.outputs = new ShooterIOOutputs();
+        this.state = ShooterState.SHOOT;
+
+        outputs.gainSlot = 0;
+
+        bonusVelocity = RPM.zero();
     }
 
     public ShooterState getState() {
         return this.state;
     }
 
-    public void setGainSlot(int slot) {
-        this.gainSlot = slot;
+    public void setState(ShooterState state) {
+        this.state = state;
     }
 
-    public void logMotor(String motorName, TalonFX motor) {
-        String stem = "Shooter/Motors/" + motorName + "/";
-        DogLog.log(stem + "MotorVoltage", motor.getMotorVoltage().getValueAsDouble());
-        DogLog.log(stem + "SupplyCurrent", motor.getSupplyCurrent().getValueAsDouble());
-        DogLog.log(stem + "StatorCurrent", motor.getStatorCurrent().getValueAsDouble());
-        DogLog.log(stem + "RPM", motor.getVelocity().getValue().in(RPM));
+    public void setGainSlot(int slot) {
+        outputs.gainSlot = slot;
     }
 
     /** Enum representing the different possible states of the shooter. */
@@ -83,7 +82,7 @@ public abstract class Shooter extends SubsystemBase {
         SHOOT(() -> InterpolationCalculator.interpolateShotInfo().targetRPM()),
         FERRY(() -> InterpolationCalculator.interpolateFerryingInfo().targetRPM()),
         /** Shooter wheels spin at a predetermined constant rate without interpolation. */
-        MANUAL_HUB(Settings.Shooter.MANUAL_HUB_RPM);
+        MANUAL_HUB(ShooterConstants.ShooterSettings.MANUAL_HUB_RPM);
 
         /** The supplier for the target RPM of the shooter in the corresponding state. */
         private DoubleSupplier RPMSupplier;
@@ -101,10 +100,20 @@ public abstract class Shooter extends SubsystemBase {
          * @return the target angular velocity of the shooter
          */
         public AngularVelocity getTargetAngularVelocity() {
-            return RPM.of(RPMSupplier.getAsDouble()).plus(bonusVelocity); // adding here allows target RPM readings to be accurate
+            return RPM.of(RPMSupplier.getAsDouble());
         }
     }
 
+    public AngularVelocity getCurrentAngularVelocity() {
+        return inputs.shooterMotorRightInputs.velocity;
+    }
+
+    @AutoLogOutput(key = "Shooter/isSpunUp")
+    public boolean shooterSpunUp() {
+        return getCurrentAngularVelocity().gte(getState().getTargetAngularVelocity().minus(ShooterConstants.ShooterSettings.SHOOTER_SPUN_UP_TOLERANCE));
+    }
+
+    //setters
     public void addToBonusVelocity(double velocity) {
         bonusVelocity = bonusVelocity.plus(RPM.of(velocity));
     }
@@ -113,26 +122,30 @@ public abstract class Shooter extends SubsystemBase {
         bonusVelocity = RPM.of(0);
     }
 
-    public abstract AngularVelocity getCurrentAngularVelocity();
-
-    protected abstract void stopMotors();
-
-    public abstract SysIdRoutine getShooterSysIdRoutine();
-
-    public abstract void setVoltageOverride(Voltage voltage);
-
-    public boolean shooterSpunUp() {
-        return getCurrentAngularVelocity().gte(getState().getTargetAngularVelocity().minus(Settings.Shooter.SHOOTER_SPUN_UP_TOLERANCE));
-    }
-
     @Override
     public void periodic() {
-        final ShooterState currentState = getState();
-        DogLog.log("Shooter/Bonus Velocity", bonusVelocity);
-        DogLog.log("Shooter/Target RPM", (int) currentState.getTargetAngularVelocity().in(RPM));
-        DogLog.log("Shooter/Current RPM", (int) getCurrentAngularVelocity().in(RPM));
-        DogLog.log("Shooter/State", currentState.name());
-        DogLog.forceNt.log("States/Shooter", currentState.name());
-        DogLog.forceNt.log("Shooter/At Target RPM", shooterSpunUp());
+        io.updateInputs(inputs);
+        Logger.processInputs("Shooter", inputs);
+
+        if (!Settings.EnabledSubsystems.SHOOTER.get()) {
+            stopMotors();
+            return;
+        } 
+
+        runVelocity(state.getTargetAngularVelocity().plus(bonusVelocity));
+    }
+    
+    @Override
+    public void periodicAfterScheduler() {
+        io.applyOutputs(outputs);
+    }
+
+    private void runVelocity(AngularVelocity velocity) {
+        outputs.mode = ShooterIO.ShooterIOOutputMode.VELOCITY;
+        outputs.targetVelocity = velocity;
+    }
+
+    private void stopMotors() {
+        outputs.mode = ShooterIO.ShooterIOOutputMode.STOP;
     }
 }

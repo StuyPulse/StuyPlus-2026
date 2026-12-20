@@ -7,23 +7,27 @@ package com.stuypulse.robot.subsystems.feeder;
 
 import static edu.wpi.first.units.Units.*;
 
-import com.stuypulse.robot.Robot;
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
+
 import com.stuypulse.robot.constants.Settings;
-import dev.doglog.DogLog;
+import com.stuypulse.robot.subsystems.feeder.FeederIO.FeederIOOutputMode;
+import com.stuypulse.robot.subsystems.feeder.FeederIO.FeederIOOutputs;
+
 import edu.wpi.first.units.measure.*;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public abstract class Feeder extends SubsystemBase {
+import com.stuypulse.robot.util.FullSubsystem;
 
+public class Feeder extends FullSubsystem {
     private static final Feeder instance;
 
-    private FeederState state;
-
     static {
-        if (Robot.isReal()) {
-            instance = new FeederImpl();
-        } else {
-            instance = new FeederSim();
+        switch (Settings.CURRENT_MODE) {
+            case REAL -> instance = new Feeder(new FeederIOReal());
+
+            case SIM -> instance = new Feeder(new FeederIOSim());
+
+            default -> instance = new Feeder(new FeederIO() {});
         }
     }
 
@@ -31,36 +35,17 @@ public abstract class Feeder extends SubsystemBase {
         return instance;
     }
 
-    /** Enum representing the different possible states of the feeder. */
-    public enum FeederState {
-        /** Feeder is stopped. */
-        IDLE(Volts.of(0.0)),
-        /** Motors run forward to feed to the shooter. */
-        FORWARD(Settings.Feeder.FORWARD_VOLTAGE),
-        /** Motors run backward to work with the intake to outtake fuel from the robot. */
-        REVERSE(Settings.Feeder.REVERSE_VOLTAGE);
+    private final FeederIO io;
+    private final FeederIOInputsAutoLogged inputs;
+    private final FeederIOOutputs outputs;
 
-        /** The target voltage of the feeder motors. */
-        private Voltage targetVoltage;
+    @AutoLogOutput(key = "States/Feeder")
+    private FeederState state;
 
-        /**
-         * Constructs a FeederState with the given target voltage.
-         * @param targetVoltage the target voltage of the feeder motors in the corresponding state.
-         */
-        private FeederState(Voltage targetVoltage) {
-            this.targetVoltage = targetVoltage;
-        }
-
-        /** 
-         * Gets the target voltage of the feeder motors in the corresponding state.
-         * @return the target voltage of the feeder motors
-         */
-        public Voltage getTargetVoltage() {
-            return this.targetVoltage;
-        }
-    }
-
-    protected Feeder() {
+    private Feeder(FeederIO io) {
+        this.io = io;
+        this.inputs = new FeederIOInputsAutoLogged();
+        this.outputs = new FeederIOOutputs();
         this.state = FeederState.IDLE;
     }
 
@@ -72,17 +57,46 @@ public abstract class Feeder extends SubsystemBase {
         return state;
     }
 
-    public abstract AngularVelocity getCurrentAngularVelocity();
+    public enum FeederState {
+        IDLE(Volts.of(0.0)),
+        FORWARD(FeederConstants.FeederSettings.FORWARD_VOLTAGE),
+        REVERSE(FeederConstants.FeederSettings.REVERSE_VOLTAGE);
 
-    protected abstract void stopMotors();
+        private final Voltage targetVoltage;
+
+        private FeederState(Voltage targetVoltage) {
+            this.targetVoltage = targetVoltage;
+        }
+
+        public Voltage getTargetVoltage() {
+            return this.targetVoltage;
+        }
+    }
 
     @Override
     public void periodic() {
-        final FeederState currentState = getState();
-        // Logging
-        DogLog.log("Feeder/Target Voltage", currentState.getTargetVoltage());
-        DogLog.log("Feeder/Current RPM", getCurrentAngularVelocity().in(RPM));
-        DogLog.log("Feeder/State", currentState.name());
-        DogLog.forceNt.log("States/Feeder", currentState.name());
+        io.updateInputs(inputs);
+        Logger.processInputs("Feeder", inputs);
+
+        if (!Settings.EnabledSubsystems.FEEDER.get()) {
+            stopMotor();
+            return;
+        }
+
+        runVoltage(state.getTargetVoltage());
+    }
+
+    @Override
+    public void periodicAfterScheduler() {
+        io.applyOutputs(outputs);
+    }
+
+    private void runVoltage(Voltage voltage) {
+        outputs.mode = FeederIOOutputMode.VOLTAGE;
+        outputs.voltage = voltage;
+    }
+
+    private void stopMotor() {
+        outputs.mode = FeederIOOutputMode.STOP;
     }
 }
