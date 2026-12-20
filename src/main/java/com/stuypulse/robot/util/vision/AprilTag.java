@@ -7,5 +7,4 @@ package com.stuypulse.robot.util.vision;
 
 import edu.wpi.first.math.geometry.Pose3d;
 
-public record AprilTag(int id, Pose3d location) {
-}
+public record AprilTag(int id, Pose3d location) {}

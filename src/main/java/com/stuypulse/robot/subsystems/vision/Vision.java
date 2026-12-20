@@ -1,26 +1,15 @@
-/************************ PROJECT TRIBECBOT *************************/
+/************************* PROJECT RON *************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
 package com.stuypulse.robot.subsystems.vision;
 
-import edu.wpi.first.wpilibj.Alert;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.Matrix;
-import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N3;
-
 import com.stuypulse.robot.commands.vision.SetPipeline;
 import com.stuypulse.robot.constants.Field;
 import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.constants.Settings.EnabledSubsystems;
 import com.stuypulse.robot.constants.Settings.VisionMode;
-
 import com.stuypulse.robot.subsystems.swerve.Swerve;
 import com.stuypulse.robot.subsystems.vision.VisionConstants.CameraData;
 import com.stuypulse.robot.subsystems.vision.VisionConstants.Cameras;
@@ -29,9 +18,15 @@ import com.stuypulse.robot.subsystems.vision.VisionIO.MegaTagMode;
 import com.stuypulse.robot.subsystems.vision.VisionIO.PoseObservationType;
 import com.stuypulse.robot.subsystems.vision.VisionIO.VisionIOOutputs;
 import com.stuypulse.robot.util.FullSubsystem;
-
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Pose3d;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
+import edu.wpi.first.wpilibj.Alert;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import java.util.EnumMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -49,10 +44,17 @@ public class Vision extends FullSubsystem {
             case REAL -> {
                 for (Cameras camera : Cameras.values()) {
                     if (Settings.VISION_MODE == VisionMode.LIMELIGHT_VISION) {
-                        cameraIOMap.put(camera, new VisionIOLimelight(camera.getName(), camera.getRobotToCamera(),swerve::getRotation));
+                        cameraIOMap.put(
+                                camera,
+                                new VisionIOLimelight(
+                                        camera.getName(),
+                                        camera.getRobotToCamera(),
+                                        swerve::getRotation));
                     } else {
                         cameraIOMap.put(
-                                camera, new VisionIOPhotonVision(camera.getName(), camera.getRobotToCamera()));
+                                camera,
+                                new VisionIOPhotonVision(
+                                        camera.getName(), camera.getRobotToCamera()));
                     }
                 }
             }
@@ -66,11 +68,10 @@ public class Vision extends FullSubsystem {
                 }
             }
 
-            // For replay mode
+                // For replay mode
             default -> {
                 for (Cameras camera : Cameras.values()) {
-                    cameraIOMap.put(camera, new VisionIO() {
-                    });
+                    cameraIOMap.put(camera, new VisionIO() {});
                 }
             }
         }
@@ -109,15 +110,16 @@ public class Vision extends FullSubsystem {
             outputs.put(camera, new VisionIOOutputs());
             disconnectedAlerts.put(
                     camera,
-                    new Alert("Vision camera " + camera.getName() + " is disconnected.", Alert.AlertType.kWarning));
+                    new Alert(
+                            "Vision camera " + camera.getName() + " is disconnected.",
+                            Alert.AlertType.kWarning));
         }
     }
 
     /**
-     * Returns the X angle to the best target, which can be used for simple servoing
-     * with vision.
+     * Returns the X angle to the best target, which can be used for simple servoing with vision.
      *
-     * @param cameraIndex The index of the camera to use.
+     * @param camera The camera to use
      */
     public Rotation2d getTargetX(Cameras camera) {
         return inputs.get(camera).latestTargetObservation.tx();
@@ -137,7 +139,6 @@ public class Vision extends FullSubsystem {
 
     public void disable() {
         EnabledSubsystems.VISION.set(false);
-        
     }
 
     public void setMegaTagMode(MegaTagMode mode) {
@@ -199,17 +200,23 @@ public class Vision extends FullSubsystem {
             for (var observation : currentInputs.poseObservations) {
                 maxTagCount = Math.max(maxTagCount, observation.tagCount());
                 // Check whether to reject pose
-                boolean rejectPose = observation.tagCount() == 0 // Must have at least one tag
-                        || (observation.tagCount() == 1
-                                && observation.ambiguity() > VisionSettings.MAX_AMBIGUITY) // Cannot be high ambiguity
-                        || Math.abs(observation.pose().getZ()) > VisionSettings.MAX_Z_ERROR // Must have realistic Z
-                                                                                            // coordinate
+                boolean rejectPose =
+                        observation.tagCount() == 0 // Must have at least one tag
+                                || (observation.tagCount() == 1
+                                        && observation.ambiguity()
+                                                > VisionSettings
+                                                        .MAX_AMBIGUITY) // Cannot be high ambiguity
+                                || Math.abs(observation.pose().getZ())
+                                        > VisionSettings.MAX_Z_ERROR // Must have realistic Z
+                                // coordinate
 
-                        // Must be within the field boundaries
-                        || observation.pose().getX() < 0.0
-                        || observation.pose().getX() > Field.APRIL_TAG_LAYOUT.getFieldLength()
-                        || observation.pose().getY() < 0.0
-                        || observation.pose().getY() > Field.APRIL_TAG_LAYOUT.getFieldWidth();
+                                // Must be within the field boundaries
+                                || observation.pose().getX() < 0.0
+                                || observation.pose().getX()
+                                        > Field.APRIL_TAG_LAYOUT.getFieldLength()
+                                || observation.pose().getY() < 0.0
+                                || observation.pose().getY()
+                                        > Field.APRIL_TAG_LAYOUT.getFieldWidth();
 
                 // Add pose to log
                 robotPoses.add(observation.pose());
@@ -225,7 +232,8 @@ public class Vision extends FullSubsystem {
                 }
 
                 // Calculate standard deviations
-                double stdDevFactor = Math.pow(observation.averageTagDistance(), 2.0) / observation.tagCount();
+                double stdDevFactor =
+                        Math.pow(observation.averageTagDistance(), 2.0) / observation.tagCount();
                 double linearStdDev = VisionSettings.LINEAR_STD_DEV_BASELINE * stdDevFactor;
                 double angularStdDev = VisionSettings.ANGULAR_STD_DEV_BASELINE * stdDevFactor;
                 if (observation.type() == PoseObservationType.MEGATAG_2) {
@@ -265,7 +273,8 @@ public class Vision extends FullSubsystem {
         Logger.recordOutput(
                 "Vision/Summary/TagPoses", allTagPoses.toArray(new Pose3d[allTagPoses.size()]));
         Logger.recordOutput(
-                "Vision/Summary/RobotPoses", allRobotPoses.toArray(new Pose3d[allRobotPoses.size()]));
+                "Vision/Summary/RobotPoses",
+                allRobotPoses.toArray(new Pose3d[allRobotPoses.size()]));
         Logger.recordOutput(
                 "Vision/Summary/RobotPosesAccepted",
                 allRobotPosesAccepted.toArray(new Pose3d[allRobotPosesAccepted.size()]));
@@ -282,7 +291,8 @@ public class Vision extends FullSubsystem {
 
             Logger.recordOutput(
                     "Vision/" + entry.getKey().name() + "/MegaTagMode", currentOutputs.megaTagMode);
-            Logger.recordOutput("Vision/" + entry.getKey().name() + "/Pipeline", currentOutputs.pipeline);
+            Logger.recordOutput(
+                    "Vision/" + entry.getKey().name() + "/Pipeline", currentOutputs.pipeline);
             currentIO.applyOutputs(currentOutputs);
         }
 

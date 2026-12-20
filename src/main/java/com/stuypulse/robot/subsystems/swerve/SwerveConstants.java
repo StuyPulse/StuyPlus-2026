@@ -1,14 +1,18 @@
+/************************* PROJECT RON *************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
+/* Use of this source code is governed by an MIT-style license */
+/* that can be found in the repository LICENSE file.           */
+/***************************************************************/
 package com.stuypulse.robot.subsystems.swerve;
 
 import static edu.wpi.first.units.Units.*;
-import edu.wpi.first.units.measure.*;
-import edu.wpi.first.math.util.Units;
 
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.path.PathConstraints;
-
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.util.Units;
+import edu.wpi.first.units.measure.*;
 
 public interface SwerveConstants {
     public interface SwerveSettings {
@@ -28,8 +32,12 @@ public interface SwerveConstants {
 
             double MAX_ANGULAR_ACCEL_RAD_PER_S = Units.degreesToRadians(900.0);
 
-            PathConstraints DEFAULT_CONSTRAINTS = new PathConstraints(MAX_VELOCITY_M_PER_S, MAX_ACCEL_M_PER_S_SQUARED,
-                    MAX_ANGULAR_VEL_RAD_PER_S, MAX_ANGULAR_ACCEL_RAD_PER_S);
+            PathConstraints DEFAULT_CONSTRAINTS =
+                    new PathConstraints(
+                            MAX_VELOCITY_M_PER_S,
+                            MAX_ACCEL_M_PER_S_SQUARED,
+                            MAX_ANGULAR_VEL_RAD_PER_S,
+                            MAX_ANGULAR_ACCEL_RAD_PER_S);
         }
 
         public interface Alignment {
@@ -53,7 +61,8 @@ public interface SwerveConstants {
 
                 Rotation2d THETA_TOLERANCE = Rotation2d.fromDegrees(5);
 
-                Pose2d POSE_TOLERANCE = new Pose2d(X_TOLERANCE.in(Meters), Y_TOLERANCE.in(Meters), THETA_TOLERANCE);
+                Pose2d POSE_TOLERANCE =
+                        new Pose2d(X_TOLERANCE.in(Meters), Y_TOLERANCE.in(Meters), THETA_TOLERANCE);
 
                 LinearVelocity MAX_VELOCITY_WHEN_ALIGNED = MetersPerSecond.of(0.15);
 
@@ -69,6 +78,7 @@ public interface SwerveConstants {
             }
         }
     }
+
     public interface SwerveGains {
 
         public interface Drive {

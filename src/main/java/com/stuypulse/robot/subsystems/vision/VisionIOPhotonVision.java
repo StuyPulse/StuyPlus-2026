@@ -1,16 +1,14 @@
-/************************ PROJECT TRIBECBOT *************************/
+/************************* PROJECT RON *************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
 package com.stuypulse.robot.subsystems.vision;
 
+import com.stuypulse.robot.constants.Field;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform3d;
-
-import com.stuypulse.robot.constants.Field;
-
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -25,8 +23,8 @@ public class VisionIOPhotonVision implements VisionIO {
     /**
      * Creates a new VisionIOPhotonVision.
      *
-     * @param name             The configured name of the camera.
-     * @param rotationSupplier The 3D position of the camera relative to the robot.
+     * @param name The configured name of the camera.
+     * @param robotToCamera The 3D position of the camera relative to the robot.
      */
     public VisionIOPhotonVision(String name, Transform3d robotToCamera) {
         camera = new PhotonCamera(name);
@@ -45,11 +43,13 @@ public class VisionIOPhotonVision implements VisionIO {
         for (var result : camera.getAllUnreadResults()) {
             // Update latest target observation
             if (result.hasTargets()) {
-                inputs.latestTargetObservation = new TargetObservation(
-                        Rotation2d.fromDegrees(result.getBestTarget().getYaw()),
-                        Rotation2d.fromDegrees(result.getBestTarget().getPitch()));
+                inputs.latestTargetObservation =
+                        new TargetObservation(
+                                Rotation2d.fromDegrees(result.getBestTarget().getYaw()),
+                                Rotation2d.fromDegrees(result.getBestTarget().getPitch()));
             } else {
-                inputs.latestTargetObservation = new TargetObservation(new Rotation2d(), new Rotation2d());
+                inputs.latestTargetObservation =
+                        new TargetObservation(new Rotation2d(), new Rotation2d());
             }
 
             // Add pose observation
@@ -59,7 +59,8 @@ public class VisionIOPhotonVision implements VisionIO {
                 // Calculate robot pose
                 Transform3d fieldToCamera = multitagResult.estimatedPose.best;
                 Transform3d fieldToRobot = fieldToCamera.plus(robotToCamera.inverse());
-                Pose3d robotPose = new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
+                Pose3d robotPose =
+                        new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
 
                 // Calculate average tag distance
                 double totalTagDistance = 0.0;
@@ -86,12 +87,14 @@ public class VisionIOPhotonVision implements VisionIO {
                 // Calculate robot pose
                 var tagPose = Field.APRIL_TAG_LAYOUT.getTagPose(target.fiducialId);
                 if (tagPose.isPresent()) {
-                    Transform3d fieldToTarget = new Transform3d(tagPose.get().getTranslation(),
-                            tagPose.get().getRotation());
+                    Transform3d fieldToTarget =
+                            new Transform3d(
+                                    tagPose.get().getTranslation(), tagPose.get().getRotation());
                     Transform3d cameraToTarget = target.bestCameraToTarget;
                     Transform3d fieldToCamera = fieldToTarget.plus(cameraToTarget.inverse());
                     Transform3d fieldToRobot = fieldToCamera.plus(robotToCamera.inverse());
-                    Pose3d robotPose = new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
+                    Pose3d robotPose =
+                            new Pose3d(fieldToRobot.getTranslation(), fieldToRobot.getRotation());
 
                     // Add tag ID
                     tagIds.add((short) target.fiducialId);
@@ -103,7 +106,9 @@ public class VisionIOPhotonVision implements VisionIO {
                                     robotPose, // 3D pose estimate
                                     target.poseAmbiguity, // Ambiguity
                                     1, // Tag count
-                                    cameraToTarget.getTranslation().getNorm(), // Average tag distance
+                                    cameraToTarget
+                                            .getTranslation()
+                                            .getNorm(), // Average tag distance
                                     PoseObservationType.PHOTONVISION)); // Observation type
                 }
             }

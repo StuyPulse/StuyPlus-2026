@@ -11,20 +11,23 @@ import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.util.simulation.RobotVisualizer;
 import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
 import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
-
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 
 public class FeederIOSim extends FeederIOBase {
-    private static final SystemSim<DCMotorSim> sim = SystemSim.of(new DCMotorSim(
-            LinearSystemId.createDCMotorSystem(
-                DCMotor.getKrakenX60Foc(2),
-                FeederConstants.FeederSettings.J.in(KilogramSquareMeters),
-                FeederConstants.FeederSettings.GEAR_RATIO),
-            DCMotor.getKrakenX60Foc(2)));
+    private static final SystemSim<DCMotorSim> sim =
+            SystemSim.of(
+                    new DCMotorSim(
+                            LinearSystemId.createDCMotorSystem(
+                                    DCMotor.getKrakenX60Foc(2),
+                                    FeederConstants.FeederSettings.J.in(KilogramSquareMeters),
+                                    FeederConstants.FeederSettings.GEAR_RATIO),
+                            DCMotor.getKrakenX60Foc(2)));
+
     private static TalonFXSimulation getFeederMotor(int id) {
-        final TalonFXSimulation motor = new TalonFXSimulation(id, FeederConstants.FeederSettings.GEAR_RATIO, sim);
+        final TalonFXSimulation motor =
+                new TalonFXSimulation(id, FeederConstants.FeederSettings.GEAR_RATIO, sim);
         return motor;
     }
 

@@ -5,6 +5,8 @@
 /***************************************************************/
 package com.stuypulse.robot.subsystems.intake;
 
+import static edu.wpi.first.units.Units.*;
+
 import com.stuypulse.robot.commands.intake.IntakeSeedPivotDeployed;
 import com.stuypulse.robot.commands.intake.IntakeSeedPivotNinety;
 import com.stuypulse.robot.commands.intake.IntakeSeedPivotStowed;
@@ -13,18 +15,12 @@ import com.stuypulse.robot.subsystems.intake.IntakeIO.IntakeIOOutputs;
 import com.stuypulse.robot.subsystems.intake.IntakeIO.IntakeIOPivotOutputMode;
 import com.stuypulse.robot.subsystems.intake.IntakeIO.IntakeIORollerOutputMode;
 import com.stuypulse.robot.util.FullSubsystem;
-
+import edu.wpi.first.math.filter.Debouncer;
+import edu.wpi.first.units.measure.*;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import java.util.function.BooleanSupplier;
-
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
-
-import edu.wpi.first.math.filter.Debouncer;
-
-import static edu.wpi.first.units.Units.*;
-import edu.wpi.first.units.measure.*;
-
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class Intake extends FullSubsystem {
     private static final Intake instance;
@@ -71,14 +67,29 @@ public class Intake extends FullSubsystem {
         this.outputs = new IntakeIOOutputs();
         this.state = IntakeState.IDLE;
 
-        this.leftRollerStalling = () -> inputs.leftRollerMotorInputs.statorCurrent.gt(IntakeConstants.IntakeSettings.Roller.STALL_CURRENT);
-        this.rightRollerStalling = () -> inputs.rightRollerMotorInputs.statorCurrent.gt(IntakeConstants.IntakeSettings.Roller.STALL_CURRENT);
-        this.pivotStalling = () -> inputs.pivotMotorInputs.statorCurrent.gt(IntakeConstants.IntakeSettings.Pivot.STALL_CURRENT);
+        this.leftRollerStalling =
+                () ->
+                        inputs.leftRollerMotorInputs.statorCurrent.gt(
+                                IntakeConstants.IntakeSettings.Roller.STALL_CURRENT);
+        this.rightRollerStalling =
+                () ->
+                        inputs.rightRollerMotorInputs.statorCurrent.gt(
+                                IntakeConstants.IntakeSettings.Roller.STALL_CURRENT);
+        this.pivotStalling =
+                () ->
+                        inputs.pivotMotorInputs.statorCurrent.gt(
+                                IntakeConstants.IntakeSettings.Pivot.STALL_CURRENT);
 
-        this.leftRollerDebouncer = new Debouncer(IntakeConstants.IntakeSettings.Roller.STALL_DEBOUNCE_SEC.in(Seconds), Debouncer.DebounceType.kBoth);
-        this.rightRollerDebouncer = new Debouncer(IntakeConstants.IntakeSettings.Roller.STALL_DEBOUNCE_SEC.in(Seconds), Debouncer.DebounceType.kBoth);
+        this.leftRollerDebouncer =
+                new Debouncer(
+                        IntakeConstants.IntakeSettings.Roller.STALL_DEBOUNCE_SEC.in(Seconds),
+                        Debouncer.DebounceType.kBoth);
+        this.rightRollerDebouncer =
+                new Debouncer(
+                        IntakeConstants.IntakeSettings.Roller.STALL_DEBOUNCE_SEC.in(Seconds),
+                        Debouncer.DebounceType.kBoth);
     }
-    
+
     public void resetLoadCounter() {
         this.loadCounter = 0;
     }
@@ -98,30 +109,32 @@ public class Intake extends FullSubsystem {
 
     /** Enum representing the different possible states of the intake. */
     public enum IntakeState {
-
-        AGITATE_DOWN(IntakeConstants.IntakeSettings.Pivot.AGITATE_DOWN_ANGLE, IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),
+        AGITATE_DOWN(
+                IntakeConstants.IntakeSettings.Pivot.AGITATE_DOWN_ANGLE,
+                IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),
         /** The intake is stowed and rollers are off. */
         IDLE(IntakeConstants.IntakeSettings.Pivot.STOW_ANGLE, 0),
         /** The intake is deployed but rollers are off. */
         DOWN(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE, 0),
         /** The intake is deployed and rollers are running to take in gamepieces. */
-        INTAKE(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE, IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),
+        INTAKE(
+                IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE,
+                IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),
+        /** The intake is deployed and rollers are running in reverse to expel gamepieces. */
+        OUTTAKE(
+                IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE,
+                IntakeConstants.IntakeSettings.Roller.OUTTAKE_DUTY_CYCLE),
         /**
-         * The intake is deployed and rollers are running in reverse to expel
-         * gamepieces.
-         */
-        OUTTAKE(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE, IntakeConstants.IntakeSettings.Roller.OUTTAKE_DUTY_CYCLE),
-        /**
-         * The intake is brought up repeatedly to an angle between stowed and deployed
-         * to dislodge
+         * The intake is brought up repeatedly to an angle between stowed and deployed to dislodge
          * gamepieces. Rollers do not run.
          */
-        AGITATE(IntakeConstants.IntakeSettings.Pivot.AGITATE_UP_ANGLE, IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),
-        
+        AGITATE(
+                IntakeConstants.IntakeSettings.Pivot.AGITATE_UP_ANGLE,
+                IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),
+
         /**
-         * The intake is brought up once to an angle between stowed and deployed to
-         * dislodge gamepieces.
-         * Rollers do not run.
+         * The intake is brought up once to an angle between stowed and deployed to dislodge
+         * gamepieces. Rollers do not run.
          */
         DIGEST(IntakeConstants.IntakeSettings.Pivot.DIGEST_ANGLE, 0),
         /** The intake is pushed against the bumpers to re-zero the pivot. */
@@ -136,9 +149,9 @@ public class Intake extends FullSubsystem {
         /**
          * Constructs an IntakeState with its target values.
          *
-         * @param targetAngle     In any unit, the target position of the intake pivot
-         * @param targetDutyCycle In any unit, the target percentage of voltage of the
-         *                        intake rollers
+         * @param targetAngle In any unit, the target position of the intake pivot
+         * @param targetDutyCycle In any unit, the target percentage of voltage of the intake
+         *     rollers
          */
         private IntakeState(Angle targetAngle, double targetDutyCycle) {
             this.targetAngle = targetAngle;
@@ -185,15 +198,16 @@ public class Intake extends FullSubsystem {
 
     @AutoLogOutput(key = "Intake/Pivot/At Target Angle")
     public boolean atTargetAngle() {
-        return inputs.pivotMotorInputs.position.minus(getState().getTargetAngle())
-                .abs(Rotations) < IntakeConstants.IntakeSettings.Pivot.ANGLE_TOLERANCE.in(Rotations);
+        return inputs.pivotMotorInputs.position.minus(getState().getTargetAngle()).abs(Rotations)
+                < IntakeConstants.IntakeSettings.Pivot.ANGLE_TOLERANCE.in(Rotations);
     }
 
     @AutoLogOutput(key = "Intake/Pivot/Past Pushdown Threshold")
     public boolean isPivotAboveThreshold() {
-        return inputs.pivotMotorInputs.position.gt(IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_THRESHOLD);
+        return inputs.pivotMotorInputs.position.gt(
+                IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_THRESHOLD);
     }
-  
+
     private void runPivotPosition(Angle position, int gainsSlot) {
         outputs.pivot.outputMode = IntakeIOPivotOutputMode.POSITION;
         outputs.pivot.position = position;
@@ -204,10 +218,10 @@ public class Intake extends FullSubsystem {
         outputs.pivot.outputMode = IntakeIOPivotOutputMode.VOLTAGE;
         outputs.pivot.pushdown = current;
     }
-    
+
     private void runPivotHoming(Voltage voltage) {
         outputs.pivot.outputMode = IntakeIOPivotOutputMode.TORQUE_CURRENT;
-        outputs.pivot.homing = voltage; 
+        outputs.pivot.homing = voltage;
     }
 
     private void runRollerDutyCycle(double dutyCycle) {
@@ -228,7 +242,7 @@ public class Intake extends FullSubsystem {
     public void periodic() {
         io.updateInputs(inputs);
         Logger.processInputs("Intake", inputs);
-    
+
         if (!Settings.EnabledSubsystems.INTAKE.get()) {
             stopAllMotors();
             return;
@@ -248,8 +262,10 @@ public class Intake extends FullSubsystem {
         }
 
         switch (state) {
-            case INTAKE, OUTTAKE, DOWN -> runPivotPushdown(Amps.of(IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_CURRENT.get()));
-            case HOMING_DOWN -> runPivotHoming(IntakeConstants.IntakeSettings.Pivot.HOMING_DOWN_VOLTAGE);
+            case INTAKE, OUTTAKE, DOWN -> runPivotPushdown(
+                    Amps.of(IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_CURRENT.get()));
+            case HOMING_DOWN -> runPivotHoming(
+                    IntakeConstants.IntakeSettings.Pivot.HOMING_DOWN_VOLTAGE);
             case AGITATE, AGITATE_DOWN -> runPivotPosition(state.getTargetAngle(), 1);
             default -> runPivotPosition(state.getTargetAngle(), 0);
         }

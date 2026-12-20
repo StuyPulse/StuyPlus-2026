@@ -1,3 +1,8 @@
+/************************* PROJECT RON *************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
+/* Use of this source code is governed by an MIT-style license */
+/* that can be found in the repository LICENSE file.           */
+/***************************************************************/
 package com.stuypulse.robot.util.logged.LoggedTalonFX;
 
 import static edu.wpi.first.units.Units.*;
@@ -47,7 +52,8 @@ public class TalonFXInputs implements LoggableInputs, Cloneable {
     /**
      * Records additional StatusSignals to be logged.
      *
-     * @param signals The signals to log.
+     * @param name The name of the signal to log.
+     * @param value The value of the signal to log.
      */
     void recordAdditionalSignal(String name, Object value) {
         this.additionalSignalValues.put(name, value);

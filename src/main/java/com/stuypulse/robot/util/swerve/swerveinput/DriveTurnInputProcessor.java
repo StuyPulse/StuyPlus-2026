@@ -5,35 +5,41 @@
 /***************************************************************/
 package com.stuypulse.robot.util.swerve.swerveinput;
 
-import com.stuypulse.robot.constants.Settings;
+import static edu.wpi.first.units.Units.*;
 
+import com.stuypulse.robot.constants.Settings;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.filter.LinearFilter;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
-import static edu.wpi.first.units.Units.*;
-
 /**
+ *
+ *
  * <h2>DriveTurnInputProcessor</h2>
- * <p>Class for processing driver turn input for the drivetrain. It's intended to replace StuyLib's IStream 
- * and Filters and use pure WPILib and Java.</p>
- * <p>This will be used to be as close as the original StuyLib implementation as possible</p>
- * 
- * It will be used for
+ *
+ * <p>Class for processing driver turn input for the drivetrain. It's intended to replace StuyLib's
+ * IStream and Filters and use pure WPILib and Java.
+ *
+ * <p>This will be used to be as close as the original StuyLib implementation as possible It will be
+ * used for
+ *
  * <ul>
- *   <li>Applying deadbands</li>
- *   <li>Applying power curves</li>
- *   <li>Applying max angular velocity</li>
- *   <li>Applying a low pass filter</li>
+ *   <li>Applying deadbands
+ *   <li>Applying power curves
+ *   <li>Applying max angular velocity
+ *   <li>Applying a low pass filter
  * </ul>
- * 
- * <p>To use within a command, create an instance of this class and call the {@link #update()} method in the {@link edu.wpi.first.wpilibj2.command.Command#execute()} method of the command.</p>
- * <p>To get the processed speed, call the {@link #get()} method.</p>
+ *
+ * <p>To use within a command, create an instance of this class and call the {@link #update()}
+ * method in the {@link edu.wpi.first.wpilibj2.command.Command#execute()} method of the command.
+ *
+ * <p>To get the processed speed, call the {@link #get()} method.
  */
 public class DriveTurnInputProcessor {
     private final CommandXboxController controller;
     private final double deadband;
     private final double power;
+
     /** The max angular velocity in radians per second */
     private final double maxAngularVelocity;
 
@@ -43,15 +49,25 @@ public class DriveTurnInputProcessor {
     private double processedAngularVelocity;
 
     /**
+     *
+     *
      * <h4>Constructor for the DriveInputProcessor</h4>
-     * <p>Creates a new DriveInputProcessor with the specified parameters processes the input periodically.</p>
+     *
+     * <p>Creates a new DriveInputProcessor with the specified parameters processes the input
+     * periodically.
+     *
      * @param controller The CommandXboxController to get driver input from
      * @param deadband The deadband to apply to the input (0-1)
      * @param power The power to apply to the input
      * @param maxAngularVelocity The maximum angular velocity to scale the input to (radians/s)
      * @param rc The time constant for the low pass filter (seconds)
      */
-    public DriveTurnInputProcessor(CommandXboxController controller, double deadband, double power, double maxAngularVelocity, double rc) {
+    public DriveTurnInputProcessor(
+            CommandXboxController controller,
+            double deadband,
+            double power,
+            double maxAngularVelocity,
+            double rc) {
         this.controller = controller;
         this.deadband = deadband;
         this.power = power;
@@ -63,7 +79,9 @@ public class DriveTurnInputProcessor {
     }
 
     /**
-     * Read the raw joystick axis value for the right X axis and store it in {@link #processedAngularVelocity}
+     * Read the raw joystick axis value for the right X axis and store it in {@link
+     * #processedAngularVelocity}
+     *
      * @return This instance of the class
      */
     private DriveTurnInputProcessor getRightX() {
@@ -73,24 +91,30 @@ public class DriveTurnInputProcessor {
 
     /**
      * Applies a deadband to the current {@link #processedAngularVelocity} value.
+     *
      * @return This instance of the class
      */
     private DriveTurnInputProcessor applyDeadband() {
-        this.processedAngularVelocity = MathUtil.applyDeadband(this.processedAngularVelocity, deadband);
+        this.processedAngularVelocity =
+                MathUtil.applyDeadband(this.processedAngularVelocity, deadband);
         return this;
     }
 
     /**
      * Apply a power curve to the current {@link #processedAngularVelocity} value.
+     *
      * @return This instance of the class
      */
     private DriveTurnInputProcessor applyPowerCurve() {
-        this.processedAngularVelocity = Math.pow(Math.abs(this.processedAngularVelocity), power) * Math.signum(this.processedAngularVelocity);
+        this.processedAngularVelocity =
+                Math.pow(Math.abs(this.processedAngularVelocity), power)
+                        * Math.signum(this.processedAngularVelocity);
         return this;
     }
 
     /**
      * Scale the {@link #processedAngularVelocity} value to the robot's maximum velocity.
+     *
      * @return This instance of the class
      */
     private DriveTurnInputProcessor applyScalingToMaxAngularVelocity() {
@@ -99,10 +123,9 @@ public class DriveTurnInputProcessor {
     }
 
     /**
-     * Applies a low pass filter to {@link #processedAngularVelocity} using
-     * a {@link edu.wpi.first.math.filter.LinearFilter}.
-     * This smooths out the input and reduces noise.
-     * 
+     * Applies a low pass filter to {@link #processedAngularVelocity} using a {@link
+     * edu.wpi.first.math.filter.LinearFilter}. This smooths out the input and reduces noise.
+     *
      * @return This instance of the class
      */
     private DriveTurnInputProcessor applyLowPassFilter() {
@@ -111,20 +134,21 @@ public class DriveTurnInputProcessor {
     }
 
     /**
-     * Update method that processes all filters and updates the filtered angular velocity.
-     * This should be called within the {@link edu.wpi.first.wpilibj2.command.Command#execute()} 
-     * method of the command using this DriveTurnInputProcessor.
+     * Update method that processes all filters and updates the filtered angular velocity. This
+     * should be called within the {@link edu.wpi.first.wpilibj2.command.Command#execute()} method
+     * of the command using this DriveTurnInputProcessor.
      */
     public void update() {
         getRightX()
-            .applyDeadband()
-            .applyPowerCurve()
-            .applyScalingToMaxAngularVelocity()
-            .applyLowPassFilter();
+                .applyDeadband()
+                .applyPowerCurve()
+                .applyScalingToMaxAngularVelocity()
+                .applyLowPassFilter();
     }
 
     /**
      * Get the processed angular velocity
+     *
      * @return The processed angular velocity
      */
     public double get() {

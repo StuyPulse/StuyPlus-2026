@@ -42,7 +42,10 @@ public class TranslationMotionProfile {
     }
 
     public TranslationMotionProfile(
-            Number velLimit, Number accelLimit, Translation2d startingTranslation, Translation2d startingVelocity) {
+            Number velLimit,
+            Number accelLimit,
+            Translation2d startingTranslation,
+            Translation2d startingVelocity) {
         this(velLimit, accelLimit, startingTranslation, startingVelocity, kDefaultSteps);
     }
 

@@ -1,13 +1,13 @@
-/************************ PROJECT TRIBECBOT ***********************/
+/************************* PROJECT RON *************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
 package com.stuypulse.robot.util;
 
+import com.stuypulse.robot.commands.auton.bline.BLineAuton;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
-
 import frc.robot.lib.BLine.Path;
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
@@ -20,11 +20,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
-import com.stuypulse.robot.commands.auton.bline.BLineAuton;
-
 public class BlineUtil {
 
-    public static final java.io.File PATHS_DIR = Paths.get("").toAbsolutePath().resolve("src/main/deploy/bline/autos").toFile();
+    public static final java.io.File PATHS_DIR =
+            Paths.get("").toAbsolutePath().resolve("src/main/deploy/bline/autos").toFile();
 
     public static class BLineConfig {
 
@@ -35,11 +34,10 @@ public class BlineUtil {
         private final Optional<Double> waitTimeTwo;
 
         public BLineConfig(
-                String name, 
-                Function<Path[], 
-                BLineAuton> auton, 
-                double waitTimeOne, 
-                double waitTimeTwo, 
+                String name,
+                Function<Path[], BLineAuton> auton,
+                double waitTimeOne,
+                double waitTimeTwo,
                 String... paths) {
             this.name = name;
             this.auton = auton;
@@ -52,10 +50,12 @@ public class BlineUtil {
                     new Path(path);
                 } catch (Exception e) {
                     DriverStation.reportError(
-                        "BLine path \"" + path + "\" not found. Did you mean \""
-                            + BlineUtil.findClosestMatch(BlineUtil.getPathFileNames(), path) + "\"?",
-                        false);
-                    
+                            "BLine path \""
+                                    + path
+                                    + "\" not found. Did you mean \""
+                                    + BlineUtil.findClosestMatch(BlineUtil.getPathFileNames(), path)
+                                    + "\"?",
+                            false);
                 }
             }
         }
@@ -65,7 +65,7 @@ public class BlineUtil {
         }
 
         private BLineAuton buildBLineAuton() {
-            return auton.apply(loadPaths(paths));   // pass names straight through, no pre-loading
+            return auton.apply(loadPaths(paths)); // pass names straight through, no pre-loading
         }
 
         public BLineConfig register(SendableChooser<BLineAuton> chooser) {
@@ -102,7 +102,8 @@ public class BlineUtil {
 
     public static List<String> getPathFileNames() {
         // ../../../../../deploy/bline/autos/paths
-        java.nio.file.Path dir = Paths.get("").toAbsolutePath().resolve("src/main/deploy/bline/autos/paths");
+        java.nio.file.Path dir =
+                Paths.get("").toAbsolutePath().resolve("src/main/deploy/bline/autos/paths");
         ArrayList<String> fileList = new ArrayList<String>();
         try (DirectoryStream<java.nio.file.Path> stream = Files.newDirectoryStream(dir, "*.json")) {
             for (java.nio.file.Path file : stream) {
@@ -150,7 +151,8 @@ public class BlineUtil {
         return letterMap;
     }
 
-    public static double compareNameProximity(HashMap<Character, Integer> list1, HashMap<Character, Integer> list2) {
+    public static double compareNameProximity(
+            HashMap<Character, Integer> list1, HashMap<Character, Integer> list2) {
         double proximity = 0.0;
         int list1sum = 0, list2sum = 0;
         for (char key : list1.keySet()) {

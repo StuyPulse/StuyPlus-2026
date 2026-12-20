@@ -1,15 +1,13 @@
-/************************ PROJECT TRIBECBOT *************************/
+/************************* PROJECT RON *************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
 package com.stuypulse.robot.subsystems.vision;
 
+import com.stuypulse.robot.constants.Field;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Transform3d;
-
-import com.stuypulse.robot.constants.Field;
-
 import java.util.function.Supplier;
 import org.photonvision.simulation.PhotonCameraSim;
 import org.photonvision.simulation.SimCameraProperties;
@@ -25,7 +23,7 @@ public class VisionIOPhotonVisionSim extends VisionIOPhotonVision {
     /**
      * Creates a new VisionIOPhotonVisionSim.
      *
-     * @param name         The name of the camera.
+     * @param name The name of the camera.
      * @param poseSupplier Supplier for the robot pose to use in simulation.
      */
     public VisionIOPhotonVisionSim(

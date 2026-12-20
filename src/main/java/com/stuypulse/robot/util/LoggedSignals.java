@@ -5,13 +5,11 @@
 /***************************************************************/
 package com.stuypulse.robot.util;
 
+import com.ctre.phoenix6.BaseStatusSignal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-
 import org.littletonrobotics.junction.Logger;
-
-import com.ctre.phoenix6.BaseStatusSignal;
 
 public final class LoggedSignals {
     public enum SignalLocation {
@@ -24,19 +22,15 @@ public final class LoggedSignals {
 
         public boolean register(BaseStatusSignal... signals) {
             boolean changed = false;
-            for (final BaseStatusSignal s : signals)
-                changed |= signalSet.add(s); // 67
-            if (changed)
-                cache();
+            for (final BaseStatusSignal s : signals) changed |= signalSet.add(s); // 67
+            if (changed) cache();
             return changed;
         }
 
         public boolean deregister(BaseStatusSignal[] signals) {
             boolean changed = false;
-            for (final BaseStatusSignal s : signals)
-                changed |= signalSet.remove(s);
-            if (changed)
-                cache();
+            for (final BaseStatusSignal s : signals) changed |= signalSet.remove(s);
+            if (changed) cache();
             return changed;
         }
 
@@ -52,8 +46,7 @@ public final class LoggedSignals {
     public static void refreshAll() {
         for (final SignalLocation loc : SignalLocation.values()) {
             final BaseStatusSignal[] arr = loc.getSignals();
-            if (arr.length != 0)
-                BaseStatusSignal.refreshAll(arr);
+            if (arr.length != 0) BaseStatusSignal.refreshAll(arr);
         }
     }
 
@@ -76,9 +69,7 @@ public final class LoggedSignals {
     }
 
     public LoggedSignals(
-            SignalLocation location,
-            String logPath,
-            BaseStatusSignal... statusSignals) {
+            SignalLocation location, String logPath, BaseStatusSignal... statusSignals) {
         this(location, logPath, "", statusSignals);
     }
 
@@ -104,8 +95,8 @@ public final class LoggedSignals {
     private String getLogKey(String motorName, BaseStatusSignal signal) {
         final String unit = signal.getUnits();
         return logPath
-            + (motorName.isEmpty() ? "" : motorName + "_")
-            + signal.getName()
-            + (unit.isEmpty() ? "" : "_" + unit);
+                + (motorName.isEmpty() ? "" : motorName + "_")
+                + signal.getName()
+                + (unit.isEmpty() ? "" : "_" + unit);
     }
 }

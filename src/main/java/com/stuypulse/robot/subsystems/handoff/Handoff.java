@@ -7,19 +7,15 @@ package com.stuypulse.robot.subsystems.handoff;
 
 import static edu.wpi.first.units.Units.Amps;
 
-import java.util.function.BooleanSupplier;
-
-import org.littletonrobotics.junction.AutoLogOutput;
-import org.littletonrobotics.junction.Logger;
-
-import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
 import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.subsystems.handoff.HandoffIO.HandoffIOOutputs;
 import com.stuypulse.robot.util.FullSubsystem;
-
 import edu.wpi.first.math.filter.Debouncer;
 import edu.wpi.first.math.filter.Debouncer.DebounceType;
 import edu.wpi.first.units.measure.Voltage;
+import java.util.function.BooleanSupplier;
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
 
 public class Handoff extends FullSubsystem {
     private static final Handoff instance;
@@ -54,8 +50,13 @@ public class Handoff extends FullSubsystem {
         this.outputs = new HandoffIOOutputs();
         this.state = HandoffState.IDLE;
 
-        this.handoffStalling = () -> inputs.handoffMotorInputs.statorCurrent.abs(Amps) > HandoffConstants.HandoffSettings.STALL_CURRENT;
-        this.handoffDebouncer = new Debouncer(HandoffConstants.HandoffSettings.STALL_DEBOUNCE, DebounceType.kRising);
+        this.handoffStalling =
+                () ->
+                        inputs.handoffMotorInputs.statorCurrent.abs(Amps)
+                                > HandoffConstants.HandoffSettings.STALL_CURRENT;
+        this.handoffDebouncer =
+                new Debouncer(
+                        HandoffConstants.HandoffSettings.STALL_DEBOUNCE, DebounceType.kRising);
     }
 
     public void setState(HandoffState state) {
@@ -80,6 +81,7 @@ public class Handoff extends FullSubsystem {
 
         /**
          * Constructs a HandoffState with the given target voltage.
+         *
          * @param targetVoltage the target voltage of the handoff motor in the corresponding state.
          */
         private HandoffState(Voltage targetVoltage) {
@@ -88,6 +90,7 @@ public class Handoff extends FullSubsystem {
 
         /**
          * Gets the target voltage of the handoff motor in the corresponding state.
+         *
          * @return the target voltage of the handoff motor
          */
         public Voltage getTargetVoltage() {
@@ -98,13 +101,14 @@ public class Handoff extends FullSubsystem {
     @AutoLogOutput(key = "Handoff/isStalling")
     public boolean handoffStalling() {
         return handoffDebouncer.calculate(this.handoffStalling.getAsBoolean());
-    };
+    }
+    ;
 
     @Override
     public void periodic() {
         io.updateInputs(inputs);
         Logger.processInputs("Handoff", inputs);
-        
+
         if (!Settings.EnabledSubsystems.HANDOFF.get()) {
             stopMotor();
             return;

@@ -9,8 +9,9 @@ import com.stuypulse.robot.util.logged.LoggedTalonFX.LoggedTalonFX;
 
 public class IntakeIOReal extends IntakeIOBase {
     public IntakeIOReal() {
-        super(new LoggedTalonFX(IntakeConstants.IntakeDeviceIds.INTAKE_PIVOT_MOTOR), 
-        new LoggedTalonFX(IntakeConstants.IntakeDeviceIds.INTAKE_ROLLER_MOTOR_LEFT), 
-        new LoggedTalonFX(IntakeConstants.IntakeDeviceIds.INTAKE_ROLLER_MOTOR_RIGHT));
+        super(
+                new LoggedTalonFX(IntakeConstants.IntakeDeviceIds.INTAKE_PIVOT_MOTOR),
+                new LoggedTalonFX(IntakeConstants.IntakeDeviceIds.INTAKE_ROLLER_MOTOR_LEFT),
+                new LoggedTalonFX(IntakeConstants.IntakeDeviceIds.INTAKE_ROLLER_MOTOR_RIGHT));
     }
 }

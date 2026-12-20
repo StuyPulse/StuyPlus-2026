@@ -1,11 +1,9 @@
+/************************* PROJECT RON *************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
+/* Use of this source code is governed by an MIT-style license */
+/* that can be found in the repository LICENSE file.           */
+/***************************************************************/
 package com.stuypulse.robot.subsystems.intake;
-
-import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
-
-import com.ctre.phoenix6.signals.GravityTypeValue;
-import com.ctre.phoenix6.signals.InvertedValue;
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.stuypulse.robot.constants.Motors.TalonFXConfig;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.Degrees;
@@ -14,6 +12,11 @@ import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Second;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
+
+import com.ctre.phoenix6.signals.GravityTypeValue;
+import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.stuypulse.robot.constants.Motors.TalonFXConfig;
 import edu.wpi.first.units.VoltageUnit;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
@@ -23,9 +26,10 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Velocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 public interface IntakeConstants {
-    public interface IntakeSettings{
+    public interface IntakeSettings {
         public interface Pivot {
 
             // state angles
@@ -47,7 +51,9 @@ public interface IntakeConstants {
 
             Angle PUSHDOWN_THRESHOLD = Degrees.of(-30);
 
-            LoggedNetworkNumber PUSHDOWN_CURRENT = new LoggedNetworkNumber("/Tuning/Intake/Pivot/Pushdown Current Tuning Amps", 13.0);
+            LoggedNetworkNumber PUSHDOWN_CURRENT =
+                    new LoggedNetworkNumber(
+                            "/Tuning/Intake/Pivot/Pushdown Current Tuning Amps", 13.0);
 
             // amps
             Current STALL_CURRENT = Amps.of(25);
@@ -72,7 +78,9 @@ public interface IntakeConstants {
             Distance PIVOT_ARM_LENGTH = Meters.of(0.1439822);
 
             // mass in kg
-            MomentOfInertia MOI = KilogramSquareMeters.of(SingleJointedArmSim.estimateMOI(PIVOT_ARM_LENGTH.in(Meters), 1));
+            MomentOfInertia MOI =
+                    KilogramSquareMeters.of(
+                            SingleJointedArmSim.estimateMOI(PIVOT_ARM_LENGTH.in(Meters), 1));
         }
 
         public interface Roller {
@@ -93,10 +101,10 @@ public interface IntakeConstants {
         }
     }
 
-        public interface IntakeGains {
+    public interface IntakeGains {
 
         // pivot gains
-        double kP = 300;//300
+        double kP = 300; // 300
 
         double kI = 0;
 
@@ -121,7 +129,7 @@ public interface IntakeConstants {
         }
     }
 
-    public interface IntakeDeviceIds{
+    public interface IntakeDeviceIds {
         int PIVOT_LIMIT_SWITCH = 0;
 
         int INTAKE_ROLLER_MOTOR_LEFT = 22;
@@ -131,44 +139,54 @@ public interface IntakeConstants {
         int INTAKE_PIVOT_MOTOR = 10;
     }
 
-    public interface IntakeMotorConfigs{
-		TalonFXConfig PIVOT_CONFIG = new TalonFXConfig()
-				.withSupplyCurrentLimitAmps(30)
-				.withStatorCurrentLimitAmps(40)
-				.withInvertedValue( // not necessarily true, get inverted val
-						InvertedValue.Clockwise_Positive)
-				.withNeutralMode(NeutralModeValue.Brake)
-				.withSensorToMechanismRatio(IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO)
-				.withGravityType(GravityTypeValue.Arm_Cosine)
-				.withPIDConstants(IntakeConstants.IntakeGains.kP, IntakeConstants.IntakeGains.kI, IntakeConstants.IntakeGains.kD, 0)
-				.withFFConstants(
-						IntakeConstants.IntakeGains.kS.in(Amps),
-						IntakeConstants.IntakeGains.kA.in(Amps),
-						IntakeConstants.IntakeGains.kV.in(Amps),
-						IntakeConstants.IntakeGains.kG.in(Amps), // regular constants
-						0)
-				.withPIDConstants(
-						IntakeConstants.IntakeGains.Digestion.kP, IntakeConstants.IntakeGains.Digestion.kI, IntakeConstants.IntakeGains.Digestion.kD, 1)
-				.withFFConstants(
-						IntakeConstants.IntakeGains.kS.in(Amps),
-						IntakeConstants.IntakeGains.kA.in(Amps),
-						IntakeConstants.IntakeGains.kV.in(Amps),
-						IntakeConstants.IntakeGains.kG.in(Amps), // digestion constants
-						1);
+    public interface IntakeMotorConfigs {
+        TalonFXConfig PIVOT_CONFIG =
+                new TalonFXConfig()
+                        .withSupplyCurrentLimitAmps(30)
+                        .withStatorCurrentLimitAmps(40)
+                        .withInvertedValue( // not necessarily true, get inverted val
+                                InvertedValue.Clockwise_Positive)
+                        .withNeutralMode(NeutralModeValue.Brake)
+                        .withSensorToMechanismRatio(IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO)
+                        .withGravityType(GravityTypeValue.Arm_Cosine)
+                        .withPIDConstants(
+                                IntakeConstants.IntakeGains.kP,
+                                IntakeConstants.IntakeGains.kI,
+                                IntakeConstants.IntakeGains.kD,
+                                0)
+                        .withFFConstants(
+                                IntakeConstants.IntakeGains.kS.in(Amps),
+                                IntakeConstants.IntakeGains.kA.in(Amps),
+                                IntakeConstants.IntakeGains.kV.in(Amps),
+                                IntakeConstants.IntakeGains.kG.in(Amps), // regular constants
+                                0)
+                        .withPIDConstants(
+                                IntakeConstants.IntakeGains.Digestion.kP,
+                                IntakeConstants.IntakeGains.Digestion.kI,
+                                IntakeConstants.IntakeGains.Digestion.kD,
+                                1)
+                        .withFFConstants(
+                                IntakeConstants.IntakeGains.kS.in(Amps),
+                                IntakeConstants.IntakeGains.kA.in(Amps),
+                                IntakeConstants.IntakeGains.kV.in(Amps),
+                                IntakeConstants.IntakeGains.kG.in(Amps), // digestion constants
+                                1);
 
-		TalonFXConfig LEFT_ROLLER_CONFIG = // TODO: apply later
-				new TalonFXConfig()
-						.withStatorCurrentLimitAmps(50)
-						.withInvertedValue( // not necessarily true, get inverted val
-								InvertedValue.CounterClockwise_Positive)
-						.withNeutralMode(NeutralModeValue.Coast)
-						.withSensorToMechanismRatio(IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);
+        TalonFXConfig LEFT_ROLLER_CONFIG = // TODO: apply later
+                new TalonFXConfig()
+                        .withStatorCurrentLimitAmps(50)
+                        .withInvertedValue( // not necessarily true, get inverted val
+                                InvertedValue.CounterClockwise_Positive)
+                        .withNeutralMode(NeutralModeValue.Coast)
+                        .withSensorToMechanismRatio(
+                                IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);
 
-		TalonFXConfig RIGHT_ROLLER_CONFIG = // TODO: apply later
-				new TalonFXConfig()
-						.withStatorCurrentLimitAmps(50)
-						.withInvertedValue(InvertedValue.Clockwise_Positive)
-						.withNeutralMode(NeutralModeValue.Coast)
-						.withSensorToMechanismRatio(IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);
-	}
+        TalonFXConfig RIGHT_ROLLER_CONFIG = // TODO: apply later
+                new TalonFXConfig()
+                        .withStatorCurrentLimitAmps(50)
+                        .withInvertedValue(InvertedValue.Clockwise_Positive)
+                        .withNeutralMode(NeutralModeValue.Coast)
+                        .withSensorToMechanismRatio(
+                                IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);
+    }
 }

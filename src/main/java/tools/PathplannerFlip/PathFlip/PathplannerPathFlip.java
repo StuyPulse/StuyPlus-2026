@@ -5,22 +5,25 @@
 /***************************************************************/
 package tools.PathplannerFlip.PathFlip;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import tools.ToolClasses.VarArgumentedTool;
 
 /**
+ *
+ *
  * <h2>Pathplanner Path Flipper</h2>
- * <p>Flips paths of your choice across the y coordinate axis</p>
+ *
+ * <p>Flips paths of your choice across the y coordinate axis
+ *
  * <p>This class extends {@link VarArgumentedTool} and takes in a list of path names as arguments.
- * It reads each .path file, flips the coordinates, and saves a new .path file with " Flipped" appended to the original name.</p>
+ * It reads each .path file, flips the coordinates, and saves a new .path file with " Flipped"
+ * appended to the original name.
  */
 public final class PathplannerPathFlip extends VarArgumentedTool<String> {
     public static final double FIELD_HEIGHT = 8.0;
@@ -50,7 +53,7 @@ public final class PathplannerPathFlip extends VarArgumentedTool<String> {
         return file.exists() && file.isFile() && file.canRead();
     }
 
-    public static String[] flipPaths(String ...paths) throws IOException {
+    public static String[] flipPaths(String... paths) throws IOException {
         final ArrayList<String> flippedPaths = new ArrayList<>();
         for (String pathName : paths) {
             final File pathFile = new File(PATH_DIR + pathName + ".path");
@@ -111,15 +114,14 @@ public final class PathplannerPathFlip extends VarArgumentedTool<String> {
 
     public static void flipWaypoint(ObjectNode parent, String fieldName) {
         JsonNode node = parent.get(fieldName);
-        if (node == null || node.isNull())
-            return;
+        if (node == null || node.isNull()) return;
 
         ObjectNode point = (ObjectNode) node;
         double flippedY = FIELD_HEIGHT - point.get("y").asDouble();
         point.put("y", flippedY);
     }
 
-            private enum FLIP_STATUS {
+    private enum FLIP_STATUS {
         FLIPPED,
         INVALID,
         MISSING_FIELDS
@@ -134,11 +136,24 @@ public final class PathplannerPathFlip extends VarArgumentedTool<String> {
         String coloredPathWithQuotes = YELLOW + "'" + pathName + "'" + RESET;
         String coloredPathWithoutQuotes = YELLOW + pathName + RESET;
 
-        String message = switch (status) {
-            case FLIPPED -> GREEN + "Saved to " + YELLOW + "'" + coloredPathWithoutQuotes + YELLOW + " Flipped.path'" + GREEN + " successfully!" + RESET;
-            case INVALID -> coloredPathWithQuotes + RED + " is an invalid path." + RESET;
-            case MISSING_FIELDS -> coloredPathWithQuotes + RED + " is missing required fields." + RESET;
-        };
+        String message =
+                switch (status) {
+                    case FLIPPED -> GREEN
+                            + "Saved to "
+                            + YELLOW
+                            + "'"
+                            + coloredPathWithoutQuotes
+                            + YELLOW
+                            + " Flipped.path'"
+                            + GREEN
+                            + " successfully!"
+                            + RESET;
+                    case INVALID -> coloredPathWithQuotes + RED + " is an invalid path." + RESET;
+                    case MISSING_FIELDS -> coloredPathWithQuotes
+                            + RED
+                            + " is missing required fields."
+                            + RESET;
+                };
 
         System.out.println(message);
     }

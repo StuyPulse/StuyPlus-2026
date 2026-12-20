@@ -5,11 +5,9 @@
 /***************************************************************/
 package com.stuypulse.robot.commands.intake;
 
-import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.subsystems.intake.Intake;
 import com.stuypulse.robot.subsystems.intake.Intake.IntakeState;
 import com.stuypulse.robot.subsystems.intake.IntakeConstants;
-
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 
 public class IntakeSeedPivotDeployed extends InstantCommand {

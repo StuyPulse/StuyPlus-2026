@@ -12,9 +12,7 @@ import com.ctre.phoenix6.controls.TorqueCurrentFOC;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.stuypulse.robot.util.logged.LoggedTalonFX.LoggedTalonFX;
-
 import edu.wpi.first.units.measure.*;
-
 import edu.wpi.first.wpilibj.DigitalInput;
 
 public abstract class IntakeIOBase implements IntakeIO {
@@ -29,10 +27,13 @@ public abstract class IntakeIOBase implements IntakeIO {
 
     private final DutyCycleOut rollerController;
     private final Follower followerController;
-    
+
     private final DigitalInput pivotLimitSwitch;
 
-    public IntakeIOBase(LoggedTalonFX pivotMotor, LoggedTalonFX rollerMotorLeft, LoggedTalonFX rollerMotorRight) {
+    public IntakeIOBase(
+            LoggedTalonFX pivotMotor,
+            LoggedTalonFX rollerMotorLeft,
+            LoggedTalonFX rollerMotorRight) {
         this.pivotMotor = pivotMotor;
         IntakeConstants.IntakeMotorConfigs.PIVOT_CONFIG.configure(pivotMotor);
         pivotMotor.setPosition(IntakeConstants.IntakeSettings.Pivot.INITIAL_ANGLE);
@@ -42,12 +43,20 @@ public abstract class IntakeIOBase implements IntakeIO {
         IntakeConstants.IntakeMotorConfigs.LEFT_ROLLER_CONFIG.configure(rollerMotorLeft);
         IntakeConstants.IntakeMotorConfigs.RIGHT_ROLLER_CONFIG.configure(rollerMotorRight);
 
-        positionController = new PositionTorqueCurrentFOC(IntakeConstants.IntakeSettings.Pivot.INITIAL_ANGLE);
-        homingController = new VoltageOut(IntakeConstants.IntakeSettings.Pivot.HOMING_DOWN_VOLTAGE).withEnableFOC(true);
-        pushdownController = new TorqueCurrentFOC(IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_CURRENT.getAsDouble());
+        positionController =
+                new PositionTorqueCurrentFOC(IntakeConstants.IntakeSettings.Pivot.INITIAL_ANGLE);
+        homingController =
+                new VoltageOut(IntakeConstants.IntakeSettings.Pivot.HOMING_DOWN_VOLTAGE)
+                        .withEnableFOC(true);
+        pushdownController =
+                new TorqueCurrentFOC(
+                        IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_CURRENT.getAsDouble());
 
         rollerController = new DutyCycleOut(0).withEnableFOC(true);
-        followerController = new Follower(IntakeConstants.IntakeDeviceIds.INTAKE_ROLLER_MOTOR_LEFT, MotorAlignmentValue.Opposed);
+        followerController =
+                new Follower(
+                        IntakeConstants.IntakeDeviceIds.INTAKE_ROLLER_MOTOR_LEFT,
+                        MotorAlignmentValue.Opposed);
         rollerMotorRight.setControl(followerController);
 
         pivotLimitSwitch = new DigitalInput(IntakeConstants.IntakeDeviceIds.PIVOT_LIMIT_SWITCH);
@@ -72,9 +81,14 @@ public abstract class IntakeIOBase implements IntakeIO {
     public void applyOutputs(IntakeIOOutputs outputs) {
         switch (outputs.pivot.outputMode) {
             case STOP -> pivotMotor.stopMotor();
-            case POSITION -> pivotMotor.setControl(positionController.withPosition(outputs.pivot.position).withSlot(outputs.pivot.positionGainsSlot));
-            case VOLTAGE -> pivotMotor.setControl(pushdownController.withOutput(outputs.pivot.pushdown));
-            case TORQUE_CURRENT -> pivotMotor.setControl(homingController.withOutput(outputs.pivot.homing));
+            case POSITION -> pivotMotor.setControl(
+                    positionController
+                            .withPosition(outputs.pivot.position)
+                            .withSlot(outputs.pivot.positionGainsSlot));
+            case VOLTAGE -> pivotMotor.setControl(
+                    pushdownController.withOutput(outputs.pivot.pushdown));
+            case TORQUE_CURRENT -> pivotMotor.setControl(
+                    homingController.withOutput(outputs.pivot.homing));
         }
 
         switch (outputs.roller.outputMode) {
@@ -84,7 +98,8 @@ public abstract class IntakeIOBase implements IntakeIO {
 
                 rollerMotorRight.setControl(followerController);
             }
-            case DUTY_CYCLE -> rollerMotorLeft.setControl(rollerController.withOutput(outputs.roller.targetDutyCycle));
+            case DUTY_CYCLE -> rollerMotorLeft.setControl(
+                    rollerController.withOutput(outputs.roller.targetDutyCycle));
         }
     }
 }

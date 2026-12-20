@@ -7,16 +7,13 @@ package com.stuypulse.robot.subsystems.feeder;
 
 import static edu.wpi.first.units.Units.*;
 
-import org.littletonrobotics.junction.AutoLogOutput;
-import org.littletonrobotics.junction.Logger;
-
 import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.subsystems.feeder.FeederIO.FeederIOOutputMode;
 import com.stuypulse.robot.subsystems.feeder.FeederIO.FeederIOOutputs;
-
-import edu.wpi.first.units.measure.*;
-
 import com.stuypulse.robot.util.FullSubsystem;
+import edu.wpi.first.units.measure.*;
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
 
 public class Feeder extends FullSubsystem {
     private static final Feeder instance;

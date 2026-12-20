@@ -14,10 +14,15 @@ public abstract class VarArgumentedTool<V> {
 
     @SuppressWarnings("unchecked")
     private List<V> parseArguments(String rawArgs) {
-        String[] argStrings = rawArgs.split(" (?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)"); // split by spaces if not within single or double quotes
+        String[] argStrings =
+                rawArgs.split(
+                        " (?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)"); // split by spaces if not
+        // within single or double
+        // quotes
         List<V> arguments = new ArrayList<V>();
         for (int i = 0; i < argStrings.length; i++) {
-            argStrings[i] = argStrings[i].replaceAll("^\"|\"$|^'|'$", ""); // remove surrounding quotes
+            argStrings[i] =
+                    argStrings[i].replaceAll("^\"|\"$|^'|'$", ""); // remove surrounding quotes
             if (this.argumentType == String.class) {
                 arguments.add(((V) argStrings[i]));
                 continue;
@@ -28,21 +33,31 @@ public abstract class VarArgumentedTool<V> {
                     try {
                         arguments.add((V) Integer.valueOf(argStrings[i]));
                     } catch (Exception e) {
-                        System.err.println("Failed to parse argument " + argStrings[i] + " into an integer. Skipping.");
+                        System.err.println(
+                                "Failed to parse argument "
+                                        + argStrings[i]
+                                        + " into an integer. Skipping.");
                     }
                 }
                 case "Double", "double" -> {
                     try {
                         arguments.add((V) Double.valueOf(argStrings[i]));
                     } catch (Exception e) {
-                        System.err.println("Failed to parse argument " + argStrings[i] + " into a double. Skipping.");
+                        System.err.println(
+                                "Failed to parse argument "
+                                        + argStrings[i]
+                                        + " into a double. Skipping.");
                     }
                 }
                 case "Boolean", "boolean" -> {
-                    if (argStrings[i].equalsIgnoreCase("true") || argStrings[i].equalsIgnoreCase("false")) {
+                    if (argStrings[i].equalsIgnoreCase("true")
+                            || argStrings[i].equalsIgnoreCase("false")) {
                         arguments.add((V) Boolean.valueOf(argStrings[i]));
                     } else {
-                        System.err.println("Failed to parse argument " + argStrings[i] + " into a boolean. Skipping.");
+                        System.err.println(
+                                "Failed to parse argument "
+                                        + argStrings[i]
+                                        + " into a boolean. Skipping.");
                     }
                 }
                 default -> {
@@ -62,10 +77,16 @@ public abstract class VarArgumentedTool<V> {
                             }
                             arguments.add((V) match);
                         } catch (Exception e) {
-                            System.err.println("Failed to parse argument " + argStrings[i] + " into an enum of type " + this.argumentType.getSimpleName() + ". Skipping.");
+                            System.err.println(
+                                    "Failed to parse argument "
+                                            + argStrings[i]
+                                            + " into an enum of type "
+                                            + this.argumentType.getSimpleName()
+                                            + ". Skipping.");
                         }
                     } else {
-                        System.err.println("Unsupported argument type: " + this.argumentType.getSimpleName());
+                        System.err.println(
+                                "Unsupported argument type: " + this.argumentType.getSimpleName());
                     }
                 }
             }

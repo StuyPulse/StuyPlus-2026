@@ -109,12 +109,24 @@ test {
 wpi.sim.addGui().defaultEnabled = true
 wpi.sim.addDriverstation()
 
+def isFullyCommented(f) {
+    def stripped = f.getText('UTF-8')
+        .replaceAll(/(?s)\/\*.*?\*\//, '') // block comments (including license headers)
+        .replaceAll(/(?m)\/\/.*$/, '') // line comments
+
+    return stripped.isBlank()
+}
+
 spotless {
     enforceCheck = false
+
     java {
-        targetExclude(
-            "src/main/java/com/stuypulse/robot/commands/auton/*.java"
-        )
+        target fileTree("src/main/java") {
+            include "**/*.java"
+        }.filter { file ->
+            !isFullyCommented(file)
+        }
+
         licenseHeader("""/************************* PROJECT RON *************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
 /* Use of this source code is governed by an MIT-style license */

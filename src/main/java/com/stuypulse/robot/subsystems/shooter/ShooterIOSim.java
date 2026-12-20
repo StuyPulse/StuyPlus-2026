@@ -11,18 +11,20 @@ import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.util.simulation.RobotVisualizer;
 import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
 import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
-
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.FlywheelSim;
 
 public class ShooterIOSim extends ShooterIOBase {
-    private static final SystemSim<FlywheelSim> shooterSim = SystemSim.of(new FlywheelSim(
-        LinearSystemId.createFlywheelSystem(
-            DCMotor.getKrakenX60Foc(3),
-            ShooterConstants.ShooterSettings.J.in(KilogramSquareMeters),
-            ShooterConstants.ShooterSettings.GEAR_RATIO),
-        DCMotor.getKrakenX60Foc(3)));
+    private static final SystemSim<FlywheelSim> shooterSim =
+            SystemSim.of(
+                    new FlywheelSim(
+                            LinearSystemId.createFlywheelSystem(
+                                    DCMotor.getKrakenX60Foc(3),
+                                    ShooterConstants.ShooterSettings.J.in(KilogramSquareMeters),
+                                    ShooterConstants.ShooterSettings.GEAR_RATIO),
+                            DCMotor.getKrakenX60Foc(3)));
+
     private static TalonFXSimulation getShooterMotor(int id) {
         return new TalonFXSimulation(id, ShooterConstants.ShooterSettings.GEAR_RATIO, shooterSim);
     }
@@ -32,12 +34,16 @@ public class ShooterIOSim extends ShooterIOBase {
     private final TalonFXSimulation shooterMotorRight;
 
     public ShooterIOSim() {
-        this(getShooterMotor(ShooterConstants.ShooterDeviceIds.SHOOTER_MOTOR_RIGHT),
-            getShooterMotor(ShooterConstants.ShooterDeviceIds.SHOOTER_MOTOR_CENTER),
-            getShooterMotor(ShooterConstants.ShooterDeviceIds.SHOOTER_MOTOR_LEFT));
+        this(
+                getShooterMotor(ShooterConstants.ShooterDeviceIds.SHOOTER_MOTOR_RIGHT),
+                getShooterMotor(ShooterConstants.ShooterDeviceIds.SHOOTER_MOTOR_CENTER),
+                getShooterMotor(ShooterConstants.ShooterDeviceIds.SHOOTER_MOTOR_LEFT));
     }
 
-    private ShooterIOSim(TalonFXSimulation shooterMotorRight, TalonFXSimulation shooterMotorCenter, TalonFXSimulation shooterMotorLeft) {
+    private ShooterIOSim(
+            TalonFXSimulation shooterMotorRight,
+            TalonFXSimulation shooterMotorCenter,
+            TalonFXSimulation shooterMotorLeft) {
         super(shooterMotorRight, shooterMotorCenter, shooterMotorLeft);
         this.shooterMotorRight = shooterMotorRight;
         this.shooterMotorCenter = shooterMotorCenter;

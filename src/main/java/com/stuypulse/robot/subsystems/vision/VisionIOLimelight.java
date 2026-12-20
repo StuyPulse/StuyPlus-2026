@@ -1,9 +1,11 @@
-/************************ PROJECT TRIBECBOT *************************/
+/************************* PROJECT RON *************************/
 /* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
 package com.stuypulse.robot.subsystems.vision;
+
+import static edu.wpi.first.units.Units.Degrees;
 
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -12,11 +14,6 @@ import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.networktables.*;
 import edu.wpi.first.wpilibj.RobotController;
-
-import static edu.wpi.first.units.Units.Degree;
-import static edu.wpi.first.units.Units.Degrees;
-import static edu.wpi.first.units.Units.Radians;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -44,11 +41,11 @@ public class VisionIOLimelight implements VisionIO {
     /**
      * Creates a new VisionIOLimelight.
      *
-     * @param name             The configured name of the Limelight.
-     * @param rotationSupplier Supplier for the current estimated rotation, used for
-     *                         MegaTag 2.
+     * @param name The configured name of the Limelight.
+     * @param rotationSupplier Supplier for the current estimated rotation, used for MegaTag 2.
      */
-    public VisionIOLimelight(String name, Transform3d robotToCamera, Supplier<Rotation2d> rotationSupplier) {
+    public VisionIOLimelight(
+            String name, Transform3d robotToCamera, Supplier<Rotation2d> rotationSupplier) {
         megaTagMode = MegaTagMode.MEGATAG_1;
 
         var table = NetworkTableInstance.getDefault().getTable(name);
@@ -60,8 +57,10 @@ public class VisionIOLimelight implements VisionIO {
         latencySubscriber = table.getDoubleTopic("tl").subscribe(0.0);
         txSubscriber = table.getDoubleTopic("tx").subscribe(0.0);
         tySubscriber = table.getDoubleTopic("ty").subscribe(0.0);
-        megatag1Subscriber = table.getDoubleArrayTopic("botpose_wpiblue").subscribe(new double[] {});
-        megatag2Subscriber = table.getDoubleArrayTopic("botpose_orb_wpiblue").subscribe(new double[] {});
+        megatag1Subscriber =
+                table.getDoubleArrayTopic("botpose_wpiblue").subscribe(new double[] {});
+        megatag2Subscriber =
+                table.getDoubleArrayTopic("botpose_orb_wpiblue").subscribe(new double[] {});
         pipelineSubscriber = table.getIntegerTopic("pipeline").subscribe(0);
 
         cameraPosePublisher.accept(
@@ -73,23 +72,26 @@ public class VisionIOLimelight implements VisionIO {
                     robotToCamera.getRotation().getMeasureY().in(Degrees),
                     robotToCamera.getRotation().getMeasureZ().in(Degrees)
                 });
-        }
+    }
 
     @Override
     public void updateInputs(VisionIOInputs inputs) {
         // Update connection status based on whether an update has been seen in the last
         // 250ms
-        inputs.connected = ((RobotController.getTime() - latencySubscriber.getLastChange()) / 1000) < 250;
+        inputs.connected =
+                ((RobotController.getTime() - latencySubscriber.getLastChange()) / 1000) < 250;
 
         inputs.pipeline = (int) pipelineSubscriber.get();
 
         // Update target observation
-        inputs.latestTargetObservation = new TargetObservation(
-                Rotation2d.fromDegrees(txSubscriber.get()), Rotation2d.fromDegrees(tySubscriber.get()));
+        inputs.latestTargetObservation =
+                new TargetObservation(
+                        Rotation2d.fromDegrees(txSubscriber.get()),
+                        Rotation2d.fromDegrees(tySubscriber.get()));
 
         // Update orientation for MegaTag 2
         orientationPublisher.accept(
-                new double[] { rotationSupplier.get().getDegrees(), 0.0, 0.0, 0.0, 0.0, 0.0 });
+                new double[] {rotationSupplier.get().getDegrees(), 0.0, 0.0, 0.0, 0.0, 0.0});
         NetworkTableInstance.getDefault()
                 .flush(); // Increases network traffic but recommended by Limelight
 
@@ -98,8 +100,7 @@ public class VisionIOLimelight implements VisionIO {
         List<PoseObservation> poseObservations = new LinkedList<>();
         if (megaTagMode == MegaTagMode.MEGATAG_1) {
             for (var rawSample : megatag1Subscriber.readQueue()) {
-                if (rawSample.value.length == 0)
-                    continue;
+                if (rawSample.value.length == 0) continue;
                 for (int i = 11; i < rawSample.value.length; i += 7) {
                     tagIds.add((int) rawSample.value[i]);
                 }
@@ -111,7 +112,8 @@ public class VisionIOLimelight implements VisionIO {
                                 // 3D pose estimate
                                 parsePose(rawSample.value),
 
-                                // Ambiguity, using only the first tag because ambiguity isn't applicable for
+                                // Ambiguity, using only the first tag because ambiguity isn't
+                                // applicable for
                                 // multitag
                                 rawSample.value.length >= 18 ? rawSample.value[17] : 0.0,
 
@@ -128,8 +130,7 @@ public class VisionIOLimelight implements VisionIO {
 
         if (megaTagMode == MegaTagMode.MEGATAG_2) {
             for (var rawSample : megatag2Subscriber.readQueue()) {
-                if (rawSample.value.length == 0)
-                    continue;
+                if (rawSample.value.length == 0) continue;
                 for (int i = 11; i < rawSample.value.length; i += 7) {
                     tagIds.add((int) rawSample.value[i]);
                 }
@@ -175,7 +176,8 @@ public class VisionIOLimelight implements VisionIO {
 
         pipelinePublisher.accept(outputs.pipeline);
 
-        aprilTagWhitelistPublisher.accept(Arrays.stream(outputs.aprilTagIDWhitelist).asDoubleStream().toArray());
+        aprilTagWhitelistPublisher.accept(
+                Arrays.stream(outputs.aprilTagIDWhitelist).asDoubleStream().toArray());
     }
 
     /** Parses the 3D pose from a Limelight botpose array. */

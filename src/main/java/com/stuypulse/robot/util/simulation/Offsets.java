@@ -1,10 +1,12 @@
+/************************* PROJECT RON *************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
+/* Use of this source code is governed by an MIT-style license */
+/* that can be found in the repository LICENSE file.           */
+/***************************************************************/
 package com.stuypulse.robot.util.simulation;
 
 import static edu.wpi.first.units.Units.*;
 
-import java.nio.ByteBuffer;
-
-import edu.wpi.first.util.struct.Struct;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -12,16 +14,16 @@ import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.units.measure.*;
+import edu.wpi.first.util.struct.Struct;
 import edu.wpi.first.util.struct.StructSerializable;
+import java.nio.ByteBuffer;
 
 /**
  *
  *
  * <h2>Record that holds CAD Offsets</h2>
  *
- * <p>
- * Sourced from CAD exports to hold a component's positional offsets from their
- * position in CAD
+ * <p>Sourced from CAD exports to hold a component's positional offsets from their position in CAD
  * to their position in sim
  *
  * <pre>{@code
@@ -32,15 +34,14 @@ import edu.wpi.first.util.struct.StructSerializable;
  *         new Rotation3d(0, 0, turretSim.getAngle().getRadians()));
  * }</pre>
  *
- * @param x     X translation from the robot origin (meters)
- * @param y     Y translation from the robot origin (meters)
- * @param z     Z translation from the robot origin (meters)
- * @param roll  Rotation about the X axis
+ * @param x X translation from the robot origin (meters)
+ * @param y Y translation from the robot origin (meters)
+ * @param z Z translation from the robot origin (meters)
+ * @param roll Rotation about the X axis
  * @param pitch Rotation about the Y axis
- * @param yaw   Rotation about the Z axis
+ * @param yaw Rotation about the Z axis
  */
-public record Offsets (
-        Distance x, Distance y, Distance z, Angle roll, Angle pitch, Angle yaw)
+public record Offsets(Distance x, Distance y, Distance z, Angle roll, Angle pitch, Angle yaw)
         implements StructSerializable {
     public static final OffsetsStruct struct = new OffsetsStruct();
 
@@ -60,8 +61,7 @@ public record Offsets (
     /**
      *
      *
-     * <h4>Constructs an Offsets instance with no rotation, using your unit of
-     * choice</h4>
+     * <h4>Constructs an Offsets instance with no rotation, using your unit of choice</h4>
      *
      * @param x X translation from the robot origin
      * @param y Y translation from the robot origin
@@ -76,9 +76,9 @@ public record Offsets (
      *
      * <h4>Constructs an Offsets instance with no translation</h4>
      *
-     * @param roll  Rotation about the X axis
+     * @param roll Rotation about the X axis
      * @param pitch Rotation about the Y axis
-     * @param yaw   Rotation about the Z axis
+     * @param yaw Rotation about the Z axis
      */
     public Offsets(Angle roll, Angle pitch, Angle yaw) {
         this(Meters.of(0), Meters.of(0), Meters.of(0), roll, pitch, yaw);
@@ -89,12 +89,12 @@ public record Offsets (
      *
      * <h4>Constructs an Offsets instance with no rotation</h4>
      *
-     * @param x     X translation from the robot origin (meters)
-     * @param y     Y translation from the robot origin (meters)
-     * @param z     Z translation from the robot origin (meters)
-     * @param roll  Rotation about the X axis
+     * @param x X translation from the robot origin (meters)
+     * @param y Y translation from the robot origin (meters)
+     * @param z Z translation from the robot origin (meters)
+     * @param roll Rotation about the X axis
      * @param pitch Rotation about the Y axis
-     * @param yaw   Rotation about the Z axis
+     * @param yaw Rotation about the Z axis
      */
     public Offsets(double x, double y, double z, Angle roll, Angle pitch, Angle yaw) {
         this(Meters.of(x), Meters.of(y), Meters.of(z), roll, pitch, yaw);
@@ -127,8 +127,7 @@ public record Offsets (
      *
      * <h4>This offset as a {@link Pose3d}.</h4>
      *
-     * <p>
-     * Useful for components whose pose is fully static and requires no adjustments
+     * <p>Useful for components whose pose is fully static and requires no adjustments
      *
      * @return pose at this offset's position and orientation
      */
@@ -139,8 +138,7 @@ public record Offsets (
     /**
      *
      *
-     * <h4>Applies this offset's translation and rotation onto an existing
-     * {@link Pose3d}</h4>
+     * <h4>Applies this offset's translation and rotation onto an existing {@link Pose3d}</h4>
      *
      * @param pose the base pose to offset
      * @return a new pose with this offset applied to both translation and rotation
@@ -156,11 +154,9 @@ public record Offsets (
     /**
      *
      *
-     * <h4>Applies this offset's translation and rotation onto an existing
-     * {@link Pose3d}</h4>
+     * <h4>Applies this offset's translation and rotation onto an existing {@link Pose3d}</h4>
      *
-     * <p>
-     * Translation is applied, but it is <b>robot robot relative</b>
+     * <p>Translation is applied, but it is <b>robot robot relative</b>
      *
      * @param pose the base pose to offset
      * @return a new pose with this offset applied to both translation and rotation
@@ -191,8 +187,7 @@ public record Offsets (
      *
      * <h4>Pose at this offset's translation with an additional rotation</h4>
      *
-     * <p>
-     * Applies a rotation to this offsets rotation
+     * <p>Applies a rotation to this offsets rotation
      *
      * <pre>{@code
      * SHOOTER_OFFSETS.withRotation(
@@ -209,11 +204,9 @@ public record Offsets (
     /**
      *
      *
-     * <h4>Applies this offset's X/Y translation and yaw onto an existing
-     * {@link Pose2d}</h4>
+     * <h4>Applies this offset's X/Y translation and yaw onto an existing {@link Pose2d}</h4>
      *
-     * <p>
-     * Roll and pitch are ignored because they have no 2D equivalent
+     * <p>Roll and pitch are ignored because they have no 2D equivalent
      *
      * @param pose the base 2D pose to offset
      * @return a new pose of this offset's X, Y, and yaw
@@ -228,11 +221,9 @@ public record Offsets (
     /**
      *
      *
-     * <h4>Applies this offset's X/Y translation and yaw onto an existing
-     * {@link Pose2d}</h4>
+     * <h4>Applies this offset's X/Y translation and yaw onto an existing {@link Pose2d}</h4>
      *
-     * <p>
-     * Translation is applied, but it is <b>robot robot relative</b>
+     * <p>Translation is applied, but it is <b>robot robot relative</b>
      *
      * @param pose the base 2D pose to offset
      * @return a new pose with this offset applied
@@ -248,8 +239,7 @@ public record Offsets (
      *
      * <h4>Applies this offset's yaw onto an existing {@link Rotation2d}</h4>
      *
-     * <p>
-     * Roll and pitch are ignored because they have no 2D equivalent
+     * <p>Roll and pitch are ignored because they have no 2D equivalent
      *
      * @param rotation the base 2D rotation to offset
      * @return a new rotation with this offset's yaw applied on top
@@ -282,8 +272,13 @@ final class OffsetsStruct implements Struct<Offsets> {
 
     @Override
     public Offsets unpack(ByteBuffer bb) {
-        return new Offsets(Meters.of(bb.getDouble()), Meters.of(bb.getDouble()), Meters.of(bb.getDouble()), 
-            Radians.of(bb.getDouble()), Radians.of(bb.getDouble()), Radians.of(bb.getDouble()));
+        return new Offsets(
+                Meters.of(bb.getDouble()),
+                Meters.of(bb.getDouble()),
+                Meters.of(bb.getDouble()),
+                Radians.of(bb.getDouble()),
+                Radians.of(bb.getDouble()),
+                Radians.of(bb.getDouble()));
     }
 
     @Override

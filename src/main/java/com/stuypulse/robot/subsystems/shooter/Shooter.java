@@ -7,17 +7,14 @@ package com.stuypulse.robot.subsystems.shooter;
 
 import static edu.wpi.first.units.Units.RPM;
 
-import java.util.function.DoubleSupplier;
-
-import org.littletonrobotics.junction.AutoLogOutput;
-import org.littletonrobotics.junction.Logger;
-
 import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.subsystems.shooter.ShooterIO.ShooterIOOutputs;
 import com.stuypulse.robot.util.FullSubsystem;
 import com.stuypulse.robot.util.shooter.InterpolationCalculator;
-
 import edu.wpi.first.units.measure.AngularVelocity;
+import java.util.function.DoubleSupplier;
+import org.littletonrobotics.junction.AutoLogOutput;
+import org.littletonrobotics.junction.Logger;
 
 public class Shooter extends FullSubsystem {
     private static final Shooter instance;
@@ -71,12 +68,13 @@ public class Shooter extends FullSubsystem {
     /** Enum representing the different possible states of the shooter. */
     public enum ShooterState {
 
-        // SOTM(() -> 0.0), 
+        // SOTM(() -> 0.0),
         // FOTM(() -> 0.0),
         /** Shooter doesn't run. */
         IDLE(() -> 0.0),
         /** Shooter wheels spin at it's target RPM, interpolated based on distance to hub. */
-        // SHOOT(Settings.Shooter.SHOOT_TUNING_RPM), //TODO:Replace with interpolated RPM after data is gathered
+        // SHOOT(Settings.Shooter.SHOOT_TUNING_RPM), //TODO:Replace with interpolated RPM after data
+        // is gathered
         /** Shooter wheels spin at it's target RPM, interpolated based on distance to ferry zone. */
         // FERRY(Settings.Shooter.FERRY_TUNING_RPM),
         SHOOT(() -> InterpolationCalculator.interpolateShotInfo().targetRPM()),
@@ -89,14 +87,18 @@ public class Shooter extends FullSubsystem {
 
         /**
          * Constructs a ShooterState with the given supplier for the target RPM of the shooter.
-         * @param RPMSupplier the supplier for the target RPM of the shooter in the corresponding state
+         *
+         * @param RPMSupplier the supplier for the target RPM of the shooter in the corresponding
+         *     state
          */
         private ShooterState(DoubleSupplier RPMSupplier) {
             this.RPMSupplier = RPMSupplier;
         }
 
         /**
-         * Gets the target angular velocity of the shooter in the corresponding state by converting the target RPM from the supplier to an AngularVelocity.
+         * Gets the target angular velocity of the shooter in the corresponding state by converting
+         * the target RPM from the supplier to an AngularVelocity.
+         *
          * @return the target angular velocity of the shooter
          */
         public AngularVelocity getTargetAngularVelocity() {
@@ -110,10 +112,14 @@ public class Shooter extends FullSubsystem {
 
     @AutoLogOutput(key = "Shooter/isSpunUp")
     public boolean shooterSpunUp() {
-        return getCurrentAngularVelocity().gte(getState().getTargetAngularVelocity().minus(ShooterConstants.ShooterSettings.SHOOTER_SPUN_UP_TOLERANCE));
+        return getCurrentAngularVelocity()
+                .gte(
+                        getState()
+                                .getTargetAngularVelocity()
+                                .minus(ShooterConstants.ShooterSettings.SHOOTER_SPUN_UP_TOLERANCE));
     }
 
-    //setters
+    // setters
     public void addToBonusVelocity(double velocity) {
         bonusVelocity = bonusVelocity.plus(RPM.of(velocity));
     }
@@ -130,11 +136,11 @@ public class Shooter extends FullSubsystem {
         if (!Settings.EnabledSubsystems.SHOOTER.get()) {
             stopMotors();
             return;
-        } 
+        }
 
         runVelocity(state.getTargetAngularVelocity().plus(bonusVelocity));
     }
-    
+
     @Override
     public void periodicAfterScheduler() {
         io.applyOutputs(outputs);

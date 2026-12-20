@@ -9,20 +9,23 @@ import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.subsystems.feeder.FeederConstants;
 import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
 import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
-
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 
 public class HandoffIOSim extends HandoffIOBase {
-    private static final SystemSim<DCMotorSim> sim = SystemSim.of(new DCMotorSim(
-                LinearSystemId.createDCMotorSystem(
-                        DCMotor.getKrakenX60Foc(1),
-                        HandoffConstants.HandoffSettings.J_KG_METERS_SQUARED,
-                        HandoffConstants.HandoffSettings.GEAR_RATIO),
-                DCMotor.getKrakenX60Foc(1)));
+    private static final SystemSim<DCMotorSim> sim =
+            SystemSim.of(
+                    new DCMotorSim(
+                            LinearSystemId.createDCMotorSystem(
+                                    DCMotor.getKrakenX60Foc(1),
+                                    HandoffConstants.HandoffSettings.J_KG_METERS_SQUARED,
+                                    HandoffConstants.HandoffSettings.GEAR_RATIO),
+                            DCMotor.getKrakenX60Foc(1)));
+
     private static TalonFXSimulation getHandoffMotor(int id) {
-        final TalonFXSimulation motor = new TalonFXSimulation(id, HandoffConstants.HandoffSettings.GEAR_RATIO, sim);
+        final TalonFXSimulation motor =
+                new TalonFXSimulation(id, HandoffConstants.HandoffSettings.GEAR_RATIO, sim);
         return motor;
     }
 

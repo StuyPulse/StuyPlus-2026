@@ -53,8 +53,8 @@ public class TalonFXSimulation extends LoggedTalonFX {
 
     /**
      * Call once AFTER configuring the motors to link the orientation of this motor to a reference
-     * motor. This ensures that the gear ratio is correctly oriented for the simulation.
-     *`
+     * motor. This ensures that the gear ratio is correctly oriented for the simulation. `
+     *
      * @param reference The reference motor to compensate for orientation. This should be the
      *     "leader" motor usually.
      */

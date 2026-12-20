@@ -1,13 +1,13 @@
-/************************ PROJECT PHIL ************************/
-/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved.*/
-/* This work is licensed under the terms of the MIT license.  */
-/**************************************************************/
+/************************* PROJECT RON *************************/
+/* Copyright (c) 2026 StuyPulse Robotics. All rights reserved. */
+/* Use of this source code is governed by an MIT-style license */
+/* that can be found in the repository LICENSE file.           */
+/***************************************************************/
 package com.stuypulse.robot.subsystems.swerve;
 
 import static edu.wpi.first.units.Units.*;
 
 import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.config.ModuleConfig;
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
@@ -19,8 +19,6 @@ import com.stuypulse.robot.constants.Field;
 import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.constants.Settings.Mode;
 import com.stuypulse.robot.subsystems.vision.Vision.VisionConsumer;
-import com.stuypulse.robot.util.BlineUtil;
-
 import edu.wpi.first.hal.FRCNetComm.tInstances;
 import edu.wpi.first.hal.FRCNetComm.tResourceType;
 import edu.wpi.first.hal.HAL;
@@ -37,7 +35,6 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
-import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -49,7 +46,6 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.lib.BLine.FollowPath;
 import frc.robot.lib.BLine.Path;
-
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Arrays;
@@ -57,8 +53,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.function.Supplier;
-
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 
@@ -66,46 +60,56 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
 
     // TunerConstants doesn't include these constants, so they are declared locally
     static final double ODOMETRY_FREQUENCY = TunerConstants.kCANBus.isNetworkFD() ? 250.0 : 100.0;
-    public static final double DRIVE_BASE_RADIUS = Math.max(
+    public static final double DRIVE_BASE_RADIUS =
             Math.max(
-                    Math.hypot(TunerConstants.FrontLeft.LocationX, TunerConstants.FrontLeft.LocationY),
-                    Math.hypot(TunerConstants.FrontRight.LocationX, TunerConstants.FrontRight.LocationY)),
-            Math.max(
-                    Math.hypot(TunerConstants.BackLeft.LocationX, TunerConstants.BackLeft.LocationY),
-                    Math.hypot(TunerConstants.BackRight.LocationX, TunerConstants.BackRight.LocationY)));
+                    Math.max(
+                            Math.hypot(
+                                    TunerConstants.FrontLeft.LocationX,
+                                    TunerConstants.FrontLeft.LocationY),
+                            Math.hypot(
+                                    TunerConstants.FrontRight.LocationX,
+                                    TunerConstants.FrontRight.LocationY)),
+                    Math.max(
+                            Math.hypot(
+                                    TunerConstants.BackLeft.LocationX,
+                                    TunerConstants.BackLeft.LocationY),
+                            Math.hypot(
+                                    TunerConstants.BackRight.LocationX,
+                                    TunerConstants.BackRight.LocationY)));
 
     static final Lock odometryLock = new ReentrantLock();
-    
+
     private static final Swerve instance;
+
     static {
         switch (Settings.CURRENT_MODE) {
             case REAL -> {
-                instance = 
-                new Swerve(
-                    new GyroIOReal(), 
-                    new ModuleIOReal(TunerConstants.FrontLeft),
-                    new ModuleIOReal(TunerConstants.FrontRight), 
-                    new ModuleIOReal(TunerConstants.BackLeft),
-                    new ModuleIOReal(TunerConstants.BackRight));
+                instance =
+                        new Swerve(
+                                new GyroIOReal(),
+                                new ModuleIOReal(TunerConstants.FrontLeft),
+                                new ModuleIOReal(TunerConstants.FrontRight),
+                                new ModuleIOReal(TunerConstants.BackLeft),
+                                new ModuleIOReal(TunerConstants.BackRight));
             }
             case SIM -> {
-                instance = 
-                new Swerve(
-                    new GyroIO() {}, 
-                    new ModuleIOSim(TunerConstants.FrontLeft), 
-                    new ModuleIOSim(TunerConstants.FrontRight),
-                    new ModuleIOSim(TunerConstants.BackLeft), 
-                    new ModuleIOSim(TunerConstants.BackRight));
+                instance =
+                        new Swerve(
+                                new GyroIO() {},
+                                new ModuleIOSim(TunerConstants.FrontLeft),
+                                new ModuleIOSim(TunerConstants.FrontRight),
+                                new ModuleIOSim(TunerConstants.BackLeft),
+                                new ModuleIOSim(TunerConstants.BackRight));
             }
 
             default -> {
-                instance = 
-                    new Swerve(
-                        new GyroIO() {}, 
-                        new ModuleIO() {}, 
-                        new ModuleIO() {}, 
-                        new ModuleIO() {}, 
-                        new ModuleIO() {});
+                instance =
+                        new Swerve(
+                                new GyroIO() {},
+                                new ModuleIO() {},
+                                new ModuleIO() {},
+                                new ModuleIO() {},
+                                new ModuleIO() {});
             }
         }
     }
@@ -114,15 +118,17 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
         return instance;
     }
 
-    private final FollowPath.Builder pathBuilder = new FollowPath.Builder(
-        this,
-        this::getPose,
-        this::getChassisSpeeds,
-        this::runVelocity,
-        new PIDController(12.0, 0.0, 0.0),
-        new PIDController(7.0, 0.0, 0.0),
-        new PIDController(0.5, 0.0, 0.0)
-    ).withDefaultShouldFlip().withTRatioBasedTranslationHandoffs(true);
+    private final FollowPath.Builder pathBuilder =
+            new FollowPath.Builder(
+                            this,
+                            this::getPose,
+                            this::getChassisSpeeds,
+                            this::runVelocity,
+                            new PIDController(12.0, 0.0, 0.0),
+                            new PIDController(7.0, 0.0, 0.0),
+                            new PIDController(0.5, 0.0, 0.0))
+                    .withDefaultShouldFlip()
+                    .withTRatioBasedTranslationHandoffs(true);
 
     public FollowPath.Builder getPathBuilder() {
         return pathBuilder;
@@ -132,23 +138,23 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
     private final GyroIOInputsAutoLogged gyroInputs = new GyroIOInputsAutoLogged();
     private final Module[] modules = new Module[4]; // FL, FR, BL, BR
     private final SysIdRoutine sysId;
-    private final Alert gyroDisconnectedAlert = new Alert("Disconnected gyro, using kinematics as fallback.",
-            AlertType.kError);
+    private final Alert gyroDisconnectedAlert =
+            new Alert("Disconnected gyro, using kinematics as fallback.", AlertType.kError);
 
     private SwerveDriveKinematics kinematics = new SwerveDriveKinematics(getModuleTranslations());
     private Rotation2d rawGyroRotation = Rotation2d.kZero;
     private SwerveModulePosition[] lastModulePositions = // For delta tracking
             new SwerveModulePosition[] {
-                    new SwerveModulePosition(),
-                    new SwerveModulePosition(),
-                    new SwerveModulePosition(),
-                    new SwerveModulePosition()
+                new SwerveModulePosition(),
+                new SwerveModulePosition(),
+                new SwerveModulePosition(),
+                new SwerveModulePosition()
             };
-    private SwerveDrivePoseEstimator poseEstimator = new SwerveDrivePoseEstimator(kinematics, rawGyroRotation,
-            lastModulePositions, Pose2d.kZero);
+    private SwerveDrivePoseEstimator poseEstimator =
+            new SwerveDrivePoseEstimator(
+                    kinematics, rawGyroRotation, lastModulePositions, Pose2d.kZero);
 
-    @AutoLogOutput
-    public boolean shouldIgnoreJoysticks = false;
+    @AutoLogOutput public boolean shouldIgnoreJoysticks = false;
 
     public Swerve(
             GyroIO gyroIO,
@@ -163,7 +169,8 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
         modules[3] = new Module(brModuleIO, 3, TunerConstants.BackRight);
 
         // Usage reporting for swerve template
-        HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
+        HAL.report(
+                tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
 
         // Start odometry thread
         PhoenixOdometryThread.getInstance().start();
@@ -181,7 +188,8 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
                     () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
                     this);
         } catch (Exception e) {
-            DriverStation.reportError("Failed to configure PathPlanner AutoBuilder: " + e.getMessage(), false);
+            DriverStation.reportError(
+                    "Failed to configure PathPlanner AutoBuilder: " + e.getMessage(), false);
         }
         PathPlannerLogging.setLogActivePathCallback(
                 (activePath) -> {
@@ -190,7 +198,9 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
                     if (Robot.isBlue()) {
                         Field.FIELD2D.getObject("path").setPoses(activePath);
                     } else {
-                        Field.FIELD2D.getObject("path").setPoses(Field.transformToOppositeAlliance(activePath));
+                        Field.FIELD2D
+                                .getObject("path")
+                                .setPoses(Field.transformToOppositeAlliance(activePath));
                     }
                 });
         PathPlannerLogging.setLogTargetPoseCallback(
@@ -199,28 +209,33 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
                 });
 
         FollowPath.setDoubleLoggingConsumer(
-            value -> Logger.recordOutput(value.getFirst(), value.getSecond()));
+                value -> Logger.recordOutput(value.getFirst(), value.getSecond()));
         FollowPath.setBooleanLoggingConsumer(
-            value -> Logger.recordOutput(value.getFirst(), value.getSecond()));
+                value -> Logger.recordOutput(value.getFirst(), value.getSecond()));
         FollowPath.setPoseLoggingConsumer(
-            value -> Logger.recordOutput(value.getFirst(), value.getSecond()));
+                value -> Logger.recordOutput(value.getFirst(), value.getSecond()));
         FollowPath.setTranslationListLoggingConsumer(
-            value -> {
-                Logger.recordOutput(value.getFirst(), value.getSecond());
+                value -> {
+                    Logger.recordOutput(value.getFirst(), value.getSecond());
 
-                List<Pose2d> poses = Arrays.stream(value.getSecond()).map(t -> new Pose2d(t, new Rotation2d())).toList();
-                Field.FIELD2D.getObject(value.getFirst()).setPoses(poses);
-            });
+                    List<Pose2d> poses =
+                            Arrays.stream(value.getSecond())
+                                    .map(t -> new Pose2d(t, new Rotation2d()))
+                                    .toList();
+                    Field.FIELD2D.getObject(value.getFirst()).setPoses(poses);
+                });
 
         // Configure SysId
-        sysId = new SysIdRoutine(
-                new SysIdRoutine.Config(
-                        null,
-                        Volts.of(4),
-                        null,
-                        (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
-                new SysIdRoutine.Mechanism(
-                        (voltage) -> runCharacterization(voltage.in(Volts)), null, this));
+        sysId =
+                new SysIdRoutine(
+                        new SysIdRoutine.Config(
+                                null,
+                                Volts.of(4),
+                                null,
+                                (state) ->
+                                        Logger.recordOutput("Drive/SysIdState", state.toString())),
+                        new SysIdRoutine.Mechanism(
+                                (voltage) -> runCharacterization(voltage.in(Volts)), null, this));
     }
 
     @Override
@@ -246,10 +261,13 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
             Logger.recordOutput("SwerveStates/SetpointsOptimized", new SwerveModuleState[] {});
         }
 
-        Logger.recordOutput("Swerve/DistanceFromHub", getPose().getTranslation().getDistance(Field.getHubPose().getTranslation()));
+        Logger.recordOutput(
+                "Swerve/DistanceFromHub",
+                getPose().getTranslation().getDistance(Field.getHubPose().getTranslation()));
 
         // Update odometry
-        double[] sampleTimestamps = modules[0].getOdometryTimestamps(); // All signals are sampled together
+        double[] sampleTimestamps =
+                modules[0].getOdometryTimestamps(); // All signals are sampled together
         int sampleCount = sampleTimestamps.length;
         for (int i = 0; i < sampleCount; i++) {
             // Read wheel positions and deltas from each module
@@ -257,10 +275,11 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
             SwerveModulePosition[] moduleDeltas = new SwerveModulePosition[4];
             for (int moduleIndex = 0; moduleIndex < 4; moduleIndex++) {
                 modulePositions[moduleIndex] = modules[moduleIndex].getOdometryPositions()[i];
-                moduleDeltas[moduleIndex] = new SwerveModulePosition(
-                        modulePositions[moduleIndex].distanceMeters
-                                - lastModulePositions[moduleIndex].distanceMeters,
-                        modulePositions[moduleIndex].angle);
+                moduleDeltas[moduleIndex] =
+                        new SwerveModulePosition(
+                                modulePositions[moduleIndex].distanceMeters
+                                        - lastModulePositions[moduleIndex].distanceMeters,
+                                modulePositions[moduleIndex].angle);
                 lastModulePositions[moduleIndex] = modulePositions[moduleIndex];
             }
 
@@ -294,7 +313,7 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
             for (var module : modules) {
                 module.stop();
             }
-            
+
             return;
         }
 
@@ -325,16 +344,14 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
         }
     }
 
-    /** Stops the  */
+    /** Stops the */
     public void stop() {
         runVelocity(new ChassisSpeeds());
     }
 
     /**
-     * Stops the drive and turns the modules to an X arrangement to resist movement.
-     * The modules will
-     * return to their normal orientations the next time a nonzero velocity is
-     * requested.
+     * Stops the drive and turns the modules to an X arrangement to resist movement. The modules
+     * will return to their normal orientations the next time a nonzero velocity is requested.
      */
     public void stopWithX() {
         Rotation2d[] headings = new Rotation2d[4];
@@ -355,14 +372,18 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
 
     /** Returns a command to run a quasistatic test in the specified direction. */
     public BLineAuton sysIdQuasistatic(SysIdRoutine.Direction direction) {
-        return new BLineAuton(run(() -> runCharacterization(0.0))
-                .withTimeout(1.0)
-                .andThen(sysId.quasistatic(direction)));
+        return new BLineAuton(
+                run(() -> runCharacterization(0.0))
+                        .withTimeout(1.0)
+                        .andThen(sysId.quasistatic(direction)));
     }
 
     /** Returns a command to run a dynamic test in the specified direction. */
     public BLineAuton sysIdDynamic(SysIdRoutine.Direction direction) {
-        return new BLineAuton(run(() -> runCharacterization(0.0)).withTimeout(1.0).andThen(sysId.dynamic(direction)));
+        return new BLineAuton(
+                run(() -> runCharacterization(0.0))
+                        .withTimeout(1.0)
+                        .andThen(sysId.dynamic(direction)));
     }
 
     public BLineAuton feedforwardCharacterization() {
@@ -370,66 +391,69 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
         List<Double> voltageSamples = new LinkedList<>();
         Timer timer = new Timer();
 
-        double FF_START_DELAY_SEC = 2.0; 
-        double FF_RAMP_RATE_VOLTS_PER_SEC = 0.1; 
+        double FF_START_DELAY_SEC = 2.0;
+        double FF_RAMP_RATE_VOLTS_PER_SEC = 0.1;
 
         return new BLineAuton(
-            Commands.sequence(
-                // Reset data
-                runOnce(
-                    () -> {
-                    velocitySamples.clear();
-                    voltageSamples.clear();
-                    }),
+                Commands.sequence(
+                        // Reset data
+                        runOnce(
+                                () -> {
+                                    velocitySamples.clear();
+                                    voltageSamples.clear();
+                                }),
 
-                // Allow modules to orient
-                run(
-                        () -> {
-                        runCharacterization(0.0);
-                        })
-                    .withTimeout(FF_START_DELAY_SEC),
+                        // Allow modules to orient
+                        run(() -> {
+                                    runCharacterization(0.0);
+                                })
+                                .withTimeout(FF_START_DELAY_SEC),
 
-                // Start timer
-                runOnce(timer::restart),
+                        // Start timer
+                        runOnce(timer::restart),
 
-                // Accelerate and gather data
-                run(
-                        () -> {
-                        double voltage = timer.get() * FF_RAMP_RATE_VOLTS_PER_SEC;
-                        runCharacterization(voltage);
-                        velocitySamples.add(getFFCharacterizationVelocity());
-                        voltageSamples.add(voltage);
-                        })
+                        // Accelerate and gather data
+                        run(() -> {
+                                    double voltage = timer.get() * FF_RAMP_RATE_VOLTS_PER_SEC;
+                                    runCharacterization(voltage);
+                                    velocitySamples.add(getFFCharacterizationVelocity());
+                                    voltageSamples.add(voltage);
+                                })
 
-                    // When cancelled, calculate and print results
-                    .finallyDo(
-                        () -> {
-                        int n = velocitySamples.size();
-                        double sumX = 0.0;
-                        double sumY = 0.0;
-                        double sumXY = 0.0;
-                        double sumX2 = 0.0;
-                        for (int i = 0; i < n; i++) {
-                            sumX += velocitySamples.get(i);
-                            sumY += voltageSamples.get(i);
-                            sumXY += velocitySamples.get(i) * voltageSamples.get(i);
-                            sumX2 += velocitySamples.get(i) * velocitySamples.get(i);
-                        }
-                        double kS = (sumY * sumX2 - sumX * sumXY) / (n * sumX2 - sumX * sumX);
-                        double kV = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+                                // When cancelled, calculate and print results
+                                .finallyDo(
+                                        () -> {
+                                            int n = velocitySamples.size();
+                                            double sumX = 0.0;
+                                            double sumY = 0.0;
+                                            double sumXY = 0.0;
+                                            double sumX2 = 0.0;
+                                            for (int i = 0; i < n; i++) {
+                                                sumX += velocitySamples.get(i);
+                                                sumY += voltageSamples.get(i);
+                                                sumXY +=
+                                                        velocitySamples.get(i)
+                                                                * voltageSamples.get(i);
+                                                sumX2 +=
+                                                        velocitySamples.get(i)
+                                                                * velocitySamples.get(i);
+                                            }
+                                            double kS =
+                                                    (sumY * sumX2 - sumX * sumXY)
+                                                            / (n * sumX2 - sumX * sumX);
+                                            double kV =
+                                                    (n * sumXY - sumX * sumY)
+                                                            / (n * sumX2 - sumX * sumX);
 
-                        NumberFormat formatter = new DecimalFormat("#0.00000");
-                        System.out.println("********** Drive FF Characterization Results **********");
-                        System.out.println("\tkS: " + formatter.format(kS));
-                        System.out.println("\tkV: " + formatter.format(kV));
-                        }))
-            );
+                                            NumberFormat formatter = new DecimalFormat("#0.00000");
+                                            System.out.println(
+                                                    "********** Drive FF Characterization Results **********");
+                                            System.out.println("\tkS: " + formatter.format(kS));
+                                            System.out.println("\tkV: " + formatter.format(kV));
+                                        })));
     }
 
-    /**
-     * Returns the module states (turn angles and drive velocities) for all of the
-     * modules.
-     */
+    /** Returns the module states (turn angles and drive velocities) for all of the modules. */
     @AutoLogOutput(key = "SwerveStates/Measured")
     private SwerveModuleState[] getModuleStates() {
         SwerveModuleState[] states = new SwerveModuleState[4];
@@ -439,10 +463,7 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
         return states;
     }
 
-    /**
-     * Returns the module positions (turn angles and drive positions) for all of the
-     * modules.
-     */
+    /** Returns the module positions (turn angles and drive positions) for all of the modules. */
     private SwerveModulePosition[] getModulePositions() {
         SwerveModulePosition[] states = new SwerveModulePosition[4];
         for (int i = 0; i < 4; i++) {
@@ -466,10 +487,7 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
         return values;
     }
 
-    /**
-     * Returns the average velocity of the modules in rotations/sec (Phoenix native
-     * units).
-     */
+    /** Returns the average velocity of the modules in rotations/sec (Phoenix native units). */
     public double getFFCharacterizationVelocity() {
         double output = 0.0;
         for (int i = 0; i < 4; i++) {
@@ -490,7 +508,8 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
     }
 
     public void resetHeading(Rotation2d heading) {
-        poseEstimator.resetRotation(heading);;
+        poseEstimator.resetRotation(heading);
+        ;
     }
 
     /** Resets the current odometry pose. */
@@ -521,10 +540,13 @@ public class Swerve extends SubsystemBase implements VisionConsumer {
     /** Returns an array of module translations. */
     public static Translation2d[] getModuleTranslations() {
         return new Translation2d[] {
-                new Translation2d(TunerConstants.FrontLeft.LocationX, TunerConstants.FrontLeft.LocationY),
-                new Translation2d(TunerConstants.FrontRight.LocationX, TunerConstants.FrontRight.LocationY),
-                new Translation2d(TunerConstants.BackLeft.LocationX, TunerConstants.BackLeft.LocationY),
-                new Translation2d(TunerConstants.BackRight.LocationX, TunerConstants.BackRight.LocationY)
+            new Translation2d(
+                    TunerConstants.FrontLeft.LocationX, TunerConstants.FrontLeft.LocationY),
+            new Translation2d(
+                    TunerConstants.FrontRight.LocationX, TunerConstants.FrontRight.LocationY),
+            new Translation2d(TunerConstants.BackLeft.LocationX, TunerConstants.BackLeft.LocationY),
+            new Translation2d(
+                    TunerConstants.BackRight.LocationX, TunerConstants.BackRight.LocationY)
         };
     }
 }
