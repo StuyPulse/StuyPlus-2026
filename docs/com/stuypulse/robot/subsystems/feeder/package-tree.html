@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138158" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732124254" type="image/x-icon"></head>
 <body class="package-tree-page">
 <script type="text/javascript">var pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -59,18 +59,35 @@ loadScripts(document, 'script');</script>
 <ul>
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class or interface in java.lang">Object</a>
 <ul>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIO.FeederIOInputs.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederIO.FeederIOInputs</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIO.FeederIOOutputs.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederIO.FeederIOOutputs</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIOBase.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederIOBase</a> (implements com.stuypulse.robot.subsystems.feeder.<a href="FeederIO.html" title="interface in com.stuypulse.robot.subsystems.feeder">FeederIO</a>)
+<ul>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIOReal.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederIOReal</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIOSim.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederIOSim</a></li>
+</ul>
+</li>
 <li class="circle">edu.wpi.first.wpilibj2.command.SubsystemBase (implements edu.wpi.first.util.sendable.Sendable, edu.wpi.first.wpilibj2.command.Subsystem)
 <ul>
-<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="Feeder.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">Feeder</a>
+<li class="circle">com.stuypulse.robot.util.<a href="../../util/FullSubsystem.html" class="type-name-link" title="class in com.stuypulse.robot.util">FullSubsystem</a>
 <ul>
-<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederImpl.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederImpl</a></li>
-<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederSim.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">FeederSim</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="Feeder.html" class="type-name-link" title="class in com.stuypulse.robot.subsystems.feeder">Feeder</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
+</ul>
+</section>
+<section class="hierarchy">
+<h2 title="Interface Hierarchy">Interface Hierarchy</h2>
+<ul>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederConstants.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.feeder">FeederConstants</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederConstants.FeederDeviceIds.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.feeder">FeederConstants.FeederDeviceIds</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederConstants.FeederMotorConfigs.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.feeder">FeederConstants.FeederMotorConfigs</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederConstants.FeederSettings.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.feeder">FeederConstants.FeederSettings</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIO.html" class="type-name-link" title="interface in com.stuypulse.robot.subsystems.feeder">FeederIO</a></li>
 </ul>
 </section>
 <section class="hierarchy">
@@ -81,6 +98,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" class="type-name-link external-link" title="class or interface in java.lang">Enum</a>&lt;E&gt; (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;T&gt;, java.lang.constant.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a>, java.io.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a>)
 <ul>
 <li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="Feeder.FeederState.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.feeder">Feeder.FeederState</a></li>
+<li class="circle">com.stuypulse.robot.subsystems.feeder.<a href="FeederIO.FeederIOOutputMode.html" class="type-name-link" title="enum class in com.stuypulse.robot.subsystems.feeder">FeederIO.FeederIOOutputMode</a></li>
 </ul>
 </li>
 </ul>

@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138170" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732125081" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -78,15 +78,11 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code></dd>
 </dl>
 <dl class="notes">
-<dt>Direct Known Subclasses:</dt>
-<dd><code><a href="CommandSwerveDrivetrain.html" title="class in com.stuypulse.robot.subsystems.swerve">CommandSwerveDrivetrain</a></code></dd>
-</dl>
-<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><a href="TunerConstants.html" title="class in com.stuypulse.robot.subsystems.swerve">TunerConstants</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.html#line-213">TunerConstants.TunerSwerveDrivetrain</a></span>
+<div class="type-signature"><span class="modifiers">public static class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.html#line-263">TunerConstants.TunerSwerveDrivetrain</a></span>
 <span class="extends-implements">extends com.ctre.phoenix6.swerve.SwerveDrivetrain&lt;com.ctre.phoenix6.hardware.TalonFX,<wbr>com.ctre.phoenix6.hardware.TalonFX,<wbr>com.ctre.phoenix6.hardware.CANcoder&gt;</span></div>
 <div class="block">Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected device types.</div>
 </section>
@@ -122,8 +118,8 @@ loadScripts(document, 'script');</script>
  double&nbsp;odometryUpdateFrequency,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected
- device types.</div>
+<div class="block">Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected device
+ types.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,edu.wpi.first.math.Matrix,edu.wpi.first.math.Matrix,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
@@ -136,7 +132,7 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,com.ctre.phoenix6.swerve.SwerveModuleConstants...)" class="member-name-link">TunerSwerveDrivetrain</a><wbr>(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a CommandSwerveDrivetrain instance.</div>
+<div class="block">Creates a Swerve instance.</div>
 </div>
 </div>
 </section>
@@ -165,48 +161,43 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,com.ctre.phoenix6.swerve.SwerveModuleConstants...)">
 <h3>TunerSwerveDrivetrain</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-219">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-265">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</span></div>
-<div class="block">Creates a CommandSwerveDrivetrain instance. This should only be called once
- in your robot
- program,.</div>
+<div class="block">Creates a Swerve instance. This should only be called once in your robot program,.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,com.ctre.phoenix6.swerve.SwerveModuleConstants...)">
 <h3>TunerSwerveDrivetrain</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-233">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-275">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</span></div>
-<div class="block">Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected
- device types.</div>
+<div class="block">Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected device
+ types.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants,double,edu.wpi.first.math.Matrix,edu.wpi.first.math.Matrix,com.ctre.phoenix6.swerve.SwerveModuleConstants...)">
 <h3>TunerSwerveDrivetrain</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-263">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/TunerConstants.TunerSwerveDrivetrain.html#line-304">TunerSwerveDrivetrain</a></span><wbr><span class="parameters">(com.ctre.phoenix6.swerve.SwerveDrivetrainConstants&nbsp;drivetrainConstants,
  double&nbsp;odometryUpdateFrequency,
  edu.wpi.first.math.Matrix&lt;edu.wpi.first.math.numbers.N3,<wbr>edu.wpi.first.math.numbers.N1&gt;&nbsp;odometryStandardDeviation,
  edu.wpi.first.math.Matrix&lt;edu.wpi.first.math.numbers.N3,<wbr>edu.wpi.first.math.numbers.N1&gt;&nbsp;visionStandardDeviation,
  com.ctre.phoenix6.swerve.SwerveModuleConstants&lt;?,<wbr>?,<wbr>?&gt;...&nbsp;modules)</span></div>
 <div class="block">Constructs a CTRE SwerveDrivetrain using the specified constants.
- <p>
- This constructs the underlying hardware devices, so users should not construct
- the devices themselves. If they need the devices, they can access them through
- getters in the classes.</div>
+
+ <p>This constructs the underlying hardware devices, so users should not construct the
+ devices themselves. If they need the devices, they can access them through getters in the
+ classes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>drivetrainConstants</code> - Drivetrain-wide constants for the swerve drive</dd>
-<dd><code>odometryUpdateFrequency</code> - The frequency to run the odometry loop. If
-                                  unspecified or set to 0 Hz, this is 250 Hz on
-                                  CAN FD, and 100 Hz on CAN 2.0.</dd>
-<dd><code>odometryStandardDeviation</code> - The standard deviation for odometry calculation
-                                  in the form [x, y, theta]ᵀ, with units in meters
-                                  and radians</dd>
-<dd><code>visionStandardDeviation</code> - The standard deviation for vision calculation
-                                  in the form [x, y, theta]ᵀ, with units in meters
-                                  and radians</dd>
+<dd><code>odometryUpdateFrequency</code> - The frequency to run the odometry loop. If unspecified or
+     set to 0 Hz, this is 250 Hz on CAN FD, and 100 Hz on CAN 2.0.</dd>
+<dd><code>odometryStandardDeviation</code> - The standard deviation for odometry calculation in the
+     form [x, y, theta]ᵀ, with units in meters and radians</dd>
+<dd><code>visionStandardDeviation</code> - The standard deviation for vision calculation in the form
+     [x, y, theta]ᵀ, with units in meters and radians</dd>
 <dd><code>modules</code> - Constants for each specific module</dd>
 </dl>
 </section>

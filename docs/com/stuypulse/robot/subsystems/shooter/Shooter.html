@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138168" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732124475" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -73,7 +73,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance">edu.wpi.first.wpilibj2.command.SubsystemBase
+<div class="inheritance"><a href="../../util/FullSubsystem.html" title="class in com.stuypulse.robot.util">com.stuypulse.robot.util.FullSubsystem</a>
 <div class="inheritance">com.stuypulse.robot.subsystems.shooter.Shooter</div>
+</div>
 </div>
 </div>
 <section class="class-description" id="class-description">
@@ -81,13 +83,9 @@ loadScripts(document, 'script');</script>
 <dt>All Implemented Interfaces:</dt>
 <dd><code>edu.wpi.first.util.sendable.Sendable</code>, <code>edu.wpi.first.wpilibj2.command.Subsystem</code></dd>
 </dl>
-<dl class="notes">
-<dt>Direct Known Subclasses:</dt>
-<dd><code><a href="ShooterImpl.html" title="class in com.stuypulse.robot.subsystems.shooter">ShooterImpl</a></code>, <code><a href="ShooterSim.html" title="class in com.stuypulse.robot.subsystems.shooter">ShooterSim</a></code></dd>
-</dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-22">Shooter</a></span>
-<span class="extends-implements">extends edu.wpi.first.wpilibj2.command.SubsystemBase</span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-19">Shooter</a></span>
+<span class="extends-implements">extends <a href="../../util/FullSubsystem.html" title="class in com.stuypulse.robot.util">FullSubsystem</a></span></div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -117,14 +115,20 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private static edu.wpi.first.units.measure.AngularVelocity</code></div>
+<div class="col-first even-row-color"><code>private edu.wpi.first.units.measure.AngularVelocity</code></div>
 <div class="col-second even-row-color"><code><a href="#bonusVelocity" class="member-name-link">bonusVelocity</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>protected int</code></div>
-<div class="col-second odd-row-color"><code><a href="#gainSlot" class="member-name-link">gainSlot</a></code></div>
+<div class="col-first odd-row-color"><code>private final com.stuypulse.robot.subsystems.shooter.ShooterIOInputsAutoLogged</code></div>
+<div class="col-second odd-row-color"><code><a href="#inputs" class="member-name-link">inputs</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>private static final <a href="Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></code></div>
 <div class="col-second even-row-color"><code><a href="#instance" class="member-name-link">instance</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final <a href="ShooterIO.html" title="interface in com.stuypulse.robot.subsystems.shooter">ShooterIO</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#io" class="member-name-link">io</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final <a href="ShooterIO.ShooterIOOutputs.html" title="class in com.stuypulse.robot.subsystems.shooter">ShooterIO.ShooterIOOutputs</a></code></div>
+<div class="col-second even-row-color"><code><a href="#outputs" class="member-name-link">outputs</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>private <a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#state" class="member-name-link">state</a></code></div>
@@ -141,8 +145,8 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier</div>
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected </code></div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">Shooter</a>()</code></div>
+<div class="col-first even-row-color"><code>private </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.stuypulse.robot.subsystems.shooter.ShooterIO)" class="member-name-link">Shooter</a><wbr>(<a href="ShooterIO.html" title="interface in com.stuypulse.robot.subsystems.shooter">ShooterIO</a>&nbsp;io)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -152,7 +156,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -161,27 +165,29 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addToBonusVelocity(double)" class="member-name-link">addToBonusVelocity</a><wbr>(double&nbsp;velocity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract edu.wpi.first.units.measure.AngularVelocity</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCurrentAngularVelocity()" class="member-name-link">getCurrentAngularVelocity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.units.measure.AngularVelocity</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentAngularVelocity()" class="member-name-link">getCurrentAngularVelocity</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getInstance()" class="member-name-link">getInstance</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getShooterSysIdRoutine()" class="member-name-link">getShooterSysIdRoutine</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getState()" class="member-name-link">getState</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logMotor(java.lang.String,com.ctre.phoenix6.hardware.TalonFX)" class="member-name-link">logMotor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;motorName,
- com.ctre.phoenix6.hardware.TalonFX&nbsp;motor)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getState()" class="member-name-link">getState</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#periodic()" class="member-name-link">periodic</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetBonusVelocity()" class="member-name-link">resetBonusVelocity</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#periodicAfterScheduler()" class="member-name-link">periodicAfterScheduler</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">This method is called periodically after the command scheduler, and should be overriden for
+ applying outputs.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetBonusVelocity()" class="member-name-link">resetBonusVelocity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#runVelocity(edu.wpi.first.units.measure.AngularVelocity)" class="member-name-link">runVelocity</a><wbr>(edu.wpi.first.units.measure.AngularVelocity&nbsp;velocity)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGainSlot(int)" class="member-name-link">setGainSlot</a><wbr>(int&nbsp;slot)</code></div>
@@ -189,18 +195,18 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setState(com.stuypulse.robot.subsystems.shooter.Shooter.ShooterState)" class="member-name-link">setState</a><wbr>(<a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a>&nbsp;state)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setVoltageOverride(edu.wpi.first.units.measure.Voltage)" class="member-name-link">setVoltageOverride</a><wbr>(edu.wpi.first.units.measure.Voltage&nbsp;voltage)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shooterSpunUp()" class="member-name-link">shooterSpunUp</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shooterSpunUp()" class="member-name-link">shooterSpunUp</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopMotors()" class="member-name-link">stopMotors</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#stopMotors()" class="member-name-link">stopMotors</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 </div>
 </div>
 </div>
+<div class="inherited-list">
+<h3 id="methods-inherited-from-class-com.stuypulse.robot.util.FullSubsystem">Methods inherited from class&nbsp;com.stuypulse.robot.util.<a href="../../util/FullSubsystem.html" title="class in com.stuypulse.robot.util">FullSubsystem</a></h3>
+<code><a href="../../util/FullSubsystem.html#runAllPeriodicAfterScheduler()">runAllPeriodicAfterScheduler</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-edu.wpi.first.wpilibj2.command.SubsystemBase">Methods inherited from class&nbsp;edu.wpi.first.wpilibj2.command.SubsystemBase</h3>
 <code>addChild, getName, getSubsystem, initSendable, setName, setSubsystem</code></div>
@@ -224,25 +230,37 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="instance">
 <h3>instance</h3>
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-24">instance</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-20">instance</a></span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="bonusVelocity">
-<h3>bonusVelocity</h3>
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-26">bonusVelocity</a></span></div>
+<section class="detail" id="io">
+<h3>io</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="ShooterIO.html" title="interface in com.stuypulse.robot.subsystems.shooter">ShooterIO</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-36">io</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="inputs">
+<h3>inputs</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.stuypulse.robot.subsystems.shooter.ShooterIOInputsAutoLogged</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-37">inputs</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="outputs">
+<h3>outputs</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="ShooterIO.ShooterIOOutputs.html" title="class in com.stuypulse.robot.subsystems.shooter">ShooterIO.ShooterIOOutputs</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-38">outputs</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="state">
 <h3>state</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-28">state</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-40">state</a></span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="gainSlot">
-<h3>gainSlot</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-30">gainSlot</a></span></div>
+<section class="detail" id="bonusVelocity">
+<h3>bonusVelocity</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-43">bonusVelocity</a></span></div>
 </section>
 </li>
 </ul>
@@ -254,9 +272,9 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;()">
+<section class="detail" id="&lt;init&gt;(com.stuypulse.robot.subsystems.shooter.ShooterIO)">
 <h3>Shooter</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-44">Shooter</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-45">Shooter</a></span><wbr><span class="parameters">(<a href="ShooterIO.html" title="interface in com.stuypulse.robot.subsystems.shooter">ShooterIO</a>&nbsp;io)</span></div>
 </section>
 </li>
 </ul>
@@ -270,13 +288,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getInstance()">
 <h3>getInstance</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-40">getInstance</a></span>()</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setState(com.stuypulse.robot.subsystems.shooter.Shooter.ShooterState)">
-<h3>setState</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-52">setState</a></span><wbr><span class="parameters">(<a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a>&nbsp;state)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-32">getInstance</a></span>()</div>
 </section>
 </li>
 <li>
@@ -286,64 +298,70 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="setState(com.stuypulse.robot.subsystems.shooter.Shooter.ShooterState)">
+<h3>setState</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-60">setState</a></span><wbr><span class="parameters">(<a href="Shooter.ShooterState.html" title="enum class in com.stuypulse.robot.subsystems.shooter">Shooter.ShooterState</a>&nbsp;state)</span></div>
+</section>
+</li>
+<li>
 <section class="detail" id="setGainSlot(int)">
 <h3>setGainSlot</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-60">setGainSlot</a></span><wbr><span class="parameters">(int&nbsp;slot)</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="logMotor(java.lang.String,com.ctre.phoenix6.hardware.TalonFX)">
-<h3>logMotor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-64">logMotor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;motorName,
- com.ctre.phoenix6.hardware.TalonFX&nbsp;motor)</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="addToBonusVelocity(double)">
-<h3>addToBonusVelocity</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-108">addToBonusVelocity</a></span><wbr><span class="parameters">(double&nbsp;velocity)</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="resetBonusVelocity()">
-<h3>resetBonusVelocity</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-112">resetBonusVelocity</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-64">setGainSlot</a></span><wbr><span class="parameters">(int&nbsp;slot)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="getCurrentAngularVelocity()">
 <h3>getCurrentAngularVelocity</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-116">getCurrentAngularVelocity</a></span>()</div>
-</section>
-</li>
-<li>
-<section class="detail" id="stopMotors()">
-<h3>stopMotors</h3>
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-118">stopMotors</a></span>()</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getShooterSysIdRoutine()">
-<h3>getShooterSysIdRoutine</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-120">getShooterSysIdRoutine</a></span>()</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setVoltageOverride(edu.wpi.first.units.measure.Voltage)">
-<h3>setVoltageOverride</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-122">setVoltageOverride</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Voltage&nbsp;voltage)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-109">getCurrentAngularVelocity</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="shooterSpunUp()">
 <h3>shooterSpunUp</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-124">shooterSpunUp</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-113">shooterSpunUp</a></span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addToBonusVelocity(double)">
+<h3>addToBonusVelocity</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-123">addToBonusVelocity</a></span><wbr><span class="parameters">(double&nbsp;velocity)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="resetBonusVelocity()">
+<h3>resetBonusVelocity</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-127">resetBonusVelocity</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="periodic()">
 <h3>periodic</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-128">periodic</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-131">periodic</a></span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="periodicAfterScheduler()">
+<h3>periodicAfterScheduler</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-144">periodicAfterScheduler</a></span>()</div>
+<div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../../util/FullSubsystem.html#periodicAfterScheduler()">FullSubsystem</a></code></span></div>
+<div class="block">This method is called periodically after the command scheduler, and should be overriden for
+ applying outputs.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../../util/FullSubsystem.html#periodicAfterScheduler()">periodicAfterScheduler</a></code>&nbsp;in class&nbsp;<code><a href="../../util/FullSubsystem.html" title="class in com.stuypulse.robot.util">FullSubsystem</a></code></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="runVelocity(edu.wpi.first.units.measure.AngularVelocity)">
+<h3>runVelocity</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-149">runVelocity</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.AngularVelocity&nbsp;velocity)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="stopMotors()">
+<h3>stopMotors</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/shooter/Shooter.html#line-154">stopMotors</a></span>()</div>
 </section>
 </li>
 </ul>

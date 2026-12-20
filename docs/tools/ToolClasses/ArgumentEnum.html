@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../script.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1784676138283" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1797732131634" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -77,24 +77,30 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../PathplannerSearch/Main.ARGUMENTS.html" title="enum class in tools.PathplannerSearch">Main.ARGUMENTS</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-52">ArgumentEnum</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-60">ArgumentEnum</a></span></div>
 <div class="block"><h2>ArgumentEnum</h2>
+
  An interface that represents an enum that defines arguments for an <a href="ArgumentedTool.html" title="class in tools.ToolClasses"><code>ArgumentedTool</code></a>.
+
  <p>Each enum constant represents an argument. It must specify the following:
+
  <ul>
-    <li><b>ArgumentType</b>: The type of the argument. This takes in a class and is used to parse the raw string argument into the correct type. Supported types are:
-    <ul>
-      <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a></li>
-      <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link"><code>Integer</code></a></li>
-      <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link"><code>Double</code></a></li>
-      <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link"><code>Boolean</code></a></li>
-      <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link"><code>Enum</code></a></li>
-    </ul>
-    </li>
-  <li><b>DefaultValue</b>: The default value for the argument. This is used if the argument is missing or fails to parse. Can be null.</li>
-  <li><b>Description</b>: A description of the argument. This is used for documentation purposes.</li>
+   <li><b>ArgumentType</b>: The type of the argument. This takes in a class and is used to parse
+       the raw string argument into the correct type. Supported types are:
+       <ul>
+         <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>
+         <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link"><code>Integer</code></a>
+         <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link"><code>Double</code></a>
+         <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link"><code>Boolean</code></a>
+         <li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link"><code>Enum</code></a>
+       </ul>
+   <li><b>DefaultValue</b>: The default value for the argument. This is used if the argument is
+       missing or fails to parse. Can be null.
+   <li><b>Description</b>: A description of the argument. This is used for documentation purposes.
  </ul>
+
  <p>Example usage:
+
  <pre>
  public enum ARGUMENTS implements ArgumentEnum {
      TIMEOUT(Integer.class, 30, "Timeout in seconds"),
@@ -166,7 +172,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getArgumentType()">
 <h3>getArgumentType</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-57">getArgumentType</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-66">getArgumentType</a></span>()</div>
 <div class="block">Gets the argument type.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -177,8 +183,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getDefaultValue()">
 <h3>getDefaultValue</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-62">getDefaultValue</a></span>()</div>
-<div class="block">Gets the default value for the argument. This is used if the argument is missing or fails to parse. Can be null.</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-74">getDefaultValue</a></span>()</div>
+<div class="block">Gets the default value for the argument. This is used if the argument is missing or fails to
+ parse. Can be null.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the default value</dd>
@@ -188,7 +195,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getDescription()">
 <h3>getDescription</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-67">getDescription</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentEnum.html#line-81">getDescription</a></span>()</div>
 <div class="block">Gets the description of the argument. This is used for documentation purposes.</div>
 <dl class="notes">
 <dt>Returns:</dt>

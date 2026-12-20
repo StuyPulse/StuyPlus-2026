@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../script.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1784676138176" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1797732126089" type="image/x-icon"></head>
 <body class="package-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -74,18 +74,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="../package-summary.html">com.stuypulse.robot</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="shooter/package-summary.html">com.stuypulse.robot.util.shooter</a></div>
+<div class="col-first odd-row-color"><a href="logged/package-summary.html">com.stuypulse.robot.util.logged</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="simulation/package-summary.html">com.stuypulse.robot.util.simulation</a></div>
+<div class="col-first even-row-color"><a href="shooter/package-summary.html">com.stuypulse.robot.util.shooter</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="swerve/package-summary.html">com.stuypulse.robot.util.swerve</a></div>
+<div class="col-first odd-row-color"><a href="simulation/package-summary.html">com.stuypulse.robot.util.simulation</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="vision/package-summary.html">com.stuypulse.robot.util.vision</a></div>
+<div class="col-first even-row-color"><a href="swerve/package-summary.html">com.stuypulse.robot.util.swerve</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../commands/package-summary.html">com.stuypulse.robot.commands</a></div>
+<div class="col-first odd-row-color"><a href="vision/package-summary.html">com.stuypulse.robot.util.vision</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../constants/package-summary.html">com.stuypulse.robot.constants</a></div>
-<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </div>
 </li>
@@ -96,22 +94,30 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="LoggedSignals.html" title="class in com.stuypulse.robot.util">LoggedSignals</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="BlineUtil.html" title="class in com.stuypulse.robot.util">BlineUtil</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="LoggedSignals.SignalLocation.html" title="enum class in com.stuypulse.robot.util">LoggedSignals.SignalLocation</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PathUtil.html" title="class in com.stuypulse.robot.util">PathUtil</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PathUtil.AutonConfig.html" title="class in com.stuypulse.robot.util">PathUtil.AutonConfig</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="BlineUtil.BLineConfig.html" title="class in com.stuypulse.robot.util">BlineUtil.BLineConfig</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SysId.html" title="class in com.stuypulse.robot.util">SysId</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="FullSubsystem.html" title="class in com.stuypulse.robot.util">FullSubsystem</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">A class that handles the Mechanism logging and unit conversions required
- to create a SysId
+<div class="block">A standard subsystem that includes an extra periodic callback which runs after the command
+ scheduler.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="LoggedSignals.html" title="class in com.stuypulse.robot.util">LoggedSignals</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="LoggedSignals.SignalLocation.html" title="enum class in com.stuypulse.robot.util">LoggedSignals.SignalLocation</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">&nbsp;</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PathUtil.html" title="class in com.stuypulse.robot.util">PathUtil</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PathUtil.AutonConfig.html" title="class in com.stuypulse.robot.util">PathUtil.AutonConfig</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SysId.html" title="class in com.stuypulse.robot.util">SysId</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">A class that handles the Mechanism logging and unit conversions required to create a SysId
  routine</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TranslationMotionProfile.html" title="class in com.stuypulse.robot.util">TranslationMotionProfile</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TranslationMotionProfile.html" title="class in com.stuypulse.robot.util">TranslationMotionProfile</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
 </div>
 </div>
 </div>

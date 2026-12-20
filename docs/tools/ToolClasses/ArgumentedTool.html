@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../script.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1784676138283" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1797732131634" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -80,38 +80,50 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../PathplannerSearch/PathplannerSearch.html" title="class in tools.PathplannerSearch">PathplannerSearch</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-44">ArgumentedTool</a>&lt;E extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt; &amp; <a href="ArgumentEnum.html" title="interface in tools.ToolClasses">ArgumentEnum</a>&gt;</span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-61">ArgumentedTool</a>&lt;E extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;E&gt; &amp; <a href="ArgumentEnum.html" title="interface in tools.ToolClasses">ArgumentEnum</a>&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><h2>ArgumentedTool</h2>
+
  A class that represents a tool that takes in arguments.
- <p>Using gradle tasks with arguments, it automatically parses the arguments based on an enum that the user defines and passes in.
- <p>The enum must implement the <a href="ArgumentEnum.html" title="interface in tools.ToolClasses"><code>ArgumentEnum</code></a> interface, which must specify a type via <a href="ArgumentEnum.html#getArgumentType()"><code>ArgumentEnum.getArgumentType()</code></a>, 
- default value (can be null) via <a href="ArgumentEnum.html#getDefaultValue()"><code>ArgumentEnum.getDefaultValue()</code></a>, and description for each argument via <a href="ArgumentEnum.html#getDescription()"><code>ArgumentEnum.getDescription()</code></a>.
- The order of the arguments is determined by the order of the enum constants.
- 
+
+ <p>Using gradle tasks with arguments, it automatically parses the arguments based on an enum that
+ the user defines and passes in.
+
+ <p>The enum must implement the <a href="ArgumentEnum.html" title="interface in tools.ToolClasses"><code>ArgumentEnum</code></a> interface, which must specify a type via
+ <a href="ArgumentEnum.html#getArgumentType()"><code>ArgumentEnum.getArgumentType()</code></a>, default value (can be null) via <a href="ArgumentEnum.html#getDefaultValue()"><code>ArgumentEnum.getDefaultValue()</code></a>, and description for each argument via <a href="ArgumentEnum.html#getDescription()"><code>ArgumentEnum.getDescription()</code></a>. The order of the arguments is determined by the order of the enum
+ constants.
+
  <p>When parsing, it does the following:
+
  <ol>
-  <li>Splits the raw arguments by spaces, unless they are within quotes. (e.g. <code>-Pargs="arg1 'arg 2' arg3"</code> => <code>[arg1, 'arg 2', arg3]</code>)</li>
-  <li>Removes the surrounding quotes from the split arguments (e.g. <code>[arg1, 'arg 2', arg3]</code> => <code>[arg1, arg 2, arg3]</code>)</li>
-  <li>Iterates through the split arguments and attempts to parse them into the type specified by the enum constant <a href="ArgumentEnum.html#getArgumentType()"><code>ArgumentEnum.getArgumentType()</code></a>.
-    <ul>
-      <li>If the type is a string, then it will stay as is.</li>
-      <li>If the type is an integer, then it will attempt to parse it into an integer.</li>
-      <li>If the type is a double, then it will attempt to parse it into a double.</li>
-      <li>If the type is a boolean, then it will attempt to parse it into a boolean.</li>
-      <li>If the type is an enum, then it will attempt to parse it into the enum by matching the name of the enum constant (case-insensitive).</li>
-    </ul>
-  </li>
-   <li>If the argument is missing or fails to parse, then it will use the default value specified by the enum. 
-   If there is no default value and the argument fails to parse, then it will throw an exception.</li>
-  <li>Extra arguments that are specified, greater than the length of the enum constant, will be ignored.</li>
+   <li>Splits the raw arguments by spaces, unless they are within quotes. (e.g. <code>
+       -Pargs="arg1 'arg 2' arg3"</code> => <code>[arg1, 'arg 2', arg3]</code>)
+   <li>Removes the surrounding quotes from the split arguments (e.g. <code>[arg1, 'arg 2', arg3]
+       </code> => <code>[arg1, arg 2, arg3]</code>)
+   <li>Iterates through the split arguments and attempts to parse them into the type specified by
+       the enum constant <a href="ArgumentEnum.html#getArgumentType()"><code>ArgumentEnum.getArgumentType()</code></a>.
+       <ul>
+         <li>If the type is a string, then it will stay as is.
+         <li>If the type is an integer, then it will attempt to parse it into an integer.
+         <li>If the type is a double, then it will attempt to parse it into a double.
+         <li>If the type is a boolean, then it will attempt to parse it into a boolean.
+         <li>If the type is an enum, then it will attempt to parse it into the enum by matching
+             the name of the enum constant (case-insensitive).
+       </ul>
+   <li>If the argument is missing or fails to parse, then it will use the default value specified
+       by the enum. If there is no default value and the argument fails to parse, then it will
+       throw an exception.
+   <li>Extra arguments that are specified, greater than the length of the enum constant, will be
+       ignored.
  </ol>
- <p>The constructor takes in an enum class that defines the arguments. To use the, the <a href="#execute(java.util.Map)"><code>execute(Map)</code></a> method must be implemented.
- This method has the parsed arguments passed in as a map, where the keys are the from the argument enum constants, and the values are the parsed arguments
- from the raw string passed into the <a href="#run(java.lang.String)"><code>run(String)</code></a> method.
- 
- <p>The <a href="#run(java.lang.String)"><code>run(String)</code></a> method is the main entry point for the tool. This will automatically parse the raw string arguments and call the 
- <a href="#execute(java.util.Map)"><code>execute(Map)</code></a> method with the parsed arguments.</div>
+
+ <p>The constructor takes in an enum class that defines the arguments. To use the, the <a href="#execute(java.util.Map)"><code>execute(Map)</code></a> method must be implemented. This method has the parsed arguments passed in as a
+ map, where the keys are the from the argument enum constants, and the values are the parsed
+ arguments from the raw string passed into the <a href="#run(java.lang.String)"><code>run(String)</code></a> method.
+
+ <p>The <a href="#run(java.lang.String)"><code>run(String)</code></a> method is the main entry point for the tool. This will automatically
+ parse the raw string arguments and call the <a href="#execute(java.util.Map)"><code>execute(Map)</code></a> method with the parsed
+ arguments.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -189,7 +201,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="argumentsEnumClass">
 <h3>argumentsEnumClass</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a> extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>&gt; &amp; <a href="ArgumentEnum.html" title="interface in tools.ToolClasses">ArgumentEnum</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-45">argumentsEnumClass</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a> extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>&gt; &amp; <a href="ArgumentEnum.html" title="interface in tools.ToolClasses">ArgumentEnum</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-62">argumentsEnumClass</a></span></div>
 </section>
 </li>
 </ul>
@@ -203,7 +215,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.Class)">
 <h3>ArgumentedTool</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-130">ArgumentedTool</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>&gt;&nbsp;argumentsEnumClass)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-179">ArgumentedTool</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>&gt;&nbsp;argumentsEnumClass)</span></div>
 </section>
 </li>
 </ul>
@@ -217,13 +229,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parseArguments(java.lang.String)">
 <h3>parseArguments</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-47">parseArguments</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rawArgs)</span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-64">parseArguments</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rawArgs)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="execute(java.util.Map)">
 <h3>execute</h3>
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-138">execute</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;parsedArgs)</span></div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-188">execute</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="ArgumentedTool.html" title="type parameter in ArgumentedTool">E</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;parsedArgs)</span></div>
 <div class="block">The functionality for the tool. Must be implemented.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -234,8 +246,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="run(java.lang.String)">
 <h3>run</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-142">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rawArgs)</span></div>
-<div class="block">The main entry point for the tool. This will call the <a href="#execute(java.util.Map)"><code>execute(Map)</code></a> method with the parsed arguments.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/ArgumentedTool.html#line-194">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rawArgs)</span></div>
+<div class="block">The main entry point for the tool. This will call the <a href="#execute(java.util.Map)"><code>execute(Map)</code></a> method with the
+ parsed arguments.</div>
 </section>
 </li>
 </ul>

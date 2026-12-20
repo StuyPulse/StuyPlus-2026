@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.commands.swerve, class: SwerveDriveRotate">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138230" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732126832" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -18,59 +18,85 @@
 <span class="source-line-no">005</span><span id="line-5">/***************************************************************/</span>
 <span class="source-line-no">006</span><span id="line-6">package com.stuypulse.robot.commands.swerve;</span>
 <span class="source-line-no">007</span><span id="line-7"></span>
-<span class="source-line-no">008</span><span id="line-8">import com.ctre.phoenix6.swerve.SwerveRequest;</span>
-<span class="source-line-no">009</span><span id="line-9">import com.stuypulse.robot.constants.Gains;</span>
-<span class="source-line-no">010</span><span id="line-10">import com.stuypulse.robot.constants.Settings.Driver.Drive;</span>
-<span class="source-line-no">011</span><span id="line-11">import com.stuypulse.robot.constants.Settings.Swerve;</span>
-<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.subsystems.swerve.CommandSwerveDrivetrain;</span>
+<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.Robot;</span>
+<span class="source-line-no">009</span><span id="line-9">import com.stuypulse.robot.constants.Settings.Driver.Drive;</span>
+<span class="source-line-no">010</span><span id="line-10">import com.stuypulse.robot.subsystems.swerve.Swerve;</span>
+<span class="source-line-no">011</span><span id="line-11">import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveGains;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings;</span>
 <span class="source-line-no">013</span><span id="line-13">import com.stuypulse.robot.util.swerve.swerveinput.DriveInputProcessor;</span>
-<span class="source-line-no">014</span><span id="line-14"></span>
-<span class="source-line-no">015</span><span id="line-15">import dev.doglog.DogLog;</span>
-<span class="source-line-no">016</span><span id="line-16">import edu.wpi.first.math.geometry.Rotation2d;</span>
-<span class="source-line-no">017</span><span id="line-17">import edu.wpi.first.wpilibj2.command.Command;</span>
-<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.wpilibj2.command.button.CommandXboxController;</span>
-<span class="source-line-no">019</span><span id="line-19"></span>
-<span class="source-line-no">020</span><span id="line-20">public class SwerveDriveRotate extends Command {</span>
+<span class="source-line-no">014</span><span id="line-14">import edu.wpi.first.math.controller.PIDController;</span>
+<span class="source-line-no">015</span><span id="line-15">import edu.wpi.first.math.geometry.Rotation2d;</span>
+<span class="source-line-no">016</span><span id="line-16">import edu.wpi.first.math.geometry.Translation2d;</span>
+<span class="source-line-no">017</span><span id="line-17">import edu.wpi.first.math.kinematics.ChassisSpeeds;</span>
+<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.wpilibj2.command.Command;</span>
+<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.wpilibj2.command.button.CommandXboxController;</span>
+<span class="source-line-no">020</span><span id="line-20">import org.littletonrobotics.junction.Logger;</span>
 <span class="source-line-no">021</span><span id="line-21"></span>
-<span class="source-line-no">022</span><span id="line-22">    private final CommandSwerveDrivetrain swerve;</span>
+<span class="source-line-no">022</span><span id="line-22">public class SwerveDriveRotate extends Command {</span>
 <span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">    private Rotation2d rotation;</span>
+<span class="source-line-no">024</span><span id="line-24">    private final Swerve swerve;</span>
 <span class="source-line-no">025</span><span id="line-25"></span>
-<span class="source-line-no">026</span><span id="line-26">    private CommandXboxController driver;</span>
+<span class="source-line-no">026</span><span id="line-26">    private Rotation2d rotation;</span>
 <span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">    private final DriveInputProcessor speed;</span>
+<span class="source-line-no">028</span><span id="line-28">    private CommandXboxController driver;</span>
 <span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">    public SwerveDriveRotate(CommandXboxController driver, Rotation2d rotation) {</span>
-<span class="source-line-no">031</span><span id="line-31">        this.swerve = CommandSwerveDrivetrain.getInstance();</span>
-<span class="source-line-no">032</span><span id="line-32">        this.rotation = rotation;</span>
-<span class="source-line-no">033</span><span id="line-33">        this.driver = driver;</span>
-<span class="source-line-no">034</span><span id="line-34">        this.speed = new DriveInputProcessor(</span>
-<span class="source-line-no">035</span><span id="line-35">                driver, </span>
-<span class="source-line-no">036</span><span id="line-36">                Drive.DEADBAND, </span>
-<span class="source-line-no">037</span><span id="line-37">                Drive.POWER, </span>
-<span class="source-line-no">038</span><span id="line-38">                Swerve.Constraints.MAX_VELOCITY_M_PER_S, </span>
-<span class="source-line-no">039</span><span id="line-39">                Swerve.Constraints.MAX_ACCEL_M_PER_S_SQUARED, </span>
-<span class="source-line-no">040</span><span id="line-40">                Drive.RC);</span>
-<span class="source-line-no">041</span><span id="line-41">        addRequirements(swerve);</span>
-<span class="source-line-no">042</span><span id="line-42">    }</span>
-<span class="source-line-no">043</span><span id="line-43"></span>
-<span class="source-line-no">044</span><span id="line-44">    @Override</span>
-<span class="source-line-no">045</span><span id="line-45">    public void execute() {</span>
-<span class="source-line-no">046</span><span id="line-46">        speed.update();</span>
+<span class="source-line-no">030</span><span id="line-30">    private final DriveInputProcessor speed;</span>
+<span class="source-line-no">031</span><span id="line-31"></span>
+<span class="source-line-no">032</span><span id="line-32">    private final PIDController headingController;</span>
+<span class="source-line-no">033</span><span id="line-33"></span>
+<span class="source-line-no">034</span><span id="line-34">    public SwerveDriveRotate(CommandXboxController driver, Rotation2d rotation) {</span>
+<span class="source-line-no">035</span><span id="line-35">        this.swerve = Swerve.getInstance();</span>
+<span class="source-line-no">036</span><span id="line-36">        this.rotation = rotation;</span>
+<span class="source-line-no">037</span><span id="line-37">        this.driver = driver;</span>
+<span class="source-line-no">038</span><span id="line-38">        this.speed =</span>
+<span class="source-line-no">039</span><span id="line-39">                new DriveInputProcessor(</span>
+<span class="source-line-no">040</span><span id="line-40">                        driver,</span>
+<span class="source-line-no">041</span><span id="line-41">                        Drive.DEADBAND,</span>
+<span class="source-line-no">042</span><span id="line-42">                        Drive.POWER,</span>
+<span class="source-line-no">043</span><span id="line-43">                        SwerveSettings.Constraints.MAX_VELOCITY_M_PER_S,</span>
+<span class="source-line-no">044</span><span id="line-44">                        SwerveSettings.Constraints.MAX_ACCEL_M_PER_S_SQUARED,</span>
+<span class="source-line-no">045</span><span id="line-45">                        Drive.RC);</span>
+<span class="source-line-no">046</span><span id="line-46">        addRequirements(swerve);</span>
 <span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">        SwerveRequest request = new SwerveRequest.FieldCentricFacingAngle()</span>
-<span class="source-line-no">049</span><span id="line-49">                .withTargetDirection(rotation)</span>
-<span class="source-line-no">050</span><span id="line-50">                .withVelocityX(speed.get().getX())</span>
-<span class="source-line-no">051</span><span id="line-51">                .withVelocityY(speed.get().getY())</span>
-<span class="source-line-no">052</span><span id="line-52">                .withHeadingPID(</span>
-<span class="source-line-no">053</span><span id="line-53">                        Gains.Swerve.Alignment.akP, Gains.Swerve.Alignment.akI, Gains.Swerve.Alignment.akD);</span>
-<span class="source-line-no">054</span><span id="line-54">        swerve.setControl(request);</span>
-<span class="source-line-no">055</span><span id="line-55">        DogLog.log(</span>
-<span class="source-line-no">056</span><span id="line-56">                "Swerve/Angle Minus Target Angle",</span>
-<span class="source-line-no">057</span><span id="line-57">                swerve.getPose().getRotation().minus(rotation).getDegrees());</span>
-<span class="source-line-no">058</span><span id="line-58">        DogLog.log("Swerve/Facing Angle", swerve.getPose().getRotation().getDegrees());</span>
+<span class="source-line-no">048</span><span id="line-48">        headingController =</span>
+<span class="source-line-no">049</span><span id="line-49">                new PIDController(</span>
+<span class="source-line-no">050</span><span id="line-50">                        SwerveGains.Alignment.akP,</span>
+<span class="source-line-no">051</span><span id="line-51">                        SwerveGains.Alignment.akI,</span>
+<span class="source-line-no">052</span><span id="line-52">                        SwerveGains.Alignment.akD);</span>
+<span class="source-line-no">053</span><span id="line-53">        headingController.enableContinuousInput(-Math.PI, Math.PI);</span>
+<span class="source-line-no">054</span><span id="line-54">    }</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">    @Override</span>
+<span class="source-line-no">057</span><span id="line-57">    public void initialize() {</span>
+<span class="source-line-no">058</span><span id="line-58">        headingController.reset();</span>
 <span class="source-line-no">059</span><span id="line-59">    }</span>
-<span class="source-line-no">060</span><span id="line-60">}</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">    @Override</span>
+<span class="source-line-no">062</span><span id="line-62">    public void execute() {</span>
+<span class="source-line-no">063</span><span id="line-63">        speed.update();</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">        Translation2d velocity = speed.get();</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">        double omega =</span>
+<span class="source-line-no">068</span><span id="line-68">                headingController.calculate(</span>
+<span class="source-line-no">069</span><span id="line-69">                        swerve.getRotation().getRadians(), rotation.getRadians()); // rotation.get?</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">        ChassisSpeeds speeds = new ChassisSpeeds(velocity.getX(), velocity.getY(), omega);</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">        boolean isFlipped = !Robot.isBlue();</span>
+<span class="source-line-no">074</span><span id="line-74">        swerve.runVelocity(</span>
+<span class="source-line-no">075</span><span id="line-75">                ChassisSpeeds.fromFieldRelativeSpeeds(</span>
+<span class="source-line-no">076</span><span id="line-76">                        speeds,</span>
+<span class="source-line-no">077</span><span id="line-77">                        isFlipped</span>
+<span class="source-line-no">078</span><span id="line-78">                                ? swerve.getRotation().plus(new Rotation2d(Math.PI))</span>
+<span class="source-line-no">079</span><span id="line-79">                                : swerve.getRotation()));</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">        Logger.recordOutput(</span>
+<span class="source-line-no">082</span><span id="line-82">                "Swerve/Angle Minus Target Angle",</span>
+<span class="source-line-no">083</span><span id="line-83">                swerve.getPose().getRotation().minus(rotation).getDegrees());</span>
+<span class="source-line-no">084</span><span id="line-84">        Logger.recordOutput("Swerve/Facing Angle", swerve.getPose().getRotation().getDegrees());</span>
+<span class="source-line-no">085</span><span id="line-85">    }</span>
+<span class="source-line-no">086</span><span id="line-86">}</span>
 
 
 

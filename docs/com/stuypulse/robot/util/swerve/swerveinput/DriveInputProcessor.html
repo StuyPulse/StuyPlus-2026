@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138186" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732126258" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -76,25 +76,29 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-37">DriveInputProcessor</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-42">DriveInputProcessor</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><h2>DriveInputProcessor</h2>
- <p>Class for processing driver input for the drivetrain. It's intended to replace StuyLib's VStream 
- and Filters and use pure WPILib and Java.</p>
- <p>This will be used to be as close as the original StuyLib implementation as possible</p>
- 
- It will be used for
+
+ <p>Class for processing driver input for the drivetrain. It's intended to replace StuyLib's
+ VStream and Filters and use pure WPILib and Java.
+
+ <p>This will be used to be as close as the original StuyLib implementation as possible It will be
+ used for
+
  <ul>
-   <li>Applying deadbands</li>
-   <li>Applying power curves</li>
-   <li>Limiting magnitude to 1</li>
-   <li>Scaling to max velocity</li>
-   <li>Applying rate limits</li>
-   <li>Applying a low pass filter</li>
+   <li>Applying deadbands
+   <li>Applying power curves
+   <li>Limiting magnitude to 1
+   <li>Scaling to max velocity
+   <li>Applying rate limits
+   <li>Applying a low pass filter
  </ul>
- 
- <p>To use within a command, create an instance of this class and call the <a href="#update()"><code>update()</code></a> method in the <code>Command.execute()</code> method of the command.</p>
- <p>To get the processed speed, call the <a href="#get()"><code>get()</code></a> method.</p></div>
+
+ <p>To use within a command, create an instance of this class and call the <a href="#update()"><code>update()</code></a>
+ method in the <code>Command.execute()</code> method of the command.
+
+ <p>To get the processed speed, call the <a href="#get()"><code>get()</code></a> method.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -175,8 +179,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyDeadband()" class="member-name-link">applyDeadband</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Apply a deadband on the X and Y axes to the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector
- using <code>MathUtil.applyDeadband(double, double, double)</code></div>
+<div class="block">Apply a deadband on the X and Y axes to the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector using
+ <code>MathUtil.applyDeadband(double, double, double)</code></div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyLimitMagnitudeToOne()" class="member-name-link">applyLimitMagnitudeToOne</a>()</code></div>
@@ -186,8 +190,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyLowPassFilter()" class="member-name-link">applyLowPassFilter</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies a low pass filter to <a href="#processedSpeed"><code>processedSpeed</code></a> using
- a <code>LinearFilter</code> for each axis.</div>
+<div class="block">Applies a low pass filter to <a href="#processedSpeed"><code>processedSpeed</code></a> using a <code>LinearFilter</code> for each axis.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyPowerCurve()" class="member-name-link">applyPowerCurve</a>()</code></div>
@@ -197,8 +200,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyRateLimit()" class="member-name-link">applyRateLimit</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies a rate limit to <a href="#processedSpeed"><code>processedSpeed</code></a> using 
- a <code>SlewRateLimiter</code> for each axis.</div>
+<div class="block">Applies a rate limit to <a href="#processedSpeed"><code>processedSpeed</code></a> using a <code>SlewRateLimiter</code> for each axis.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyScalingToMaxVelocity()" class="member-name-link">applyScalingToMaxVelocity</a>()</code></div>
@@ -240,56 +242,56 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="controller">
 <h3>controller</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.button.CommandXboxController</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-38">controller</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.button.CommandXboxController</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-43">controller</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="deadband">
 <h3>deadband</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-39">deadband</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-44">deadband</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="power">
 <h3>power</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-40">power</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-45">power</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="maxVelocity">
 <h3>maxVelocity</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-42">maxVelocity</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-48">maxVelocity</a></span></div>
 <div class="block">The max velocity in meters per second/</div>
 </section>
 </li>
 <li>
 <section class="detail" id="xRateLimiter">
 <h3>xRateLimiter</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.SlewRateLimiter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-44">xRateLimiter</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.SlewRateLimiter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-50">xRateLimiter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="yRateLimiter">
 <h3>yRateLimiter</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.SlewRateLimiter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-45">yRateLimiter</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.SlewRateLimiter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-51">yRateLimiter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="xLowPassFilter">
 <h3>xLowPassFilter</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.LinearFilter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-47">xLowPassFilter</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.LinearFilter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-53">xLowPassFilter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="yLowPassFilter">
 <h3>yLowPassFilter</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.LinearFilter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-48">yLowPassFilter</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.LinearFilter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-54">yLowPassFilter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="processedSpeed">
 <h3>processedSpeed</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Translation2d</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-53">processedSpeed</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Translation2d</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-57">processedSpeed</a></span></div>
 <div class="block">The speed vector after the full processing and filtering.</div>
 </section>
 </li>
@@ -304,14 +306,16 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(edu.wpi.first.wpilibj2.command.button.CommandXboxController,double,double,double,double,double)">
 <h3>DriveInputProcessor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-65">DriveInputProcessor</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj2.command.button.CommandXboxController&nbsp;controller,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-74">DriveInputProcessor</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj2.command.button.CommandXboxController&nbsp;controller,
  double&nbsp;deadband,
  double&nbsp;power,
  double&nbsp;maxVelocity,
  double&nbsp;maxAcceleration,
  double&nbsp;rc)</span></div>
 <div class="block"><h4>Constructor for the DriveInputProcessor</h4>
- <p>Creates a new DriveInputProcessor with the specified parameters and processes the input periodically.</p></div>
+
+ <p>Creates a new DriveInputProcessor with the specified parameters and processes the input
+ periodically.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>controller</code> - The CommandXboxController to get driver input from</dd>
@@ -334,7 +338,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getDriverInputAsVelocity()">
 <h3>getDriverInputAsVelocity</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-84">getDriverInputAsVelocity</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-99">getDriverInputAsVelocity</a></span>()</div>
 <div class="block">Read the raw joystick axes and store them as a velocity vector in <a href="#processedSpeed"><code>processedSpeed</code></a></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -345,9 +349,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyDeadband()">
 <h3>applyDeadband</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-95">applyDeadband</a></span>()</div>
-<div class="block">Apply a deadband on the X and Y axes to the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector
- using <code>MathUtil.applyDeadband(double, double, double)</code></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-110">applyDeadband</a></span>()</div>
+<div class="block">Apply a deadband on the X and Y axes to the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector using
+ <code>MathUtil.applyDeadband(double, double, double)</code></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This instance of the class</dd>
@@ -357,7 +361,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyLimitMagnitudeToOne()">
 <h3>applyLimitMagnitudeToOne</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-107">applyLimitMagnitudeToOne</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-122">applyLimitMagnitudeToOne</a></span>()</div>
 <div class="block">Limits the magnitude of the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector to 1</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -368,10 +372,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyPowerCurve()">
 <h3>applyPowerCurve</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-124">applyPowerCurve</a></span>()</div>
-<div class="block">Apply a power curve to the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector.
- The vector's magnitude is raised according to the configured power
- while preserving direction.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-138">applyPowerCurve</a></span>()</div>
+<div class="block">Apply a power curve to the current <a href="#processedSpeed"><code>processedSpeed</code></a> vector. The vector's magnitude is
+ raised according to the configured power while preserving direction.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This instance of the class</dd>
@@ -381,9 +384,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyScalingToMaxVelocity()">
 <h3>applyScalingToMaxVelocity</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-135">applyScalingToMaxVelocity</a></span>()</div>
-<div class="block">Scale the <a href="#processedSpeed"><code>processedSpeed</code></a> vector to the robot's maximum velocity.
- Multiplies the current vector by maxVelocity (m/s).</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-150">applyScalingToMaxVelocity</a></span>()</div>
+<div class="block">Scale the <a href="#processedSpeed"><code>processedSpeed</code></a> vector to the robot's maximum velocity. Multiplies the
+ current vector by maxVelocity (m/s).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This instance of the class</dd>
@@ -393,11 +396,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyRateLimit()">
 <h3>applyRateLimit</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-148">applyRateLimit</a></span>()</div>
-<div class="block">Applies a rate limit to <a href="#processedSpeed"><code>processedSpeed</code></a> using 
- a <code>SlewRateLimiter</code> for each axis. 
- This limits the rate of change of the velocity vector to the 
- max acceleration (m/s^2).</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-162">applyRateLimit</a></span>()</div>
+<div class="block">Applies a rate limit to <a href="#processedSpeed"><code>processedSpeed</code></a> using a <code>SlewRateLimiter</code> for each axis. This limits the rate of change of
+ the velocity vector to the max acceleration (m/s^2).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This instance of the class</dd>
@@ -407,10 +408,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyLowPassFilter()">
 <h3>applyLowPassFilter</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-162">applyLowPassFilter</a></span>()</div>
-<div class="block">Applies a low pass filter to <a href="#processedSpeed"><code>processedSpeed</code></a> using
- a <code>LinearFilter</code> for each axis. 
- This smooths out the velocity vector and reduces noise.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-176">applyLowPassFilter</a></span>()</div>
+<div class="block">Applies a low pass filter to <a href="#processedSpeed"><code>processedSpeed</code></a> using a <code>LinearFilter</code> for each axis. This smooths out the velocity vector
+ and reduces noise.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This instance of the class</dd>
@@ -420,16 +420,16 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="update()">
 <h3>update</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-175">update</a></span>()</div>
-<div class="block">Update method that processes all filters and updates the filtered speed.
- This should be called within the start of the <code>Command.execute()</code> 
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-188">update</a></span>()</div>
+<div class="block">Update method that processes all filters and updates the filtered speed. This should be
+ called within the start of the <code>Command.execute()</code>
  method of the command using DriveInputProcessor.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="get()">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Translation2d</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-189">get</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Translation2d</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveInputProcessor.html#line-203">get</a></span>()</div>
 <div class="block">Get the processed speed.</div>
 <dl class="notes">
 <dt>Returns:</dt>

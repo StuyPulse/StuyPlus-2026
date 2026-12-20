@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../script.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1784676138284" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1797732131634" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -76,12 +76,15 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-14">Tool</a></span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-19">Tool</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><h2>Tool</h2>
- <p>A class that represents a tool that can be run. This is for simple actions and doesn't take in any arguments.
- For tools that take in arguments, use <a href="ArgumentedTool.html" title="class in tools.ToolClasses"><code>ArgumentedTool</code></a> instead.
- <p>To use, simply extend this class and implement the <a href="#execute()"><code>execute()</code></a> method. Then, to run the tool, simply call the <a href="#run()"><code>run()</code></a> method.</div>
+
+ <p>A class that represents a tool that can be run. This is for simple actions and doesn't take in
+ any arguments. For tools that take in arguments, use <a href="ArgumentedTool.html" title="class in tools.ToolClasses"><code>ArgumentedTool</code></a> instead.
+
+ <p>To use, simply extend this class and implement the <a href="#execute()"><code>execute()</code></a> method. Then, to run the
+ tool, simply call the <a href="#run()"><code>run()</code></a> method.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -143,8 +146,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>Tool</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-18">Tool</a></span>()</div>
-<div class="block">Default constructor for the tool. This is protected to prevent instantiation of the tool without extending it.</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-24">Tool</a></span>()</div>
+<div class="block">Default constructor for the tool. This is protected to prevent instantiation of the tool
+ without extending it.</div>
 </section>
 </li>
 </ul>
@@ -158,14 +162,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="execute()">
 <h3>execute</h3>
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-25">execute</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-27">execute</a></span>()</div>
 <div class="block">The functionality for the tool. Must be implemented.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="run()">
 <h3>run</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-29">run</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/ToolClasses/Tool.html#line-30">run</a></span>()</div>
 <div class="block">The main entry point for the tool. This will call the <a href="#execute()"><code>execute()</code></a> method.</div>
 </section>
 </li>

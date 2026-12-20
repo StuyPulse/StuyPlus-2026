@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.commands.swerve, class: SwerveResetPose">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138230" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732126832" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -18,26 +18,20 @@
 <span class="source-line-no">005</span><span id="line-5">/***************************************************************/</span>
 <span class="source-line-no">006</span><span id="line-6">package com.stuypulse.robot.commands.swerve;</span>
 <span class="source-line-no">007</span><span id="line-7"></span>
-<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.subsystems.swerve.CommandSwerveDrivetrain;</span>
+<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.subsystems.swerve.Swerve;</span>
 <span class="source-line-no">009</span><span id="line-9">import edu.wpi.first.math.geometry.Pose2d;</span>
 <span class="source-line-no">010</span><span id="line-10">import edu.wpi.first.wpilibj2.command.InstantCommand;</span>
-<span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">public class SwerveResetPose extends InstantCommand {</span>
-<span class="source-line-no">013</span><span id="line-13"></span>
-<span class="source-line-no">014</span><span id="line-14">    private final CommandSwerveDrivetrain swerve;</span>
-<span class="source-line-no">015</span><span id="line-15"></span>
-<span class="source-line-no">016</span><span id="line-16">    private final Pose2d newPose;</span>
+<span class="source-line-no">011</span><span id="line-11">import java.util.function.Supplier;</span>
+<span class="source-line-no">012</span><span id="line-12"></span>
+<span class="source-line-no">013</span><span id="line-13">public class SwerveResetPose extends InstantCommand {</span>
+<span class="source-line-no">014</span><span id="line-14">    public SwerveResetPose(Pose2d newPose) {</span>
+<span class="source-line-no">015</span><span id="line-15">        super(() -&gt; Swerve.getInstance().resetPose(newPose));</span>
+<span class="source-line-no">016</span><span id="line-16">    }</span>
 <span class="source-line-no">017</span><span id="line-17"></span>
-<span class="source-line-no">018</span><span id="line-18">    public SwerveResetPose(Pose2d newPose) {</span>
-<span class="source-line-no">019</span><span id="line-19">        swerve = CommandSwerveDrivetrain.getInstance();</span>
-<span class="source-line-no">020</span><span id="line-20">        this.newPose = newPose;</span>
-<span class="source-line-no">021</span><span id="line-21">    }</span>
-<span class="source-line-no">022</span><span id="line-22"></span>
-<span class="source-line-no">023</span><span id="line-23">    @Override</span>
-<span class="source-line-no">024</span><span id="line-24">    public void execute() {</span>
-<span class="source-line-no">025</span><span id="line-25">        swerve.resetPose(newPose);</span>
-<span class="source-line-no">026</span><span id="line-26">    }</span>
-<span class="source-line-no">027</span><span id="line-27">}</span>
+<span class="source-line-no">018</span><span id="line-18">    public SwerveResetPose(Supplier&lt;Pose2d&gt; poseSupplier) {</span>
+<span class="source-line-no">019</span><span id="line-19">        super(() -&gt; Swerve.getInstance().resetPose(poseSupplier.get()));</span>
+<span class="source-line-no">020</span><span id="line-20">    }</span>
+<span class="source-line-no">021</span><span id="line-21">}</span>
 
 
 

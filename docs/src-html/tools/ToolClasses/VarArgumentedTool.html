@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: tools.ToolClasses, class: VarArgumentedTool">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../javadocs.js"></script><script defer type="module" src="../../../svgs.js"></script><script defer type="module" src="../../../utils.js"></script><script defer type="module" src="../../../theme.js"></script><link rel="icon" href="../../../favicon.ico?t=1784676138280" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../javadocs.js"></script><script defer type="module" src="../../../svgs.js"></script><script defer type="module" src="../../../utils.js"></script><script defer type="module" src="../../../theme.js"></script><link rel="icon" href="../../../favicon.ico?t=1797732131523" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -27,78 +27,99 @@
 <span class="source-line-no">014</span><span id="line-14"></span>
 <span class="source-line-no">015</span><span id="line-15">    @SuppressWarnings("unchecked")</span>
 <span class="source-line-no">016</span><span id="line-16">    private List&lt;V&gt; parseArguments(String rawArgs) {</span>
-<span class="source-line-no">017</span><span id="line-17">        String[] argStrings = rawArgs.split(" (?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)"); // split by spaces if not within single or double quotes</span>
-<span class="source-line-no">018</span><span id="line-18">        List&lt;V&gt; arguments = new ArrayList&lt;V&gt;();</span>
-<span class="source-line-no">019</span><span id="line-19">        for (int i = 0; i &lt; argStrings.length; i++) {</span>
-<span class="source-line-no">020</span><span id="line-20">            argStrings[i] = argStrings[i].replaceAll("^\"|\"$|^'|'$", ""); // remove surrounding quotes</span>
-<span class="source-line-no">021</span><span id="line-21">            if (this.argumentType == String.class) {</span>
-<span class="source-line-no">022</span><span id="line-22">                arguments.add(((V) argStrings[i]));</span>
-<span class="source-line-no">023</span><span id="line-23">                continue;</span>
-<span class="source-line-no">024</span><span id="line-24">            }</span>
-<span class="source-line-no">025</span><span id="line-25"></span>
-<span class="source-line-no">026</span><span id="line-26">            switch (this.argumentType.getSimpleName()) {</span>
-<span class="source-line-no">027</span><span id="line-27">                case "Integer", "int" -&gt; {</span>
-<span class="source-line-no">028</span><span id="line-28">                    try {</span>
-<span class="source-line-no">029</span><span id="line-29">                        arguments.add((V) Integer.valueOf(argStrings[i]));</span>
-<span class="source-line-no">030</span><span id="line-30">                    } catch (Exception e) {</span>
-<span class="source-line-no">031</span><span id="line-31">                        System.err.println("Failed to parse argument " + argStrings[i] + " into an integer. Skipping.");</span>
-<span class="source-line-no">032</span><span id="line-32">                    }</span>
-<span class="source-line-no">033</span><span id="line-33">                }</span>
-<span class="source-line-no">034</span><span id="line-34">                case "Double", "double" -&gt; {</span>
-<span class="source-line-no">035</span><span id="line-35">                    try {</span>
-<span class="source-line-no">036</span><span id="line-36">                        arguments.add((V) Double.valueOf(argStrings[i]));</span>
-<span class="source-line-no">037</span><span id="line-37">                    } catch (Exception e) {</span>
-<span class="source-line-no">038</span><span id="line-38">                        System.err.println("Failed to parse argument " + argStrings[i] + " into a double. Skipping.");</span>
-<span class="source-line-no">039</span><span id="line-39">                    }</span>
-<span class="source-line-no">040</span><span id="line-40">                }</span>
-<span class="source-line-no">041</span><span id="line-41">                case "Boolean", "boolean" -&gt; {</span>
-<span class="source-line-no">042</span><span id="line-42">                    if (argStrings[i].equalsIgnoreCase("true") || argStrings[i].equalsIgnoreCase("false")) {</span>
-<span class="source-line-no">043</span><span id="line-43">                        arguments.add((V) Boolean.valueOf(argStrings[i]));</span>
-<span class="source-line-no">044</span><span id="line-44">                    } else {</span>
-<span class="source-line-no">045</span><span id="line-45">                        System.err.println("Failed to parse argument " + argStrings[i] + " into a boolean. Skipping.");</span>
-<span class="source-line-no">046</span><span id="line-46">                    }</span>
-<span class="source-line-no">047</span><span id="line-47">                }</span>
-<span class="source-line-no">048</span><span id="line-48">                default -&gt; {</span>
-<span class="source-line-no">049</span><span id="line-49">                    if (this.argumentType.isEnum()) {</span>
-<span class="source-line-no">050</span><span id="line-50">                        try {</span>
-<span class="source-line-no">051</span><span id="line-51">                            String enumName = (String) argStrings[i];</span>
-<span class="source-line-no">052</span><span id="line-52">                            Enum&lt;?&gt; match = null;</span>
-<span class="source-line-no">053</span><span id="line-53">                            for (Enum&lt;?&gt; c : (Enum&lt;?&gt;[]) this.argumentType.getEnumConstants()) {</span>
-<span class="source-line-no">054</span><span id="line-54">                                if (c.name().equalsIgnoreCase(enumName)) {</span>
-<span class="source-line-no">055</span><span id="line-55">                                    match = c;</span>
-<span class="source-line-no">056</span><span id="line-56">                                    break;</span>
-<span class="source-line-no">057</span><span id="line-57">                                }</span>
-<span class="source-line-no">058</span><span id="line-58">                            }</span>
-<span class="source-line-no">059</span><span id="line-59"></span>
-<span class="source-line-no">060</span><span id="line-60">                            if (match == null) {</span>
-<span class="source-line-no">061</span><span id="line-61">                                throw new IllegalArgumentException(); // to be caught by catch block</span>
-<span class="source-line-no">062</span><span id="line-62">                            }</span>
-<span class="source-line-no">063</span><span id="line-63">                            arguments.add((V) match);</span>
-<span class="source-line-no">064</span><span id="line-64">                        } catch (Exception e) {</span>
-<span class="source-line-no">065</span><span id="line-65">                            System.err.println("Failed to parse argument " + argStrings[i] + " into an enum of type " + this.argumentType.getSimpleName() + ". Skipping.");</span>
-<span class="source-line-no">066</span><span id="line-66">                        }</span>
-<span class="source-line-no">067</span><span id="line-67">                    } else {</span>
-<span class="source-line-no">068</span><span id="line-68">                        System.err.println("Unsupported argument type: " + this.argumentType.getSimpleName());</span>
-<span class="source-line-no">069</span><span id="line-69">                    }</span>
-<span class="source-line-no">070</span><span id="line-70">                }</span>
-<span class="source-line-no">071</span><span id="line-71">            }</span>
-<span class="source-line-no">072</span><span id="line-72">        }</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">        return arguments;</span>
-<span class="source-line-no">075</span><span id="line-75">    }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">    protected VarArgumentedTool(Class&lt;?&gt; argumentType, String description) {</span>
-<span class="source-line-no">078</span><span id="line-78">        this.argumentType = argumentType;</span>
-<span class="source-line-no">079</span><span id="line-79">        this.description = description;</span>
-<span class="source-line-no">080</span><span id="line-80">    }</span>
-<span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">    protected abstract void execute(List&lt;V&gt; arguments);</span>
-<span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">    public final void run(String rawArgs) {</span>
-<span class="source-line-no">085</span><span id="line-85">        List&lt;V&gt; arguments = parseArguments(rawArgs);</span>
-<span class="source-line-no">086</span><span id="line-86">        execute(arguments);</span>
-<span class="source-line-no">087</span><span id="line-87">    }</span>
-<span class="source-line-no">088</span><span id="line-88">}</span>
+<span class="source-line-no">017</span><span id="line-17">        String[] argStrings =</span>
+<span class="source-line-no">018</span><span id="line-18">                rawArgs.split(</span>
+<span class="source-line-no">019</span><span id="line-19">                        " (?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)"); // split by spaces if not</span>
+<span class="source-line-no">020</span><span id="line-20">        // within single or double</span>
+<span class="source-line-no">021</span><span id="line-21">        // quotes</span>
+<span class="source-line-no">022</span><span id="line-22">        List&lt;V&gt; arguments = new ArrayList&lt;V&gt;();</span>
+<span class="source-line-no">023</span><span id="line-23">        for (int i = 0; i &lt; argStrings.length; i++) {</span>
+<span class="source-line-no">024</span><span id="line-24">            argStrings[i] =</span>
+<span class="source-line-no">025</span><span id="line-25">                    argStrings[i].replaceAll("^\"|\"$|^'|'$", ""); // remove surrounding quotes</span>
+<span class="source-line-no">026</span><span id="line-26">            if (this.argumentType == String.class) {</span>
+<span class="source-line-no">027</span><span id="line-27">                arguments.add(((V) argStrings[i]));</span>
+<span class="source-line-no">028</span><span id="line-28">                continue;</span>
+<span class="source-line-no">029</span><span id="line-29">            }</span>
+<span class="source-line-no">030</span><span id="line-30"></span>
+<span class="source-line-no">031</span><span id="line-31">            switch (this.argumentType.getSimpleName()) {</span>
+<span class="source-line-no">032</span><span id="line-32">                case "Integer", "int" -&gt; {</span>
+<span class="source-line-no">033</span><span id="line-33">                    try {</span>
+<span class="source-line-no">034</span><span id="line-34">                        arguments.add((V) Integer.valueOf(argStrings[i]));</span>
+<span class="source-line-no">035</span><span id="line-35">                    } catch (Exception e) {</span>
+<span class="source-line-no">036</span><span id="line-36">                        System.err.println(</span>
+<span class="source-line-no">037</span><span id="line-37">                                "Failed to parse argument "</span>
+<span class="source-line-no">038</span><span id="line-38">                                        + argStrings[i]</span>
+<span class="source-line-no">039</span><span id="line-39">                                        + " into an integer. Skipping.");</span>
+<span class="source-line-no">040</span><span id="line-40">                    }</span>
+<span class="source-line-no">041</span><span id="line-41">                }</span>
+<span class="source-line-no">042</span><span id="line-42">                case "Double", "double" -&gt; {</span>
+<span class="source-line-no">043</span><span id="line-43">                    try {</span>
+<span class="source-line-no">044</span><span id="line-44">                        arguments.add((V) Double.valueOf(argStrings[i]));</span>
+<span class="source-line-no">045</span><span id="line-45">                    } catch (Exception e) {</span>
+<span class="source-line-no">046</span><span id="line-46">                        System.err.println(</span>
+<span class="source-line-no">047</span><span id="line-47">                                "Failed to parse argument "</span>
+<span class="source-line-no">048</span><span id="line-48">                                        + argStrings[i]</span>
+<span class="source-line-no">049</span><span id="line-49">                                        + " into a double. Skipping.");</span>
+<span class="source-line-no">050</span><span id="line-50">                    }</span>
+<span class="source-line-no">051</span><span id="line-51">                }</span>
+<span class="source-line-no">052</span><span id="line-52">                case "Boolean", "boolean" -&gt; {</span>
+<span class="source-line-no">053</span><span id="line-53">                    if (argStrings[i].equalsIgnoreCase("true")</span>
+<span class="source-line-no">054</span><span id="line-54">                            || argStrings[i].equalsIgnoreCase("false")) {</span>
+<span class="source-line-no">055</span><span id="line-55">                        arguments.add((V) Boolean.valueOf(argStrings[i]));</span>
+<span class="source-line-no">056</span><span id="line-56">                    } else {</span>
+<span class="source-line-no">057</span><span id="line-57">                        System.err.println(</span>
+<span class="source-line-no">058</span><span id="line-58">                                "Failed to parse argument "</span>
+<span class="source-line-no">059</span><span id="line-59">                                        + argStrings[i]</span>
+<span class="source-line-no">060</span><span id="line-60">                                        + " into a boolean. Skipping.");</span>
+<span class="source-line-no">061</span><span id="line-61">                    }</span>
+<span class="source-line-no">062</span><span id="line-62">                }</span>
+<span class="source-line-no">063</span><span id="line-63">                default -&gt; {</span>
+<span class="source-line-no">064</span><span id="line-64">                    if (this.argumentType.isEnum()) {</span>
+<span class="source-line-no">065</span><span id="line-65">                        try {</span>
+<span class="source-line-no">066</span><span id="line-66">                            String enumName = (String) argStrings[i];</span>
+<span class="source-line-no">067</span><span id="line-67">                            Enum&lt;?&gt; match = null;</span>
+<span class="source-line-no">068</span><span id="line-68">                            for (Enum&lt;?&gt; c : (Enum&lt;?&gt;[]) this.argumentType.getEnumConstants()) {</span>
+<span class="source-line-no">069</span><span id="line-69">                                if (c.name().equalsIgnoreCase(enumName)) {</span>
+<span class="source-line-no">070</span><span id="line-70">                                    match = c;</span>
+<span class="source-line-no">071</span><span id="line-71">                                    break;</span>
+<span class="source-line-no">072</span><span id="line-72">                                }</span>
+<span class="source-line-no">073</span><span id="line-73">                            }</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">                            if (match == null) {</span>
+<span class="source-line-no">076</span><span id="line-76">                                throw new IllegalArgumentException(); // to be caught by catch block</span>
+<span class="source-line-no">077</span><span id="line-77">                            }</span>
+<span class="source-line-no">078</span><span id="line-78">                            arguments.add((V) match);</span>
+<span class="source-line-no">079</span><span id="line-79">                        } catch (Exception e) {</span>
+<span class="source-line-no">080</span><span id="line-80">                            System.err.println(</span>
+<span class="source-line-no">081</span><span id="line-81">                                    "Failed to parse argument "</span>
+<span class="source-line-no">082</span><span id="line-82">                                            + argStrings[i]</span>
+<span class="source-line-no">083</span><span id="line-83">                                            + " into an enum of type "</span>
+<span class="source-line-no">084</span><span id="line-84">                                            + this.argumentType.getSimpleName()</span>
+<span class="source-line-no">085</span><span id="line-85">                                            + ". Skipping.");</span>
+<span class="source-line-no">086</span><span id="line-86">                        }</span>
+<span class="source-line-no">087</span><span id="line-87">                    } else {</span>
+<span class="source-line-no">088</span><span id="line-88">                        System.err.println(</span>
+<span class="source-line-no">089</span><span id="line-89">                                "Unsupported argument type: " + this.argumentType.getSimpleName());</span>
+<span class="source-line-no">090</span><span id="line-90">                    }</span>
+<span class="source-line-no">091</span><span id="line-91">                }</span>
+<span class="source-line-no">092</span><span id="line-92">            }</span>
+<span class="source-line-no">093</span><span id="line-93">        }</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">        return arguments;</span>
+<span class="source-line-no">096</span><span id="line-96">    }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">    protected VarArgumentedTool(Class&lt;?&gt; argumentType, String description) {</span>
+<span class="source-line-no">099</span><span id="line-99">        this.argumentType = argumentType;</span>
+<span class="source-line-no">100</span><span id="line-100">        this.description = description;</span>
+<span class="source-line-no">101</span><span id="line-101">    }</span>
+<span class="source-line-no">102</span><span id="line-102"></span>
+<span class="source-line-no">103</span><span id="line-103">    protected abstract void execute(List&lt;V&gt; arguments);</span>
+<span class="source-line-no">104</span><span id="line-104"></span>
+<span class="source-line-no">105</span><span id="line-105">    public final void run(String rawArgs) {</span>
+<span class="source-line-no">106</span><span id="line-106">        List&lt;V&gt; arguments = parseArguments(rawArgs);</span>
+<span class="source-line-no">107</span><span id="line-107">        execute(arguments);</span>
+<span class="source-line-no">108</span><span id="line-108">    }</span>
+<span class="source-line-no">109</span><span id="line-109">}</span>
 
 
 

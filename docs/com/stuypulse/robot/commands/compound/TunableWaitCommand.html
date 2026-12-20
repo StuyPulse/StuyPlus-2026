@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138090" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732123832" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -84,10 +84,10 @@ loadScripts(document, 'script');</script>
 <dd><code>edu.wpi.first.util.sendable.Sendable</code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-18">TunableWaitCommand</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-19">TunableWaitCommand</a></span>
 <span class="extends-implements">extends edu.wpi.first.wpilibj2.command.WaitCommand</span></div>
-<div class="block">A command that does nothing but takes a specified amount of time to finish
- based on a tunable value.</div>
+<div class="block">A command that does nothing but takes a specified amount of time to finish based on a tunable
+ value.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -109,7 +109,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final edu.wpi.first.networktables.DoubleSubscriber</code></div>
+<div class="col-first even-row-color"><code>private final org.littletonrobotics.junction.networktables.LoggedNetworkNumber</code></div>
 <div class="col-second even-row-color"><code><a href="#tunable" class="member-name-link">tunable</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>private static final double</code></div>
@@ -129,20 +129,18 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(edu.wpi.first.networktables.DoubleSubscriber)" class="member-name-link">TunableWaitCommand</a><wbr>(edu.wpi.first.networktables.DoubleSubscriber&nbsp;tunable)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a tunable wait command based on a DogLog tunable's DoubleSubscriber</div>
-</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String)" class="member-name-link">TunableWaitCommand</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Creates a tunable wait command by <strong>creating</strong> a tunable at the path specified
- 
- Initializes the tunable to a default value of 0.0</div>
-</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,double)" class="member-name-link">TunableWaitCommand</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName,
- double&nbsp;defaultValue)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String)" class="member-name-link">TunableWaitCommand</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a tunable wait command by <strong>creating</strong> a tunable at the path specified</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,double)" class="member-name-link">TunableWaitCommand</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName,
+ double&nbsp;defaultValue)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a tunable wait command by <strong>creating</strong> a tunable at the path specified</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.littletonrobotics.junction.networktables.LoggedNetworkNumber)" class="member-name-link">TunableWaitCommand</a><wbr>(org.littletonrobotics.junction.networktables.LoggedNetworkNumber&nbsp;tunable)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a tunable wait command based on a Advantagekit tunable's LoggedNetworkNumber</div>
 </div>
 </div>
 </section>
@@ -193,7 +191,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tunableDefaultValue">
 <h3>tunableDefaultValue</h3>
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-19">tunableDefaultValue</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-20">tunableDefaultValue</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -207,7 +205,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tunable">
 <h3>tunable</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.networktables.DoubleSubscriber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-20">tunable</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.littletonrobotics.junction.networktables.LoggedNetworkNumber</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-21">tunable</a></span></div>
 </section>
 </li>
 </ul>
@@ -219,38 +217,38 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(edu.wpi.first.networktables.DoubleSubscriber)">
+<section class="detail" id="&lt;init&gt;(org.littletonrobotics.junction.networktables.LoggedNetworkNumber)">
 <h3>TunableWaitCommand</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-31">TunableWaitCommand</a></span><wbr><span class="parameters">(edu.wpi.first.networktables.DoubleSubscriber&nbsp;tunable)</span></div>
-<div class="block">Creates a tunable wait command based on a DogLog tunable's DoubleSubscriber</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-36">TunableWaitCommand</a></span><wbr><span class="parameters">(org.littletonrobotics.junction.networktables.LoggedNetworkNumber&nbsp;tunable)</span></div>
+<div class="block">Creates a tunable wait command based on a Advantagekit tunable's LoggedNetworkNumber</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>tunable</code> - The DoubleSubscriber instance returned by creation of a <code>DogLog.tunable(String, double)</code></dd>
+<dd><code>tunable</code> - The LoggedNetworkNumber instance returned by creation of a <code>(String, double)</code></dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String)">
 <h3>TunableWaitCommand</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-43">TunableWaitCommand</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-49">TunableWaitCommand</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName)</span></div>
 <div class="block">Creates a tunable wait command by <strong>creating</strong> a tunable at the path specified
- 
- Initializes the tunable to a default value of 0.0</div>
+
+ <p>Initializes the tunable to a default value of 0.0</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>tunableName</code> - path and name of the <code>DogLog.tunable(String, double)</code> created</dd>
+<dd><code>tunableName</code> - path and name of the <code>(String, double)</code> created</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,double)">
 <h3>TunableWaitCommand</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-53">TunableWaitCommand</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-59">TunableWaitCommand</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tunableName,
  double&nbsp;defaultValue)</span></div>
 <div class="block">Creates a tunable wait command by <strong>creating</strong> a tunable at the path specified</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>tunableName</code> - path and name of the <code>DogLog.tunable(String, double)</code> created</dd>
+<dd><code>tunableName</code> - path and name of the <code>(String, double) </code> created</dd>
 <dd><code>defaultValue</code> - value the tunable will be initialized to</dd>
 </dl>
 </section>
@@ -266,13 +264,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="makeTunableName(java.lang.String)">
 <h3>makeTunableName</h3>
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">@NonNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-22">makeTunableName</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rawName)</span></div>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">@NonNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-23">makeTunableName</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rawName)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="isFinished()">
 <h3>isFinished</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-58">isFinished</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-63">isFinished</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>isFinished</code>&nbsp;in class&nbsp;<code>edu.wpi.first.wpilibj2.command.WaitCommand</code></dd>
@@ -282,7 +280,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="initSendable(edu.wpi.first.util.sendable.SendableBuilder)">
 <h3>initSendable</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-63">initSendable</a></span><wbr><span class="parameters">(edu.wpi.first.util.sendable.SendableBuilder&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/commands/compound/TunableWaitCommand.html#line-68">initSendable</a></span><wbr><span class="parameters">(edu.wpi.first.util.sendable.SendableBuilder&nbsp;builder)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>initSendable</code>&nbsp;in interface&nbsp;<code>edu.wpi.first.util.sendable.Sendable</code></dd>

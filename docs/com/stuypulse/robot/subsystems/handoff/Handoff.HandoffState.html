@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138158" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732124254" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="Handoff.html" title="class in com.stuypulse.robot.subsystems.handoff">Handoff</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.html#line-44">Handoff.HandoffState</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.html#line-71">Handoff.HandoffState</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a>&gt;</span></div>
 <div class="block">Enum representing the different possible states of the handoff.</div>
 </section>
@@ -208,21 +208,21 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="IDLE">
 <h3>IDLE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-46">IDLE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-73">IDLE</a></span></div>
 <div class="block">Handoff is stopped.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FORWARD">
 <h3>FORWARD</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-48">FORWARD</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-75">FORWARD</a></span></div>
 <div class="block">The handoff runs forward.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="REVERSE">
 <h3>REVERSE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-50">REVERSE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-77">REVERSE</a></span></div>
 <div class="block">The handoff runs backward.</div>
 </section>
 </li>
@@ -237,7 +237,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="targetVoltage">
 <h3>targetVoltage</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Voltage</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-53">targetVoltage</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Voltage</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-80">targetVoltage</a></span></div>
 <div class="block">The target voltage of the handoff motor.</div>
 </section>
 </li>
@@ -252,7 +252,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="&lt;init&gt;(edu.wpi.first.units.measure.Voltage)">
 <h3>HandoffState</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-59">HandoffState</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Voltage&nbsp;targetVoltage)</span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-87">HandoffState</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Voltage&nbsp;targetVoltage)</span></div>
 <div class="block">Constructs a HandoffState with the given target voltage.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -271,7 +271,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-44">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-71">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -283,7 +283,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-44">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Handoff.HandoffState.html" title="enum class in com.stuypulse.robot.subsystems.handoff">Handoff.HandoffState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-71">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -302,7 +302,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="getTargetVoltage()">
 <h3>getTargetVoltage</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Voltage</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-67">getTargetVoltage</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Voltage</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/handoff/Handoff.HandoffState.html#line-96">getTargetVoltage</a></span>()</div>
 <div class="block">Gets the target voltage of the handoff motor in the corresponding state.</div>
 <dl class="notes">
 <dt>Returns:</dt>

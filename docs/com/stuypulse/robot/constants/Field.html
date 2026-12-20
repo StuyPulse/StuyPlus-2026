@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../script.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1784676138132" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1797732124177" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var pathtoroot = "../../../../";
 loadScripts(document, 'script');</script>
@@ -69,7 +69,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-25">Field</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-31">Field</a></span></div>
 <div class="block">This interface stores information about the field elements.</div>
 </section>
 <section class="summary">
@@ -106,46 +106,52 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
 <div class="col-second odd-row-color"><code><a href="#allianceZone" class="member-name-link">allianceZone</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final <a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a>[]</code></div>
-<div class="col-second even-row-color"><code><a href="#APRILTAGS" class="member-name-link">APRILTAGS</a></code></div>
+<div class="col-first even-row-color"><code>static final edu.wpi.first.apriltag.AprilTagFieldLayout</code></div>
+<div class="col-second even-row-color"><code><a href="#APRIL_TAG_LAYOUT" class="member-name-link">APRIL_TAG_LAYOUT</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final int[]</code></div>
-<div class="col-second odd-row-color"><code><a href="#BLUE_HP_TAG_IDS" class="member-name-link">BLUE_HP_TAG_IDS</a></code></div>
+<div class="col-first odd-row-color"><code>static final <a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a>[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#APRILTAGS" class="member-name-link">APRILTAGS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final int[]</code></div>
-<div class="col-second even-row-color"><code><a href="#BLUE_HUB_TAG_IDS" class="member-name-link">BLUE_HUB_TAG_IDS</a></code></div>
+<div class="col-second even-row-color"><code><a href="#BLUE_HP_TAG_IDS" class="member-name-link">BLUE_HP_TAG_IDS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static final int[]</code></div>
-<div class="col-second odd-row-color"><code><a href="#BLUE_TOWER_TAG_IDS" class="member-name-link">BLUE_TOWER_TAG_IDS</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#BLUE_HUB_TAG_IDS" class="member-name-link">BLUE_HUB_TAG_IDS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final int[]</code></div>
-<div class="col-second even-row-color"><code><a href="#BLUE_TRENCH_TAG_IDS" class="member-name-link">BLUE_TRENCH_TAG_IDS</a></code></div>
+<div class="col-second even-row-color"><code><a href="#BLUE_TOWER_TAG_IDS" class="member-name-link">BLUE_TOWER_TAG_IDS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
-<div class="col-second odd-row-color"><code><a href="#blueHubCenter" class="member-name-link">blueHubCenter</a></code></div>
+<div class="col-first odd-row-color"><code>static final int[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#BLUE_TRENCH_TAG_IDS" class="member-name-link">BLUE_TRENCH_TAG_IDS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
-<div class="col-second even-row-color"><code><a href="#EMPTY_FIELD_POSE2D" class="member-name-link">EMPTY_FIELD_POSE2D</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-second even-row-color"><code><a href="#blueHubCenter" class="member-name-link">blueHubCenter</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
+<div class="col-second odd-row-color"><code><a href="#EMPTY_FIELD_POSE2D" class="member-name-link">EMPTY_FIELD_POSE2D</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">EMPTY FIELD POSES ***</div>
 </div>
-<div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose3d</code></div>
-<div class="col-second odd-row-color"><code><a href="#EMPTY_FIELD_POSE3D" class="member-name-link">EMPTY_FIELD_POSE3D</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final edu.wpi.first.wpilibj.smartdashboard.Field2d</code></div>
-<div class="col-second even-row-color"><code><a href="#FIELD2D" class="member-name-link">FIELD2D</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
-<div class="col-second odd-row-color"><code><a href="#hubCenter" class="member-name-link">hubCenter</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final edu.wpi.first.math.geometry.Pose3d</code></div>
-<div class="col-second even-row-color"><code><a href="#hubCenter3d" class="member-name-link">hubCenter3d</a></code></div>
+<div class="col-second even-row-color"><code><a href="#EMPTY_FIELD_POSE3D" class="member-name-link">EMPTY_FIELD_POSE3D</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
-<div class="col-second odd-row-color"><code><a href="#leftFerryZone" class="member-name-link">leftFerryZone</a></code></div>
+<div class="col-first odd-row-color"><code>static final edu.wpi.first.wpilibj.smartdashboard.Field2d</code></div>
+<div class="col-second odd-row-color"><code><a href="#FIELD2D" class="member-name-link">FIELD2D</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final double</code></div>
-<div class="col-second even-row-color"><code><a href="#LENGTH" class="member-name-link">LENGTH</a></code></div>
+<div class="col-first even-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
+<div class="col-second even-row-color"><code><a href="#hubCenter" class="member-name-link">hubCenter</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose3d</code></div>
+<div class="col-second odd-row-color"><code><a href="#hubCenter3d" class="member-name-link">hubCenter3d</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
+<div class="col-second even-row-color"><code><a href="#leftFerryZone" class="member-name-link">leftFerryZone</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final double</code></div>
+<div class="col-second odd-row-color"><code><a href="#LENGTH" class="member-name-link">LENGTH</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
+<div class="col-second even-row-color"><code><a href="#manualShotPose" class="member-name-link">manualShotPose</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static final edu.wpi.first.math.geometry.Pose2d</code></div>
 <div class="col-second odd-row-color"><code><a href="#outpost" class="member-name-link">outpost</a></code></div>
@@ -193,17 +199,23 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static edu.wpi.first.math.geometry.Pose2d</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#getHubPose()" class="member-name-link">getHubPose</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static <a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#getTag(int)" class="member-name-link">getTag</a><wbr>(int&nbsp;id)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static edu.wpi.first.math.geometry.Pose2d</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#getManualShotPose()" class="member-name-link">getManualShotPose</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#inAllianceZone()" class="member-name-link">inAllianceZone</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#getTag(int)" class="member-name-link">getTag</a><wbr>(int&nbsp;id)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#isValidTag(int)" class="member-name-link">isValidTag</a><wbr>(int&nbsp;id)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#inAllianceZone()" class="member-name-link">inAllianceZone</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static edu.wpi.first.math.geometry.Pose2d</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose2d)" class="member-name-link">transformToOppositeAlliance</a><wbr>(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#isValidTag(int)" class="member-name-link">isValidTag</a><wbr>(int&nbsp;id)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static edu.wpi.first.math.geometry.Pose2d</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose2d)" class="member-name-link">transformToOppositeAlliance</a><wbr>(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static edu.wpi.first.math.geometry.Pose2d[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose2d%5B%5D)" class="member-name-link">transformToOppositeAlliance</a><wbr>(edu.wpi.first.math.geometry.Pose2d[]&nbsp;poses)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static edu.wpi.first.math.geometry.Pose3d</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose3d)" class="member-name-link">transformToOppositeAlliance</a><wbr>(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</code></div>
@@ -230,134 +242,146 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="FIELD2D">
 <h3>FIELD2D</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.Field2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-27">FIELD2D</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.Field2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-33">FIELD2D</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="WIDTH">
 <h3>WIDTH</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-29">WIDTH</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-35">WIDTH</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="LENGTH">
 <h3>LENGTH</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-31">LENGTH</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-37">LENGTH</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="hubCenter">
 <h3>hubCenter</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-34">hubCenter</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-40">hubCenter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="hubCenter3d">
 <h3>hubCenter3d</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-36">hubCenter3d</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-43">hubCenter3d</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="manualShotPose">
+<h3>manualShotPose</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-52">manualShotPose</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="leftFerryZone">
 <h3>leftFerryZone</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-44">leftFerryZone</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-60">leftFerryZone</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="rightFerryZone">
 <h3>rightFerryZone</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-46">rightFerryZone</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-62">rightFerryZone</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="outpost">
 <h3>outpost</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-60">outpost</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-76">outpost</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="allianceZone">
 <h3>allianceZone</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-63">allianceZone</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-79">allianceZone</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="APRIL_TAG_LAYOUT">
+<h3>APRIL_TAG_LAYOUT</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.apriltag.AprilTagFieldLayout</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-86">APRIL_TAG_LAYOUT</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="APRILTAGS">
 <h3>APRILTAGS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-127">APRILTAGS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-147">APRILTAGS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="RED_HUB_TAG_IDS">
 <h3>RED_HUB_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-500">RED_HUB_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-520">RED_HUB_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="BLUE_HUB_TAG_IDS">
 <h3>BLUE_HUB_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-502">BLUE_HUB_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-522">BLUE_HUB_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="RED_TRENCH_TAG_IDS">
 <h3>RED_TRENCH_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-504">RED_TRENCH_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-524">RED_TRENCH_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="BLUE_TRENCH_TAG_IDS">
 <h3>BLUE_TRENCH_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-506">BLUE_TRENCH_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-526">BLUE_TRENCH_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="RED_TOWER_TAG_IDS">
 <h3>RED_TOWER_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-508">RED_TOWER_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-528">RED_TOWER_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="BLUE_TOWER_TAG_IDS">
 <h3>BLUE_TOWER_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-510">BLUE_TOWER_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-530">BLUE_TOWER_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="RED_HP_TAG_IDS">
 <h3>RED_HP_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-512">RED_HP_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-532">RED_HP_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="BLUE_HP_TAG_IDS">
 <h3>BLUE_HP_TAG_IDS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-514">BLUE_HP_TAG_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-534">BLUE_HP_TAG_IDS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="ALL_TAGS">
 <h3>ALL_TAGS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-516">ALL_TAGS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-536">ALL_TAGS</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="blueHubCenter">
 <h3>blueHubCenter</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-521">blueHubCenter</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-541">blueHubCenter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="EMPTY_FIELD_POSE2D">
 <h3>EMPTY_FIELD_POSE2D</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-562">EMPTY_FIELD_POSE2D</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-587">EMPTY_FIELD_POSE2D</a></span></div>
 <div class="block">EMPTY FIELD POSES ***</div>
 </section>
 </li>
 <li>
 <section class="detail" id="EMPTY_FIELD_POSE3D">
 <h3>EMPTY_FIELD_POSE3D</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-564">EMPTY_FIELD_POSE3D</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-589">EMPTY_FIELD_POSE3D</a></span></div>
 </section>
 </li>
 </ul>
@@ -371,67 +395,79 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getHubPose()">
 <h3>getHubPose</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-39">getHubPose</a></span>()</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-47">getHubPose</a></span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getManualShotPose()">
+<h3>getManualShotPose</h3>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-55">getManualShotPose</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getFerryZonePose(edu.wpi.first.math.geometry.Translation2d)">
 <h3>getFerryZonePose</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-48">getFerryZonePose</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Translation2d&nbsp;robot)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-64">getFerryZonePose</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Translation2d&nbsp;robot)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="inAllianceZone()">
 <h3>inAllianceZone</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-65">inAllianceZone</a></span>()</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-82">inAllianceZone</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="isValidTag(int)">
 <h3>isValidTag</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-482">isValidTag</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-502">isValidTag</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="getTag(int)">
 <h3>getTag</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-491">getTag</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="../util/vision/AprilTag.html" title="class in com.stuypulse.robot.util.vision">AprilTag</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-511">getTag</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="getAllianceHubPose()">
 <h3>getAllianceHubPose</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-524">getAllianceHubPose</a></span>()</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-545">getAllianceHubPose</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose3d)">
 <h3>transformToOppositeAlliance</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-529">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-550">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose2d)">
 <h3>transformToOppositeAlliance</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-536">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-557">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="transformToOppositeAlliance(edu.wpi.first.math.geometry.Translation2d)">
 <h3>transformToOppositeAlliance</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Translation2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-549">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Translation2d&nbsp;translation)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Translation2d</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-570">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Translation2d&nbsp;translation)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="transformToOppositeAlliance(java.util.List)">
 <h3>transformToOppositeAlliance</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;edu.wpi.first.math.geometry.Pose2d&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-553">transformToOppositeAlliance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;edu.wpi.first.math.geometry.Pose2d&gt;&nbsp;poses)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;edu.wpi.first.math.geometry.Pose2d&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-574">transformToOppositeAlliance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;edu.wpi.first.math.geometry.Pose2d&gt;&nbsp;poses)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="transformToOppositeAlliance(edu.wpi.first.math.geometry.Pose2d[])">
+<h3>transformToOppositeAlliance</h3>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d[]</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-582">transformToOppositeAlliance</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d[]&nbsp;poses)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="clearFieldObject(edu.wpi.first.wpilibj.smartdashboard.FieldObject2d)">
 <h3>clearFieldObject</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-566">clearFieldObject</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj.smartdashboard.FieldObject2d&nbsp;fieldObject)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Field.html#line-591">clearFieldObject</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj.smartdashboard.FieldObject2d&nbsp;fieldObject)</span></div>
 </section>
 </li>
 </ul>

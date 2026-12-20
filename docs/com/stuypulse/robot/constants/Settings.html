@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../script.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1784676138152" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1797732124179" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var pathtoroot = "../../../../";
 loadScripts(document, 'script');</script>
@@ -69,7 +69,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-38">Settings</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-22">Settings</a></span></div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -88,27 +88,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="Settings.EnabledSubsystems.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.EnabledSubsystems</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Settings.Feeder.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.Feeder</a></code></div>
+<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Settings.Mode.html" class="type-name-link" title="enum class in com.stuypulse.robot.constants">Settings.Mode</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="Settings.Handoff.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.Handoff</a></code></div>
+<div class="col-first odd-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Settings.VisionMode.html" class="type-name-link" title="enum class in com.stuypulse.robot.constants">Settings.VisionMode</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Settings.Intake.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.Intake</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="Settings.LED.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.LED</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Settings.Shooter.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.Shooter</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="Settings.Swerve.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.Swerve</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Settings.Vision.html" class="type-name-link" title="interface in com.stuypulse.robot.constants">Settings.Vision</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -124,12 +109,21 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final com.ctre.phoenix6.CANBus</code></div>
 <div class="col-second even-row-color"><code><a href="#CANBUS" class="member-name-link">CANBUS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#DEBUG_MODE" class="member-name-link">DEBUG_MODE</a></code></div>
+<div class="col-first odd-row-color"><code>static final <a href="Settings.Mode.html" title="enum class in com.stuypulse.robot.constants">Settings.Mode</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#CURRENT_MODE" class="member-name-link">CURRENT_MODE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final edu.wpi.first.units.measure.Time</code></div>
-<div class="col-second even-row-color"><code><a href="#DT" class="member-name-link">DT</a></code></div>
+<div class="col-first even-row-color"><code>static final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#DEBUG_MODE" class="member-name-link">DEBUG_MODE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final edu.wpi.first.units.measure.Time</code></div>
+<div class="col-second odd-row-color"><code><a href="#DT" class="member-name-link">DT</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final <a href="Settings.Mode.html" title="enum class in com.stuypulse.robot.constants">Settings.Mode</a></code></div>
+<div class="col-second even-row-color"><code><a href="#SIMULATION_TASK" class="member-name-link">SIMULATION_TASK</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final <a href="Settings.VisionMode.html" title="enum class in com.stuypulse.robot.constants">Settings.VisionMode</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#VISION_MODE" class="member-name-link">VISION_MODE</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -145,13 +139,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DT">
 <h3>DT</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Time</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-40">DT</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Time</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-24">DT</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="DEBUG_MODE">
 <h3>DEBUG_MODE</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-42">DEBUG_MODE</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-26">DEBUG_MODE</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -165,7 +159,25 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CANBUS">
 <h3>CANBUS</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">com.ctre.phoenix6.CANBus</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-44">CANBUS</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">com.ctre.phoenix6.CANBus</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-28">CANBUS</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="SIMULATION_TASK">
+<h3>SIMULATION_TASK</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Settings.Mode.html" title="enum class in com.stuypulse.robot.constants">Settings.Mode</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-30">SIMULATION_TASK</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="CURRENT_MODE">
+<h3>CURRENT_MODE</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Settings.Mode.html" title="enum class in com.stuypulse.robot.constants">Settings.Mode</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-33">CURRENT_MODE</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="VISION_MODE">
+<h3>VISION_MODE</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Settings.VisionMode.html" title="enum class in com.stuypulse.robot.constants">Settings.VisionMode</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/constants/Settings.html#line-35">VISION_MODE</a></span></div>
 </section>
 </li>
 </ul>

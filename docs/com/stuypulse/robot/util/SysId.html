@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../script.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1784676138175" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../javadocs.js"></script><script defer type="module" src="../../../../svgs.js"></script><script defer type="module" src="../../../../utils.js"></script><script defer type="module" src="../../../../theme.js"></script><link rel="icon" href="../../../../favicon.ico?t=1797732126087" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -76,10 +76,9 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-28">SysId</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-27">SysId</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block"><h2>A class that handles the Mechanism logging and unit conversions required
- to create a SysId
+<div class="block"><h2>A class that handles the Mechanism logging and unit conversions required to create a SysId
  routine</h2></div>
 </section>
 <section class="summary">
@@ -152,7 +151,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>SysId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-28">SysId</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-27">SysId</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -166,7 +165,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRoutine(double,double,java.lang.String,java.util.function.Consumer,java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier,edu.wpi.first.wpilibj2.command.Subsystem)">
 <h3>getRoutine</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-51">getRoutine</a></span><wbr><span class="parameters">(double&nbsp;rampRate,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-45">getRoutine</a></span><wbr><span class="parameters">(double&nbsp;rampRate,
  double&nbsp;stepVoltage,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subsystemName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;&nbsp;voltageSetter,
@@ -177,28 +176,23 @@ loadScripts(document, 'script');</script>
 <div class="block"><h4>Creates a SysId routine from the parameters</h4></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>rampRate</code> - - Measured in volts per second, the voltage ramp
-                          rate used for quasistatic test
-                          routines.</dd>
-<dd><code>stepVoltage</code> - - Measured in volts, the step voltage output used
-                          for dynamic test routines.</dd>
+<dd><code>rampRate</code> - - Measured in volts per second, the voltage ramp rate used for quasistatic
+     test routines.</dd>
+<dd><code>stepVoltage</code> - - Measured in volts, the step voltage output used for dynamic test
+     routines.</dd>
 <dd><code>subsystemName</code> - - Name of the subsystem used for logging.</dd>
-<dd><code>voltageSetter</code> - - Double consumer that sets the voltage of the
-                          subsystem.</dd>
-<dd><code>positionSupplier</code> - - In rotations, a supplier for the position of the
-                          subsystem.</dd>
-<dd><code>voltageSupplier</code> - - A supplier for the voltage of the subsystem's
-                          motors.</dd>
-<dd><code>subsystemInstance</code> - - The subsystem containing the motor(s) that is (or
-                          are) being
-                          characterized.</dd>
+<dd><code>voltageSetter</code> - - Double consumer that sets the voltage of the subsystem.</dd>
+<dd><code>positionSupplier</code> - - In rotations, a supplier for the position of the subsystem.</dd>
+<dd><code>voltageSupplier</code> - - A supplier for the voltage of the subsystem's motors.</dd>
+<dd><code>subsystemInstance</code> - - The subsystem containing the motor(s) that is (or are) being
+     characterized.</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getRoutine(edu.wpi.first.units.measure.Velocity,edu.wpi.first.units.measure.Voltage,java.lang.String,java.util.function.Consumer,java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier,edu.wpi.first.wpilibj2.command.Subsystem)">
 <h3>getRoutine</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-102">getRoutine</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Velocity&lt;edu.wpi.first.units.VoltageUnit&gt;&nbsp;rampRate,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/stuypulse/robot/util/SysId.html#line-91">getRoutine</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Velocity&lt;edu.wpi.first.units.VoltageUnit&gt;&nbsp;rampRate,
  edu.wpi.first.units.measure.Voltage&nbsp;stepVoltage,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subsystemName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;edu.wpi.first.units.measure.Voltage&gt;&nbsp;voltageSetter,
@@ -208,23 +202,17 @@ loadScripts(document, 'script');</script>
  edu.wpi.first.wpilibj2.command.Subsystem&nbsp;subsystemInstance)</span></div>
 <div class="block"><h4>Creates a SysId routine from the parameters</h4>
 
- <p>
- Uses WPILib unit classes so inputs can be in any unit.</div>
+ <p>Uses WPILib unit classes so inputs can be in any unit.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>rampRate</code> - - The voltage ramp rate used for quasistatic test
-                          routines.</dd>
-<dd><code>stepVoltage</code> - - The step voltage output used for dynamic test
-                          routines.</dd>
+<dd><code>rampRate</code> - - The voltage ramp rate used for quasistatic test routines.</dd>
+<dd><code>stepVoltage</code> - - The step voltage output used for dynamic test routines.</dd>
 <dd><code>subsystemName</code> - - Name of the subsystem used for logging.</dd>
-<dd><code>voltageSetter</code> - - Double consumer that sets the voltage of the
-                          subsystem.</dd>
+<dd><code>voltageSetter</code> - - Double consumer that sets the voltage of the subsystem.</dd>
 <dd><code>positionSupplier</code> - - A supplier for the position of the subsystem.</dd>
-<dd><code>voltageSupplier</code> - - A supplier for the voltage of the subsystem's
-                          motors.</dd>
-<dd><code>subsystemInstance</code> - - The subsystem containing the motor(s) that is (or
-                          are) being
-                          characterized.</dd>
+<dd><code>voltageSupplier</code> - - A supplier for the voltage of the subsystem's motors.</dd>
+<dd><code>subsystemInstance</code> - - The subsystem containing the motor(s) that is (or are) being
+     characterized.</dd>
 </dl>
 </section>
 </li>

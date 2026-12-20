@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../script.js"></script>
 <script type="text/javascript" src="../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../javadocs.js"></script><script defer type="module" src="../../../svgs.js"></script><script defer type="module" src="../../../utils.js"></script><script defer type="module" src="../../../theme.js"></script><link rel="icon" href="../../../favicon.ico?t=1784676138081" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../javadocs.js"></script><script defer type="module" src="../../../svgs.js"></script><script defer type="module" src="../../../utils.js"></script><script defer type="module" src="../../../theme.js"></script><link rel="icon" href="../../../favicon.ico?t=1797732123716" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -76,10 +76,10 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-65">RobotContainer</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-63">RobotContainer</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><h2>Robot Container Class</h2>
- 
+
  This class is where the bulk of the robot should be declared. Since Command-based is a
  "declarative" paradigm, very little robot logic should actually be handled in the <a href="Robot.html" title="class in com.stuypulse.robot"><code>Robot</code></a>
  periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
@@ -96,7 +96,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private static edu.wpi.first.wpilibj.smartdashboard.SendableChooser&lt;edu.wpi.first.wpilibj2.command.Command&gt;</code></div>
+<div class="col-first even-row-color"><code>private static edu.wpi.first.wpilibj.smartdashboard.SendableChooser&lt;<a href="commands/auton/bline/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton.bline">BLineAuton</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#autonChooser" class="member-name-link">autonChooser</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>final edu.wpi.first.wpilibj2.command.button.CommandXboxController</code></div>
@@ -111,18 +111,15 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>private final <a href="subsystems/intake/Intake.html" title="class in com.stuypulse.robot.subsystems.intake">Intake</a></code></div>
 <div class="col-second even-row-color"><code><a href="#intake" class="member-name-link">intake</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="subsystems/leds/LEDController.html" title="class in com.stuypulse.robot.subsystems.leds">LEDController</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#leds" class="member-name-link">leds</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="subsystems/shooter/Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#shooter" class="member-name-link">shooter</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final <a href="subsystems/shooter/Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></code></div>
-<div class="col-second even-row-color"><code><a href="#shooter" class="member-name-link">shooter</a></code></div>
+<div class="col-first even-row-color"><code>private final <a href="subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></code></div>
+<div class="col-second even-row-color"><code><a href="#swerve" class="member-name-link">swerve</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>private final <a href="subsystems/swerve/CommandSwerveDrivetrain.html" title="class in com.stuypulse.robot.subsystems.swerve">CommandSwerveDrivetrain</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#swerve" class="member-name-link">swerve</a></code></div>
+<div class="col-first odd-row-color"><code>private final <a href="subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#vision" class="member-name-link">vision</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>private final <a href="subsystems/vision/LimelightVision.html" title="class in com.stuypulse.robot.subsystems.vision">LimelightVision</a></code></div>
-<div class="col-second even-row-color"><code><a href="#vision" class="member-name-link">vision</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -165,9 +162,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configureDefaultCommands()" class="member-name-link">configureDefaultCommands</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.wpilibj2.command.Command</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAutonomousCommand()" class="member-name-link">getAutonomousCommand</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configureSysID()" class="member-name-link">configureSysID</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="commands/auton/bline/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton.bline">BLineAuton</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAutonomousCommand()" class="member-name-link">getAutonomousCommand</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Use this to pass the autonomous command to the main <a href="Robot.html" title="class in com.stuypulse.robot"><code>Robot</code></a> class.</div>
 </div>
 </div>
@@ -190,55 +190,49 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="driver">
 <h3>driver</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.button.CommandXboxController</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-68">driver</a></span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.button.CommandXboxController</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-66">driver</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="feeder">
 <h3>feeder</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/feeder/Feeder.html" title="class in com.stuypulse.robot.subsystems.feeder">Feeder</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-71">feeder</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/feeder/Feeder.html" title="class in com.stuypulse.robot.subsystems.feeder">Feeder</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-69">feeder</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="intake">
 <h3>intake</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/intake/Intake.html" title="class in com.stuypulse.robot.subsystems.intake">Intake</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-73">intake</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/intake/Intake.html" title="class in com.stuypulse.robot.subsystems.intake">Intake</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-71">intake</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="shooter">
 <h3>shooter</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/shooter/Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-75">shooter</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/shooter/Shooter.html" title="class in com.stuypulse.robot.subsystems.shooter">Shooter</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-73">shooter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="swerve">
 <h3>swerve</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/swerve/CommandSwerveDrivetrain.html" title="class in com.stuypulse.robot.subsystems.swerve">CommandSwerveDrivetrain</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-77">swerve</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/swerve/Swerve.html" title="class in com.stuypulse.robot.subsystems.swerve">Swerve</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-75">swerve</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="vision">
 <h3>vision</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/vision/LimelightVision.html" title="class in com.stuypulse.robot.subsystems.vision">LimelightVision</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-79">vision</a></span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="leds">
-<h3>leds</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/leds/LEDController.html" title="class in com.stuypulse.robot.subsystems.leds">LEDController</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-81">leds</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/vision/Vision.html" title="class in com.stuypulse.robot.subsystems.vision">Vision</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-77">vision</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="handoff">
 <h3>handoff</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/handoff/Handoff.html" title="class in com.stuypulse.robot.subsystems.handoff">Handoff</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-83">handoff</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="subsystems/handoff/Handoff.html" title="class in com.stuypulse.robot.subsystems.handoff">Handoff</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-79">handoff</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="autonChooser">
 <h3>autonChooser</h3>
-<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.SendableChooser&lt;edu.wpi.first.wpilibj2.command.Command&gt;</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-86">autonChooser</a></span></div>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.SendableChooser&lt;<a href="commands/auton/bline/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton.bline">BLineAuton</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-82">autonChooser</a></span></div>
 </section>
 </li>
 </ul>
@@ -252,7 +246,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>RobotContainer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-91">RobotContainer</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-87">RobotContainer</a></span>()</div>
 <div class="block">The container for the robot. Contains subsystems, OI devices, and commands.</div>
 </section>
 </li>
@@ -267,27 +261,33 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="configureDefaultCommands()">
 <h3>configureDefaultCommands</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-102">configureDefaultCommands</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-101">configureDefaultCommands</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="configureButtonBindings()">
 <h3>configureButtonBindings</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-114">configureButtonBindings</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-110">configureButtonBindings</a></span>()</div>
 <div class="block">This method is used to configure button bindings for controlling the robot.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="configureAutons()">
 <h3>configureAutons</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-208">configureAutons</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-207">configureAutons</a></span>()</div>
 <div class="block">This method is used to configure the autonomous commands.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="configureSysID()">
+<h3>configureSysID</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-329">configureSysID</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getAutonomousCommand()">
 <h3>getAutonomousCommand</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.Command</span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-295">getAutonomousCommand</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="commands/auton/bline/BLineAuton.html" title="class in com.stuypulse.robot.commands.auton.bline">BLineAuton</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/com/stuypulse/robot/RobotContainer.html#line-351">getAutonomousCommand</a></span>()</div>
 <div class="block">Use this to pass the autonomous command to the main <a href="Robot.html" title="class in com.stuypulse.robot"><code>Robot</code></a> class.</div>
 <dl class="notes">
 <dt>Returns:</dt>

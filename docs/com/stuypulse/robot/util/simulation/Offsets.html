@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138179" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732126183" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -91,14 +91,12 @@ loadScripts(document, 'script');</script>
 <dd><code>edu.wpi.first.util.struct.StructSerializable</code>, <code>edu.wpi.first.util.WPISerializable</code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">Offsets</a></span>(edu.wpi.first.units.measure.Distance&nbsp;x, edu.wpi.first.units.measure.Distance&nbsp;y, edu.wpi.first.units.measure.Distance&nbsp;z, edu.wpi.first.units.measure.Angle&nbsp;roll, edu.wpi.first.units.measure.Angle&nbsp;pitch, edu.wpi.first.units.measure.Angle&nbsp;yaw)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">Offsets</a></span>(edu.wpi.first.units.measure.Distance&nbsp;x, edu.wpi.first.units.measure.Distance&nbsp;y, edu.wpi.first.units.measure.Distance&nbsp;z, edu.wpi.first.units.measure.Angle&nbsp;roll, edu.wpi.first.units.measure.Angle&nbsp;pitch, edu.wpi.first.units.measure.Angle&nbsp;yaw)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a>
 implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <div class="block"><h2>Record that holds CAD Offsets</h2>
 
- <p>
- Sourced from CAD exports to hold a component's positional offsets from their
- position in CAD
+ <p>Sourced from CAD exports to hold a component's positional offsets from their position in CAD
  to their position in sim
 
  <pre><code>
@@ -189,8 +187,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
  edu.wpi.first.units.measure.Distance&nbsp;y,
  edu.wpi.first.units.measure.Distance&nbsp;z)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Constructs an Offsets instance with no rotation, using your unit of
- choice</div>
+<div class="block">Constructs an Offsets instance with no rotation, using your unit of choice</div>
 </div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(edu.wpi.first.units.measure.Distance,edu.wpi.first.units.measure.Distance,edu.wpi.first.units.measure.Distance,edu.wpi.first.units.measure.Angle,edu.wpi.first.units.measure.Angle,edu.wpi.first.units.measure.Angle)" class="member-name-link">Offsets</a><wbr>(edu.wpi.first.units.measure.Distance&nbsp;x,
  edu.wpi.first.units.measure.Distance&nbsp;y,
@@ -218,26 +215,22 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.math.geometry.Pose2d</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyToPose2d(edu.wpi.first.math.geometry.Pose2d)" class="member-name-link">applyToPose2d</a><wbr>(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies this offset's X/Y translation and yaw onto an existing
- <code>Pose2d</code></div>
+<div class="block">Applies this offset's X/Y translation and yaw onto an existing <code>Pose2d</code></div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.math.geometry.Pose2d</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyToPose2dRobotRelative(edu.wpi.first.math.geometry.Pose2d)" class="member-name-link">applyToPose2dRobotRelative</a><wbr>(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies this offset's X/Y translation and yaw onto an existing
- <code>Pose2d</code></div>
+<div class="block">Applies this offset's X/Y translation and yaw onto an existing <code>Pose2d</code></div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.math.geometry.Pose3d</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyToPose3d(edu.wpi.first.math.geometry.Pose3d)" class="member-name-link">applyToPose3d</a><wbr>(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies this offset's translation and rotation onto an existing
- <code>Pose3d</code></div>
+<div class="block">Applies this offset's translation and rotation onto an existing <code>Pose3d</code></div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.math.geometry.Pose3d</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyToPose3dRobotRelative(edu.wpi.first.math.geometry.Pose3d)" class="member-name-link">applyToPose3dRobotRelative</a><wbr>(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies this offset's translation and rotation onto an existing
- <code>Pose3d</code></div>
+<div class="block">Applies this offset's translation and rotation onto an existing <code>Pose3d</code></div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>edu.wpi.first.math.geometry.Rotation2d</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyToRotation2d(edu.wpi.first.math.geometry.Rotation2d)" class="member-name-link">applyToRotation2d</a><wbr>(edu.wpi.first.math.geometry.Rotation2d&nbsp;rotation)</code></div>
@@ -334,49 +327,49 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="x">
 <h3>x</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-43">x</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">x</a></span></div>
 <div class="block">The field for the <a href="#param-x"><code>x</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="y">
 <h3>y</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-43">y</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">y</a></span></div>
 <div class="block">The field for the <a href="#param-y"><code>y</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="z">
 <h3>z</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-43">z</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">z</a></span></div>
 <div class="block">The field for the <a href="#param-z"><code>z</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="roll">
 <h3>roll</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-43">roll</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">roll</a></span></div>
 <div class="block">The field for the <a href="#param-roll"><code>roll</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="pitch">
 <h3>pitch</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-43">pitch</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">pitch</a></span></div>
 <div class="block">The field for the <a href="#param-pitch"><code>pitch</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="yaw">
 <h3>yaw</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-43">yaw</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">yaw</a></span></div>
 <div class="block">The field for the <a href="#param-yaw"><code>yaw</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="struct">
 <h3>struct</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="OffsetsStruct.html" title="class in com.stuypulse.robot.util.simulation">OffsetsStruct</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-45">struct</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="OffsetsStruct.html" title="class in com.stuypulse.robot.util.simulation">OffsetsStruct</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-46">struct</a></span></div>
 </section>
 </li>
 </ul>
@@ -390,7 +383,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="&lt;init&gt;(double,double,double)">
 <h3>Offsets</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-56">Offsets</a></span><wbr><span class="parameters">(double&nbsp;x,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-57">Offsets</a></span><wbr><span class="parameters">(double&nbsp;x,
  double&nbsp;y,
  double&nbsp;z)</span></div>
 <div class="block"><h4>Constructs an Offsets instance with no rotation</h4></div>
@@ -408,8 +401,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-70">Offsets</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Distance&nbsp;x,
  edu.wpi.first.units.measure.Distance&nbsp;y,
  edu.wpi.first.units.measure.Distance&nbsp;z)</span></div>
-<div class="block"><h4>Constructs an Offsets instance with no rotation, using your unit of
- choice</h4></div>
+<div class="block"><h4>Constructs an Offsets instance with no rotation, using your unit of choice</h4></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>x</code> - X translation from the robot origin</dd>
@@ -457,7 +449,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="&lt;init&gt;(edu.wpi.first.units.measure.Distance,edu.wpi.first.units.measure.Distance,edu.wpi.first.units.measure.Distance,edu.wpi.first.units.measure.Angle,edu.wpi.first.units.measure.Angle,edu.wpi.first.units.measure.Angle)">
 <h3>Offsets</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">Offsets</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Distance&nbsp;x,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">Offsets</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Distance&nbsp;x,
  edu.wpi.first.units.measure.Distance&nbsp;y,
  edu.wpi.first.units.measure.Distance&nbsp;z,
  edu.wpi.first.units.measure.Angle&nbsp;roll,
@@ -508,11 +500,10 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="toPose3d()">
 <h3>toPose3d</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-135">toPose3d</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-134">toPose3d</a></span>()</div>
 <div class="block"><h4>This offset as a <code>Pose3d</code>.</h4>
 
- <p>
- Useful for components whose pose is fully static and requires no adjustments</div>
+ <p>Useful for components whose pose is fully static and requires no adjustments</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>pose at this offset's position and orientation</dd>
@@ -522,9 +513,8 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="applyToPose3d(edu.wpi.first.math.geometry.Pose3d)">
 <h3>applyToPose3d</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-148">applyToPose3d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</span></div>
-<div class="block"><h4>Applies this offset's translation and rotation onto an existing
- <code>Pose3d</code></h4></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-146">applyToPose3d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</span></div>
+<div class="block"><h4>Applies this offset's translation and rotation onto an existing <code>Pose3d</code></h4></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pose</code> - the base pose to offset</dd>
@@ -536,12 +526,10 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="applyToPose3dRobotRelative(edu.wpi.first.math.geometry.Pose3d)">
 <h3>applyToPose3dRobotRelative</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-168">applyToPose3dRobotRelative</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</span></div>
-<div class="block"><h4>Applies this offset's translation and rotation onto an existing
- <code>Pose3d</code></h4>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-164">applyToPose3dRobotRelative</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose3d&nbsp;pose)</span></div>
+<div class="block"><h4>Applies this offset's translation and rotation onto an existing <code>Pose3d</code></h4>
 
- <p>
- Translation is applied, but it is <b>robot robot relative</b></div>
+ <p>Translation is applied, but it is <b>robot robot relative</b></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pose</code> - the base pose to offset</dd>
@@ -553,7 +541,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="applyToRotation3d(edu.wpi.first.math.geometry.Rotation3d)">
 <h3>applyToRotation3d</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Rotation3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-182">applyToRotation3d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Rotation3d&nbsp;rotation)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Rotation3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-178">applyToRotation3d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Rotation3d&nbsp;rotation)</span></div>
 <div class="block"><h4>Composes this offset's rotation onto an existing <code>Rotation3d</code></h4></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -566,11 +554,10 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="withRotation(edu.wpi.first.math.geometry.Rotation3d)">
 <h3>withRotation</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-205">withRotation</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Rotation3d&nbsp;rotation)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose3d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-200">withRotation</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Rotation3d&nbsp;rotation)</span></div>
 <div class="block"><h4>Pose at this offset's translation with an additional rotation</h4>
 
- <p>
- Applies a rotation to this offsets rotation
+ <p>Applies a rotation to this offsets rotation
 
  <pre><code>
  SHOOTER_OFFSETS.withRotation(
@@ -587,12 +574,10 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="applyToPose2d(edu.wpi.first.math.geometry.Pose2d)">
 <h3>applyToPose2d</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-221">applyToPose2d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</span></div>
-<div class="block"><h4>Applies this offset's X/Y translation and yaw onto an existing
- <code>Pose2d</code></h4>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-214">applyToPose2d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</span></div>
+<div class="block"><h4>Applies this offset's X/Y translation and yaw onto an existing <code>Pose2d</code></h4>
 
- <p>
- Roll and pitch are ignored because they have no 2D equivalent</div>
+ <p>Roll and pitch are ignored because they have no 2D equivalent</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pose</code> - the base 2D pose to offset</dd>
@@ -604,12 +589,10 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="applyToPose2dRobotRelative(edu.wpi.first.math.geometry.Pose2d)">
 <h3>applyToPose2dRobotRelative</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-240">applyToPose2dRobotRelative</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</span></div>
-<div class="block"><h4>Applies this offset's X/Y translation and yaw onto an existing
- <code>Pose2d</code></h4>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Pose2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-231">applyToPose2dRobotRelative</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Pose2d&nbsp;pose)</span></div>
+<div class="block"><h4>Applies this offset's X/Y translation and yaw onto an existing <code>Pose2d</code></h4>
 
- <p>
- Translation is applied, but it is <b>robot robot relative</b></div>
+ <p>Translation is applied, but it is <b>robot robot relative</b></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pose</code> - the base 2D pose to offset</dd>
@@ -621,11 +604,10 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="applyToRotation2d(edu.wpi.first.math.geometry.Rotation2d)">
 <h3>applyToRotation2d</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Rotation2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-257">applyToRotation2d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Rotation2d&nbsp;rotation)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.math.geometry.Rotation2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-247">applyToRotation2d</a></span><wbr><span class="parameters">(edu.wpi.first.math.geometry.Rotation2d&nbsp;rotation)</span></div>
 <div class="block"><h4>Applies this offset's yaw onto an existing <code>Rotation2d</code></h4>
 
- <p>
- Roll and pitch are ignored because they have no 2D equivalent</div>
+ <p>Roll and pitch are ignored because they have no 2D equivalent</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>rotation</code> - the base 2D rotation to offset</dd>
@@ -637,7 +619,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">toString</a></span>()</div>
 <div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -650,7 +632,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">hashCode</a></span>()</div>
 <div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -663,7 +645,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
 <div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -678,7 +660,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="x()">
 <h3>x</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">x</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">x</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-x"><code>x</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -689,7 +671,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="y()">
 <h3>y</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">y</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">y</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-y"><code>y</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -700,7 +682,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="z()">
 <h3>z</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">z</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Distance</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">z</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-z"><code>z</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -711,7 +693,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="roll()">
 <h3>roll</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">roll</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">roll</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-roll"><code>roll</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -722,7 +704,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="pitch()">
 <h3>pitch</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">pitch</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">pitch</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-pitch"><code>pitch</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -733,7 +715,7 @@ implements edu.wpi.first.util.struct.StructSerializable</span></div>
 <li>
 <section class="detail" id="yaw()">
 <h3>yaw</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-42">yaw</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/Offsets.html#line-44">yaw</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-yaw"><code>yaw</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>

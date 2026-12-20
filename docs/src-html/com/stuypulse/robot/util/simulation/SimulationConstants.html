@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.simulation, interface: SimulationConstants">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138260" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732129761" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -20,159 +20,167 @@
 <span class="source-line-no">007</span><span id="line-7"></span>
 <span class="source-line-no">008</span><span id="line-8">import static edu.wpi.first.units.Units.*;</span>
 <span class="source-line-no">009</span><span id="line-9"></span>
-<span class="source-line-no">010</span><span id="line-10">import java.util.function.Supplier;</span>
-<span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">import com.ctre.phoenix6.configs.CANcoderConfiguration;</span>
-<span class="source-line-no">013</span><span id="line-13">import com.ctre.phoenix6.configs.TalonFXConfiguration;</span>
-<span class="source-line-no">014</span><span id="line-14">import com.ctre.phoenix6.swerve.SwerveModuleConstants;</span>
-<span class="source-line-no">015</span><span id="line-15">import com.pathplanner.lib.config.PIDConstants;</span>
-<span class="source-line-no">016</span><span id="line-16">import com.stuypulse.robot.Robot;</span>
-<span class="source-line-no">017</span><span id="line-17">import com.stuypulse.robot.constants.Settings;</span>
-<span class="source-line-no">018</span><span id="line-18">import com.stuypulse.robot.subsystems.swerve.TunerConstants;</span>
-<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.math.geometry.Pose2d;</span>
-<span class="source-line-no">020</span><span id="line-20">import edu.wpi.first.math.geometry.Pose3d;</span>
-<span class="source-line-no">021</span><span id="line-21">import edu.wpi.first.math.geometry.Rotation2d;</span>
-<span class="source-line-no">022</span><span id="line-22">import edu.wpi.first.math.geometry.Rotation3d;</span>
-<span class="source-line-no">023</span><span id="line-23">import edu.wpi.first.math.geometry.Translation2d;</span>
-<span class="source-line-no">024</span><span id="line-24">import edu.wpi.first.math.util.Units;</span>
-<span class="source-line-no">025</span><span id="line-25">import edu.wpi.first.units.measure.AngularVelocity;</span>
-<span class="source-line-no">026</span><span id="line-26">import edu.wpi.first.units.measure.Distance;</span>
-<span class="source-line-no">027</span><span id="line-27">import edu.wpi.first.units.measure.Mass;</span>
-<span class="source-line-no">028</span><span id="line-28">import edu.wpi.first.units.measure.Time;</span>
-<span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">/**</span>
-<span class="source-line-no">031</span><span id="line-31"> * &lt;h2&gt;SimulationConstants&lt;/h2&gt;</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;p&gt;A collection of constants used within our MapleSim code and other related sim classes.</span>
-<span class="source-line-no">033</span><span id="line-33"> * &lt;p&gt;This includes things like component offsets, physical constants, and any other values </span>
-<span class="source-line-no">034</span><span id="line-34"> * that are relevant to the simulation&lt;/p&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> */</span>
-<span class="source-line-no">036</span><span id="line-36">public interface SimulationConstants {</span>
-<span class="source-line-no">037</span><span id="line-37">    /**</span>
-<span class="source-line-no">038</span><span id="line-38">     * Contains simulation constants related to the intake subsystem</span>
-<span class="source-line-no">039</span><span id="line-39">     */</span>
-<span class="source-line-no">040</span><span id="line-40">    public interface Intake {</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">        double INTAKE_WIDTH = 0.5;</span>
-<span class="source-line-no">043</span><span id="line-43"></span>
-<span class="source-line-no">044</span><span id="line-44">        double INTAKE_LENGTH = 0.15;</span>
-<span class="source-line-no">045</span><span id="line-45"></span>
-<span class="source-line-no">046</span><span id="line-46">        double PIVOT_END_X = 0;</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">        public Offsets PIVOT_OFFSETS = new Offsets(</span>
-<span class="source-line-no">049</span><span id="line-49">                0.2393388152,</span>
-<span class="source-line-no">050</span><span id="line-50">                0.0, // CAD zero angle offset degrees</span>
-<span class="source-line-no">051</span><span id="line-51">                0.19685,</span>
-<span class="source-line-no">052</span><span id="line-52">                Degrees.of(-40),</span>
-<span class="source-line-no">053</span><span id="line-53">                Degrees.of(0),</span>
-<span class="source-line-no">054</span><span id="line-54">                Degrees.of(90));</span>
-<span class="source-line-no">055</span><span id="line-55"></span>
-<span class="source-line-no">056</span><span id="line-56">        public Offsets ROLLER_OFFSETS = new Offsets(0.022, 0, 0.2152848, Degrees.of(90), Degrees.of(0), Degrees.of(90));</span>
+<span class="source-line-no">010</span><span id="line-10">import com.ctre.phoenix6.configs.CANcoderConfiguration;</span>
+<span class="source-line-no">011</span><span id="line-11">import com.ctre.phoenix6.configs.TalonFXConfiguration;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.ctre.phoenix6.swerve.SwerveModuleConstants;</span>
+<span class="source-line-no">013</span><span id="line-13">import com.pathplanner.lib.config.PIDConstants;</span>
+<span class="source-line-no">014</span><span id="line-14">import com.stuypulse.robot.Robot;</span>
+<span class="source-line-no">015</span><span id="line-15">import com.stuypulse.robot.subsystems.shooter.ShooterConstants;</span>
+<span class="source-line-no">016</span><span id="line-16">import com.stuypulse.robot.subsystems.swerve.TunerConstants;</span>
+<span class="source-line-no">017</span><span id="line-17">import edu.wpi.first.math.geometry.Pose2d;</span>
+<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.math.geometry.Pose3d;</span>
+<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.math.geometry.Rotation2d;</span>
+<span class="source-line-no">020</span><span id="line-20">import edu.wpi.first.math.geometry.Rotation3d;</span>
+<span class="source-line-no">021</span><span id="line-21">import edu.wpi.first.math.geometry.Translation2d;</span>
+<span class="source-line-no">022</span><span id="line-22">import edu.wpi.first.math.util.Units;</span>
+<span class="source-line-no">023</span><span id="line-23">import edu.wpi.first.units.measure.AngularVelocity;</span>
+<span class="source-line-no">024</span><span id="line-24">import edu.wpi.first.units.measure.Distance;</span>
+<span class="source-line-no">025</span><span id="line-25">import edu.wpi.first.units.measure.Mass;</span>
+<span class="source-line-no">026</span><span id="line-26">import edu.wpi.first.units.measure.Time;</span>
+<span class="source-line-no">027</span><span id="line-27">import java.util.function.Supplier;</span>
+<span class="source-line-no">028</span><span id="line-28"></span>
+<span class="source-line-no">029</span><span id="line-29">/**</span>
+<span class="source-line-no">030</span><span id="line-30"> *</span>
+<span class="source-line-no">031</span><span id="line-31"> *</span>
+<span class="source-line-no">032</span><span id="line-32"> * &lt;h2&gt;SimulationConstants&lt;/h2&gt;</span>
+<span class="source-line-no">033</span><span id="line-33"> *</span>
+<span class="source-line-no">034</span><span id="line-34"> * &lt;p&gt;A collection of constants used within our MapleSim code and other related sim classes.</span>
+<span class="source-line-no">035</span><span id="line-35"> *</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;p&gt;This includes things like component offsets, physical constants, and any other values that are</span>
+<span class="source-line-no">037</span><span id="line-37"> * relevant to the simulation</span>
+<span class="source-line-no">038</span><span id="line-38"> */</span>
+<span class="source-line-no">039</span><span id="line-39">public interface SimulationConstants {</span>
+<span class="source-line-no">040</span><span id="line-40">    /** Contains simulation constants related to the intake subsystem */</span>
+<span class="source-line-no">041</span><span id="line-41">    public interface Intake {</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">        double INTAKE_WIDTH = 0.5;</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">        double INTAKE_LENGTH = 0.15;</span>
+<span class="source-line-no">046</span><span id="line-46"></span>
+<span class="source-line-no">047</span><span id="line-47">        double PIVOT_END_X = 0;</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">        public Offsets PIVOT_OFFSETS =</span>
+<span class="source-line-no">050</span><span id="line-50">                new Offsets(</span>
+<span class="source-line-no">051</span><span id="line-51">                        0.2393388152,</span>
+<span class="source-line-no">052</span><span id="line-52">                        0.0, // CAD zero angle offset degrees</span>
+<span class="source-line-no">053</span><span id="line-53">                        0.19685,</span>
+<span class="source-line-no">054</span><span id="line-54">                        Degrees.of(-40),</span>
+<span class="source-line-no">055</span><span id="line-55">                        Degrees.of(0),</span>
+<span class="source-line-no">056</span><span id="line-56">                        Degrees.of(90));</span>
 <span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">        public Offsets OUTTAKE_OFFSETS = new Offsets(0.4, 0, 0);</span>
-<span class="source-line-no">059</span><span id="line-59">    }</span>
+<span class="source-line-no">058</span><span id="line-58">        public Offsets ROLLER_OFFSETS =</span>
+<span class="source-line-no">059</span><span id="line-59">                new Offsets(0.022, 0, 0.2152848, Degrees.of(90), Degrees.of(0), Degrees.of(90));</span>
 <span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">    /**</span>
-<span class="source-line-no">062</span><span id="line-62">     * Contains simulation constants related to our physical hopper.</span>
-<span class="source-line-no">063</span><span id="line-63">     * &lt;p&gt;The hopper is not necessarily its own subsystem, but it has some important properties.</span>
-<span class="source-line-no">064</span><span id="line-64">     */</span>
-<span class="source-line-no">065</span><span id="line-65">    public interface Hopper {</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">        int FUEL_CAPACITY = 54;</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">        public Offsets OFFSETS = new Offsets(-0.06, 0, 0.25, Degrees.of(90), Degrees.of(0), Degrees.of(90));</span>
+<span class="source-line-no">061</span><span id="line-61">        public Offsets OUTTAKE_OFFSETS = new Offsets(0.4, 0, 0);</span>
+<span class="source-line-no">062</span><span id="line-62">    }</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">    /**</span>
+<span class="source-line-no">065</span><span id="line-65">     * Contains simulation constants related to our physical hopper.</span>
+<span class="source-line-no">066</span><span id="line-66">     *</span>
+<span class="source-line-no">067</span><span id="line-67">     * &lt;p&gt;The hopper is not necessarily its own subsystem, but it has some important properties.</span>
+<span class="source-line-no">068</span><span id="line-68">     */</span>
+<span class="source-line-no">069</span><span id="line-69">    public interface Hopper {</span>
 <span class="source-line-no">070</span><span id="line-70"></span>
-<span class="source-line-no">071</span><span id="line-71">        int FUEL_LAYERS = 4;</span>
+<span class="source-line-no">071</span><span id="line-71">        int FUEL_CAPACITY = 54;</span>
 <span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">        Pose3d VISIBLE_POSE = new Pose3d(0, 0, 0, new Rotation3d(1.55, 0, 1.5));</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">        Pose3d HIDDEN_POSE = new Pose3d(1000, 1000, 1000, new Rotation3d());</span>
-<span class="source-line-no">076</span><span id="line-76">    }</span>
+<span class="source-line-no">073</span><span id="line-73">        public Offsets OFFSETS =</span>
+<span class="source-line-no">074</span><span id="line-74">                new Offsets(-0.06, 0, 0.25, Degrees.of(90), Degrees.of(0), Degrees.of(90));</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">        int FUEL_LAYERS = 4;</span>
 <span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">    /**</span>
-<span class="source-line-no">079</span><span id="line-79">     * Contains simulation constants related to the shooter subsystem</span>
-<span class="source-line-no">080</span><span id="line-80">     */</span>
-<span class="source-line-no">081</span><span id="line-81">    public interface Shooter {</span>
+<span class="source-line-no">078</span><span id="line-78">        Pose3d VISIBLE_POSE = new Pose3d(0, 0, 0, new Rotation3d(1.55, 0, 1.5));</span>
+<span class="source-line-no">079</span><span id="line-79"></span>
+<span class="source-line-no">080</span><span id="line-80">        Pose3d HIDDEN_POSE = new Pose3d(1000, 1000, 1000, new Rotation3d());</span>
+<span class="source-line-no">081</span><span id="line-81">    }</span>
 <span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">        double BPS = 8;</span>
-<span class="source-line-no">084</span><span id="line-84"></span>
-<span class="source-line-no">085</span><span id="line-85">        double COMPRESSION_METRES = Units.inchesToMeters(1.379342);</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">        public static double angularVelocityToMps(AngularVelocity angularVelocity) {</span>
-<span class="source-line-no">088</span><span id="line-88">            return ((Settings.Shooter.WHEEL_RADIUS.in(Meters) * 2 - COMPRESSION_METRES)</span>
-<span class="source-line-no">089</span><span id="line-89">                    * (angularVelocity.in(RPM))</span>
-<span class="source-line-no">090</span><span id="line-90">                    * Math.PI)</span>
-<span class="source-line-no">091</span><span id="line-91">                    / 60.0;</span>
-<span class="source-line-no">092</span><span id="line-92">        }</span>
-<span class="source-line-no">093</span><span id="line-93"></span>
-<span class="source-line-no">094</span><span id="line-94">        public Offsets OFFSETS = new Offsets(Units.inchesToMeters(-7.836), 0, 0.7);</span>
-<span class="source-line-no">095</span><span id="line-95">    }</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">    /**</span>
-<span class="source-line-no">098</span><span id="line-98">     * Contains simulation constants related to our drivetrain and its components</span>
-<span class="source-line-no">099</span><span id="line-99">     */</span>
-<span class="source-line-no">100</span><span id="line-100">    public interface Drivetrain {</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">        // alignment</span>
-<span class="source-line-no">103</span><span id="line-103">        PIDConstants XY = new PIDConstants(2.2, 0, 0.0);</span>
-<span class="source-line-no">104</span><span id="line-104"></span>
-<span class="source-line-no">105</span><span id="line-105">        PIDConstants THETA = new PIDConstants(3, 0, 0.0);</span>
+<span class="source-line-no">083</span><span id="line-83">    /** Contains simulation constants related to the shooter subsystem */</span>
+<span class="source-line-no">084</span><span id="line-84">    public interface Shooter {</span>
+<span class="source-line-no">085</span><span id="line-85"></span>
+<span class="source-line-no">086</span><span id="line-86">        double BPS = 8;</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">        double COMPRESSION_METRES = Units.inchesToMeters(1.379342);</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">        public static double angularVelocityToMps(AngularVelocity angularVelocity) {</span>
+<span class="source-line-no">091</span><span id="line-91">            return ((ShooterConstants.ShooterSettings.WHEEL_RADIUS.in(Meters) * 2</span>
+<span class="source-line-no">092</span><span id="line-92">                                    - COMPRESSION_METRES)</span>
+<span class="source-line-no">093</span><span id="line-93">                            * (angularVelocity.in(RPM))</span>
+<span class="source-line-no">094</span><span id="line-94">                            * Math.PI)</span>
+<span class="source-line-no">095</span><span id="line-95">                    / 60.0;</span>
+<span class="source-line-no">096</span><span id="line-96">        }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">        public Offsets OFFSETS = new Offsets(Units.inchesToMeters(-7.836), 0, 0.7);</span>
+<span class="source-line-no">099</span><span id="line-99">    }</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">    /** Contains simulation constants related to our drivetrain and its components */</span>
+<span class="source-line-no">102</span><span id="line-102">    public interface Drivetrain {</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">        // alignment</span>
+<span class="source-line-no">105</span><span id="line-105">        PIDConstants XY = new PIDConstants(2.2, 0, 0.0);</span>
 <span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">        Distance LENGTH = Inches.of(27);</span>
+<span class="source-line-no">107</span><span id="line-107">        PIDConstants THETA = new PIDConstants(3, 0, 0.0);</span>
 <span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">        Distance WIDTH = Inches.of(25.5);</span>
+<span class="source-line-no">109</span><span id="line-109">        Distance LENGTH = Inches.of(27);</span>
 <span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">        // TODO: Get actual</span>
-<span class="source-line-no">112</span><span id="line-112">        double WHEEL_COF = 1.2;</span>
-<span class="source-line-no">113</span><span id="line-113"></span>
-<span class="source-line-no">114</span><span id="line-114">        Time SIMULATION_STEP_TIME = Seconds.of(0.005);</span>
+<span class="source-line-no">111</span><span id="line-111">        Distance WIDTH = Inches.of(25.5);</span>
+<span class="source-line-no">112</span><span id="line-112"></span>
+<span class="source-line-no">113</span><span id="line-113">        // TODO: Get actual</span>
+<span class="source-line-no">114</span><span id="line-114">        double WHEEL_COF = 1.2;</span>
 <span class="source-line-no">115</span><span id="line-115"></span>
-<span class="source-line-no">116</span><span id="line-116">        Mass ROBOT_WEIGHT = Pounds.of(65);</span>
+<span class="source-line-no">116</span><span id="line-116">        Time SIMULATION_STEP_TIME = Seconds.of(0.005);</span>
 <span class="source-line-no">117</span><span id="line-117"></span>
-<span class="source-line-no">118</span><span id="line-118">        Mass RED_BUMPER_WEIGHT = Pounds.of(16.8);</span>
+<span class="source-line-no">118</span><span id="line-118">        Mass ROBOT_WEIGHT = Pounds.of(65);</span>
 <span class="source-line-no">119</span><span id="line-119"></span>
-<span class="source-line-no">120</span><span id="line-120">        Mass BLUE_BUMPER_WEIGHT = Pounds.of(15.4);</span>
+<span class="source-line-no">120</span><span id="line-120">        Mass RED_BUMPER_WEIGHT = Pounds.of(16.8);</span>
 <span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">        Supplier&lt;Mass&gt; TOTAL_WEIGHT = () -&gt; {</span>
-<span class="source-line-no">123</span><span id="line-123">            if (Robot.isBlue()) {</span>
-<span class="source-line-no">124</span><span id="line-124">                return ROBOT_WEIGHT.plus(BLUE_BUMPER_WEIGHT);</span>
-<span class="source-line-no">125</span><span id="line-125">            } else {</span>
-<span class="source-line-no">126</span><span id="line-126">                return ROBOT_WEIGHT.plus(RED_BUMPER_WEIGHT);</span>
-<span class="source-line-no">127</span><span id="line-127">            }</span>
-<span class="source-line-no">128</span><span id="line-128">        };</span>
-<span class="source-line-no">129</span><span id="line-129"></span>
-<span class="source-line-no">130</span><span id="line-130">        @SuppressWarnings("unchecked")</span>
-<span class="source-line-no">131</span><span id="line-131">        public static final SwerveModuleConstants&lt;TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration&gt;[] MODULE_CONSTANTS = new SwerveModuleConstants[] {</span>
-<span class="source-line-no">132</span><span id="line-132">                TunerConstants.FrontLeft,</span>
-<span class="source-line-no">133</span><span id="line-133">                TunerConstants.FrontRight,</span>
-<span class="source-line-no">134</span><span id="line-134">                TunerConstants.BackLeft,</span>
-<span class="source-line-no">135</span><span id="line-135">                TunerConstants.BackRight</span>
-<span class="source-line-no">136</span><span id="line-136">        };</span>
-<span class="source-line-no">137</span><span id="line-137"></span>
-<span class="source-line-no">138</span><span id="line-138">        public static final Translation2d[] MODULE_TRANSLATIONS = new Translation2d[] {</span>
-<span class="source-line-no">139</span><span id="line-139">                new Translation2d(MODULE_CONSTANTS[0].LocationX, MODULE_CONSTANTS[0].LocationY),</span>
-<span class="source-line-no">140</span><span id="line-140">                new Translation2d(MODULE_CONSTANTS[1].LocationX, MODULE_CONSTANTS[1].LocationY),</span>
-<span class="source-line-no">141</span><span id="line-141">                new Translation2d(MODULE_CONSTANTS[2].LocationX, MODULE_CONSTANTS[2].LocationY),</span>
-<span class="source-line-no">142</span><span id="line-142">                new Translation2d(MODULE_CONSTANTS[3].LocationX, MODULE_CONSTANTS[3].LocationY)</span>
-<span class="source-line-no">143</span><span id="line-143">        };</span>
-<span class="source-line-no">144</span><span id="line-144">    }</span>
-<span class="source-line-no">145</span><span id="line-145"></span>
-<span class="source-line-no">146</span><span id="line-146">    /**</span>
-<span class="source-line-no">147</span><span id="line-147">     * Starting positions for the robots in the simulation.</span>
-<span class="source-line-no">148</span><span id="line-148">     */</span>
-<span class="source-line-no">149</span><span id="line-149">        public static final Pose2d[] ROBOTS_STARTING_POSITIONS = new Pose2d[] {</span>
-<span class="source-line-no">150</span><span id="line-150">                        new Pose2d(12.5, 0.5, Rotation2d.fromDegrees(90)), // depot side trench facing hub</span>
-<span class="source-line-no">151</span><span id="line-151">                        new Pose2d(12.5, 7.777, Rotation2d.fromDegrees(270)),</span>
-<span class="source-line-no">152</span><span id="line-152">                        new Pose2d(15, 2, Rotation2d.fromDegrees(180)),</span>
-<span class="source-line-no">153</span><span id="line-153">                        new Pose2d(1.6, 6, new Rotation2d()),</span>
-<span class="source-line-no">154</span><span id="line-154">                        new Pose2d(1.6, 4, new Rotation2d())</span>
-<span class="source-line-no">155</span><span id="line-155">        };</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">    /**</span>
-<span class="source-line-no">158</span><span id="line-158">     * Boolean for whether {@link org.ironmaple.simulation.seasonspecific.rebuilt2026.Arena2026Rebuilt} efficiency mode is enabled. When true, less game pieces will be spawned.</span>
-<span class="source-line-no">159</span><span id="line-159">     * If false, the normal amount will spawn.</span>
-<span class="source-line-no">160</span><span id="line-160">     */</span>
-<span class="source-line-no">161</span><span id="line-161">    public static final Boolean SPAWN_GAMEPIECES_SPARSELY = true; // whether to spawn a decreased set of gamepieces to conserve processing power</span>
-<span class="source-line-no">162</span><span id="line-162">}</span>
+<span class="source-line-no">122</span><span id="line-122">        Mass BLUE_BUMPER_WEIGHT = Pounds.of(15.4);</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">        Supplier&lt;Mass&gt; TOTAL_WEIGHT =</span>
+<span class="source-line-no">125</span><span id="line-125">                () -&gt; {</span>
+<span class="source-line-no">126</span><span id="line-126">                    if (Robot.isBlue()) {</span>
+<span class="source-line-no">127</span><span id="line-127">                        return ROBOT_WEIGHT.plus(BLUE_BUMPER_WEIGHT);</span>
+<span class="source-line-no">128</span><span id="line-128">                    } else {</span>
+<span class="source-line-no">129</span><span id="line-129">                        return ROBOT_WEIGHT.plus(RED_BUMPER_WEIGHT);</span>
+<span class="source-line-no">130</span><span id="line-130">                    }</span>
+<span class="source-line-no">131</span><span id="line-131">                };</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">        @SuppressWarnings("unchecked")</span>
+<span class="source-line-no">134</span><span id="line-134">        public static final SwerveModuleConstants&lt;</span>
+<span class="source-line-no">135</span><span id="line-135">                        TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration&gt;[]</span>
+<span class="source-line-no">136</span><span id="line-136">                MODULE_CONSTANTS =</span>
+<span class="source-line-no">137</span><span id="line-137">                        new SwerveModuleConstants[] {</span>
+<span class="source-line-no">138</span><span id="line-138">                            TunerConstants.FrontLeft,</span>
+<span class="source-line-no">139</span><span id="line-139">                            TunerConstants.FrontRight,</span>
+<span class="source-line-no">140</span><span id="line-140">                            TunerConstants.BackLeft,</span>
+<span class="source-line-no">141</span><span id="line-141">                            TunerConstants.BackRight</span>
+<span class="source-line-no">142</span><span id="line-142">                        };</span>
+<span class="source-line-no">143</span><span id="line-143"></span>
+<span class="source-line-no">144</span><span id="line-144">        public static final Translation2d[] MODULE_TRANSLATIONS =</span>
+<span class="source-line-no">145</span><span id="line-145">                new Translation2d[] {</span>
+<span class="source-line-no">146</span><span id="line-146">                    new Translation2d(MODULE_CONSTANTS[0].LocationX, MODULE_CONSTANTS[0].LocationY),</span>
+<span class="source-line-no">147</span><span id="line-147">                    new Translation2d(MODULE_CONSTANTS[1].LocationX, MODULE_CONSTANTS[1].LocationY),</span>
+<span class="source-line-no">148</span><span id="line-148">                    new Translation2d(MODULE_CONSTANTS[2].LocationX, MODULE_CONSTANTS[2].LocationY),</span>
+<span class="source-line-no">149</span><span id="line-149">                    new Translation2d(MODULE_CONSTANTS[3].LocationX, MODULE_CONSTANTS[3].LocationY)</span>
+<span class="source-line-no">150</span><span id="line-150">                };</span>
+<span class="source-line-no">151</span><span id="line-151">    }</span>
+<span class="source-line-no">152</span><span id="line-152"></span>
+<span class="source-line-no">153</span><span id="line-153">    /** Starting positions for the robots in the simulation. */</span>
+<span class="source-line-no">154</span><span id="line-154">    public static final Pose2d[] ROBOTS_STARTING_POSITIONS =</span>
+<span class="source-line-no">155</span><span id="line-155">            new Pose2d[] {</span>
+<span class="source-line-no">156</span><span id="line-156">                new Pose2d(12.5, 0.5, Rotation2d.fromDegrees(90)), // depot side trench facing hub</span>
+<span class="source-line-no">157</span><span id="line-157">                new Pose2d(12.5, 7.777, Rotation2d.fromDegrees(270)),</span>
+<span class="source-line-no">158</span><span id="line-158">                new Pose2d(15, 2, Rotation2d.fromDegrees(180)),</span>
+<span class="source-line-no">159</span><span id="line-159">                new Pose2d(1.6, 6, new Rotation2d()),</span>
+<span class="source-line-no">160</span><span id="line-160">                new Pose2d(1.6, 4, new Rotation2d())</span>
+<span class="source-line-no">161</span><span id="line-161">            };</span>
+<span class="source-line-no">162</span><span id="line-162"></span>
+<span class="source-line-no">163</span><span id="line-163">    /**</span>
+<span class="source-line-no">164</span><span id="line-164">     * Boolean for whether {@link</span>
+<span class="source-line-no">165</span><span id="line-165">     * org.ironmaple.simulation.seasonspecific.rebuilt2026.Arena2026Rebuilt} efficiency mode is</span>
+<span class="source-line-no">166</span><span id="line-166">     * enabled. When true, less game pieces will be spawned. If false, the normal amount will spawn.</span>
+<span class="source-line-no">167</span><span id="line-167">     */</span>
+<span class="source-line-no">168</span><span id="line-168">    public static final Boolean SPAWN_GAMEPIECES_SPARSELY =</span>
+<span class="source-line-no">169</span><span id="line-169">            true; // whether to spawn a decreased set of gamepieces to conserve processing power</span>
+<span class="source-line-no">170</span><span id="line-170">}</span>
 
 
 

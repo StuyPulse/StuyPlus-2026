@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.intake, class: Intake, enum: IntakeState">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138250" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732127427" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -18,172 +18,285 @@
 <span class="source-line-no">005</span><span id="line-5">/***************************************************************/</span>
 <span class="source-line-no">006</span><span id="line-6">package com.stuypulse.robot.subsystems.intake;</span>
 <span class="source-line-no">007</span><span id="line-7"></span>
-<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.Robot;</span>
-<span class="source-line-no">009</span><span id="line-9">import com.stuypulse.robot.commands.intake.IntakeSeedPivotDeployed;</span>
-<span class="source-line-no">010</span><span id="line-10">import com.stuypulse.robot.commands.intake.IntakeSeedPivotNinety;</span>
-<span class="source-line-no">011</span><span id="line-11">import com.stuypulse.robot.commands.intake.IntakeSeedPivotStowed;</span>
-<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.constants.Settings;</span>
-<span class="source-line-no">013</span><span id="line-13"></span>
-<span class="source-line-no">014</span><span id="line-14">import dev.doglog.DogLog;</span>
-<span class="source-line-no">015</span><span id="line-15">import static edu.wpi.first.units.Units.Degrees;</span>
-<span class="source-line-no">016</span><span id="line-16">import static edu.wpi.first.units.Units.RPM;</span>
-<span class="source-line-no">017</span><span id="line-17">import static edu.wpi.first.units.Units.Rotations;</span>
-<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.units.measure.Angle;</span>
-<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.units.measure.AngularVelocity;</span>
-<span class="source-line-no">020</span><span id="line-20">import edu.wpi.first.units.measure.Voltage;</span>
-<span class="source-line-no">021</span><span id="line-21">import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;</span>
-<span class="source-line-no">022</span><span id="line-22">import edu.wpi.first.wpilibj2.command.SubsystemBase;</span>
-<span class="source-line-no">023</span><span id="line-23">import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;</span>
+<span class="source-line-no">008</span><span id="line-8">import static edu.wpi.first.units.Units.*;</span>
+<span class="source-line-no">009</span><span id="line-9"></span>
+<span class="source-line-no">010</span><span id="line-10">import com.stuypulse.robot.commands.intake.IntakeSeedPivotDeployed;</span>
+<span class="source-line-no">011</span><span id="line-11">import com.stuypulse.robot.commands.intake.IntakeSeedPivotNinety;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.commands.intake.IntakeSeedPivotStowed;</span>
+<span class="source-line-no">013</span><span id="line-13">import com.stuypulse.robot.constants.Settings;</span>
+<span class="source-line-no">014</span><span id="line-14">import com.stuypulse.robot.subsystems.intake.IntakeIO.IntakeIOOutputs;</span>
+<span class="source-line-no">015</span><span id="line-15">import com.stuypulse.robot.subsystems.intake.IntakeIO.IntakeIOPivotOutputMode;</span>
+<span class="source-line-no">016</span><span id="line-16">import com.stuypulse.robot.subsystems.intake.IntakeIO.IntakeIORollerOutputMode;</span>
+<span class="source-line-no">017</span><span id="line-17">import com.stuypulse.robot.util.FullSubsystem;</span>
+<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.math.filter.Debouncer;</span>
+<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.units.measure.*;</span>
+<span class="source-line-no">020</span><span id="line-20">import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;</span>
+<span class="source-line-no">021</span><span id="line-21">import java.util.function.BooleanSupplier;</span>
+<span class="source-line-no">022</span><span id="line-22">import org.littletonrobotics.junction.AutoLogOutput;</span>
+<span class="source-line-no">023</span><span id="line-23">import org.littletonrobotics.junction.Logger;</span>
 <span class="source-line-no">024</span><span id="line-24"></span>
-<span class="source-line-no">025</span><span id="line-25">public abstract class Intake extends SubsystemBase {</span>
-<span class="source-line-no">026</span><span id="line-26"></span>
-<span class="source-line-no">027</span><span id="line-27">    private static final Intake instance;</span>
-<span class="source-line-no">028</span><span id="line-28"></span>
-<span class="source-line-no">029</span><span id="line-29">    private IntakeState state;</span>
+<span class="source-line-no">025</span><span id="line-25">public class Intake extends FullSubsystem {</span>
+<span class="source-line-no">026</span><span id="line-26">    private static final Intake instance;</span>
+<span class="source-line-no">027</span><span id="line-27"></span>
+<span class="source-line-no">028</span><span id="line-28">    private int loadCounter = 0;</span>
+<span class="source-line-no">029</span><span id="line-29">    private boolean lastLeftRollerStalling = false;</span>
 <span class="source-line-no">030</span><span id="line-30"></span>
-<span class="source-line-no">031</span><span id="line-31">    static {</span>
-<span class="source-line-no">032</span><span id="line-32">        if (Robot.isReal()) {</span>
-<span class="source-line-no">033</span><span id="line-33">            instance = new IntakeImpl();</span>
-<span class="source-line-no">034</span><span id="line-34">        } else {</span>
-<span class="source-line-no">035</span><span id="line-35">            instance = new IntakeSim();</span>
-<span class="source-line-no">036</span><span id="line-36">        }</span>
-<span class="source-line-no">037</span><span id="line-37">        // Elastic Commands</span>
-<span class="source-line-no">038</span><span id="line-38">        SmartDashboard.putData("Intake/Seed Pivot Angle Stowed", new IntakeSeedPivotStowed());</span>
-<span class="source-line-no">039</span><span id="line-39">        SmartDashboard.putData("Intake/Set Pivot Angle Deployed", new IntakeSeedPivotDeployed());</span>
-<span class="source-line-no">040</span><span id="line-40">        SmartDashboard.putData("Intake/Seed Pivot Angle 90", new IntakeSeedPivotNinety());</span>
-<span class="source-line-no">041</span><span id="line-41">    }</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">    public static Intake getInstance() {</span>
-<span class="source-line-no">044</span><span id="line-44">        return instance;</span>
-<span class="source-line-no">045</span><span id="line-45">    }</span>
+<span class="source-line-no">031</span><span id="line-31">    private final BooleanSupplier leftRollerStalling;</span>
+<span class="source-line-no">032</span><span id="line-32">    private final BooleanSupplier rightRollerStalling;</span>
+<span class="source-line-no">033</span><span id="line-33">    private final BooleanSupplier pivotStalling;</span>
+<span class="source-line-no">034</span><span id="line-34"></span>
+<span class="source-line-no">035</span><span id="line-35">    private final Debouncer leftRollerDebouncer;</span>
+<span class="source-line-no">036</span><span id="line-36">    private final Debouncer rightRollerDebouncer;</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">    static {</span>
+<span class="source-line-no">039</span><span id="line-39">        switch (Settings.CURRENT_MODE) {</span>
+<span class="source-line-no">040</span><span id="line-40">            case REAL -&gt; instance = new Intake(new IntakeIOReal());</span>
+<span class="source-line-no">041</span><span id="line-41"></span>
+<span class="source-line-no">042</span><span id="line-42">            case SIM -&gt; instance = new Intake(new IntakeIOSim());</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">            default -&gt; instance = new Intake(new IntakeIO() {});</span>
+<span class="source-line-no">045</span><span id="line-45">        }</span>
 <span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">    public abstract boolean limitSwitchHit();</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">    /** Enum representing the different possible states of the intake. */</span>
-<span class="source-line-no">050</span><span id="line-50">    public enum IntakeState {</span>
-<span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">        AGITATE_DOWN(Settings.Intake.Pivot.AGITATE_DOWN_ANGLE, Settings.Intake.Roller.INTAKE_DUTY_CYCLE),</span>
-<span class="source-line-no">053</span><span id="line-53">        /** The intake is stowed and rollers are off. */</span>
-<span class="source-line-no">054</span><span id="line-54">        IDLE(Settings.Intake.Pivot.STOW_ANGLE, 0),</span>
-<span class="source-line-no">055</span><span id="line-55">        /** The intake is deployed but rollers are off. */</span>
-<span class="source-line-no">056</span><span id="line-56">        DOWN(Settings.Intake.Pivot.DEPLOY_ANGLE, 0),</span>
-<span class="source-line-no">057</span><span id="line-57">        /** The intake is deployed and rollers are running to take in gamepieces. */</span>
-<span class="source-line-no">058</span><span id="line-58">        INTAKE(Settings.Intake.Pivot.DEPLOY_ANGLE, Settings.Intake.Roller.INTAKE_DUTY_CYCLE),</span>
-<span class="source-line-no">059</span><span id="line-59">        /**</span>
-<span class="source-line-no">060</span><span id="line-60">         * The intake is deployed and rollers are running in reverse to expel</span>
-<span class="source-line-no">061</span><span id="line-61">         * gamepieces.</span>
-<span class="source-line-no">062</span><span id="line-62">         */</span>
-<span class="source-line-no">063</span><span id="line-63">        OUTTAKE(Settings.Intake.Pivot.DEPLOY_ANGLE, Settings.Intake.Roller.OUTTAKE_DUTY_CYCLE),</span>
-<span class="source-line-no">064</span><span id="line-64">        /**</span>
-<span class="source-line-no">065</span><span id="line-65">         * The intake is brought up repeatedly to an angle between stowed and deployed</span>
-<span class="source-line-no">066</span><span id="line-66">         * to dislodge</span>
-<span class="source-line-no">067</span><span id="line-67">         * gamepieces. Rollers do not run.</span>
-<span class="source-line-no">068</span><span id="line-68">         */</span>
-<span class="source-line-no">069</span><span id="line-69">        AGITATE(Settings.Intake.Pivot.AGITATE_UP_ANGLE, Settings.Intake.Roller.INTAKE_DUTY_CYCLE),</span>
-<span class="source-line-no">070</span><span id="line-70">        </span>
-<span class="source-line-no">071</span><span id="line-71">        /**</span>
-<span class="source-line-no">072</span><span id="line-72">         * The intake is brought up once to an angle between stowed and deployed to</span>
-<span class="source-line-no">073</span><span id="line-73">         * dislodge gamepieces.</span>
-<span class="source-line-no">074</span><span id="line-74">         * Rollers do not run.</span>
-<span class="source-line-no">075</span><span id="line-75">         */</span>
-<span class="source-line-no">076</span><span id="line-76">        DIGEST(Settings.Intake.Pivot.DIGEST_ANGLE, 0),</span>
-<span class="source-line-no">077</span><span id="line-77">        /** The intake is pushed against the bumpers to re-zero the pivot. */</span>
-<span class="source-line-no">078</span><span id="line-78">        HOMING_DOWN(Settings.Intake.Pivot.DEPLOY_ANGLE, 0);</span>
-<span class="source-line-no">079</span><span id="line-79"></span>
-<span class="source-line-no">080</span><span id="line-80">        /** The target angle of the intake pivot. */</span>
-<span class="source-line-no">081</span><span id="line-81">        private Angle targetAngle;</span>
+<span class="source-line-no">047</span><span id="line-47">        // Elastic Commands</span>
+<span class="source-line-no">048</span><span id="line-48">        SmartDashboard.putData("Intake/Seed Pivot Angle Stowed", new IntakeSeedPivotStowed());</span>
+<span class="source-line-no">049</span><span id="line-49">        SmartDashboard.putData("Intake/Set Pivot Angle Deployed", new IntakeSeedPivotDeployed());</span>
+<span class="source-line-no">050</span><span id="line-50">        SmartDashboard.putData("Intake/Seed Pivot Angle 90", new IntakeSeedPivotNinety());</span>
+<span class="source-line-no">051</span><span id="line-51">    }</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">    public static Intake getInstance() {</span>
+<span class="source-line-no">054</span><span id="line-54">        return instance;</span>
+<span class="source-line-no">055</span><span id="line-55">    }</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">    private final IntakeIO io;</span>
+<span class="source-line-no">058</span><span id="line-58">    private final IntakeIOInputsAutoLogged inputs;</span>
+<span class="source-line-no">059</span><span id="line-59">    private final IntakeIOOutputs outputs;</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">    @AutoLogOutput(key = "States/Intake")</span>
+<span class="source-line-no">062</span><span id="line-62">    private IntakeState state;</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">    private Intake(IntakeIO io) {</span>
+<span class="source-line-no">065</span><span id="line-65">        this.io = io;</span>
+<span class="source-line-no">066</span><span id="line-66">        this.inputs = new IntakeIOInputsAutoLogged();</span>
+<span class="source-line-no">067</span><span id="line-67">        this.outputs = new IntakeIOOutputs();</span>
+<span class="source-line-no">068</span><span id="line-68">        this.state = IntakeState.IDLE;</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">        this.leftRollerStalling =</span>
+<span class="source-line-no">071</span><span id="line-71">                () -&gt;</span>
+<span class="source-line-no">072</span><span id="line-72">                        inputs.leftRollerMotorInputs.statorCurrent.gt(</span>
+<span class="source-line-no">073</span><span id="line-73">                                IntakeConstants.IntakeSettings.Roller.STALL_CURRENT);</span>
+<span class="source-line-no">074</span><span id="line-74">        this.rightRollerStalling =</span>
+<span class="source-line-no">075</span><span id="line-75">                () -&gt;</span>
+<span class="source-line-no">076</span><span id="line-76">                        inputs.rightRollerMotorInputs.statorCurrent.gt(</span>
+<span class="source-line-no">077</span><span id="line-77">                                IntakeConstants.IntakeSettings.Roller.STALL_CURRENT);</span>
+<span class="source-line-no">078</span><span id="line-78">        this.pivotStalling =</span>
+<span class="source-line-no">079</span><span id="line-79">                () -&gt;</span>
+<span class="source-line-no">080</span><span id="line-80">                        inputs.pivotMotorInputs.statorCurrent.gt(</span>
+<span class="source-line-no">081</span><span id="line-81">                                IntakeConstants.IntakeSettings.Pivot.STALL_CURRENT);</span>
 <span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">        /** The target percentage of voltage of the intake rollers. */</span>
-<span class="source-line-no">084</span><span id="line-84">        private double targetDutyCycle;</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">        /**</span>
-<span class="source-line-no">087</span><span id="line-87">         * Constructs an IntakeState with its target values.</span>
-<span class="source-line-no">088</span><span id="line-88">         *</span>
-<span class="source-line-no">089</span><span id="line-89">         * @param targetAngle     In any unit, the target position of the intake pivot</span>
-<span class="source-line-no">090</span><span id="line-90">         * @param targetDutyCycle In any unit, the target percentage of voltage of the</span>
-<span class="source-line-no">091</span><span id="line-91">         *                        intake rollers</span>
-<span class="source-line-no">092</span><span id="line-92">         */</span>
-<span class="source-line-no">093</span><span id="line-93">        private IntakeState(Angle targetAngle, double targetDutyCycle) {</span>
-<span class="source-line-no">094</span><span id="line-94">            this.targetAngle = targetAngle;</span>
-<span class="source-line-no">095</span><span id="line-95">            this.targetDutyCycle = targetDutyCycle;</span>
-<span class="source-line-no">096</span><span id="line-96">        }</span>
-<span class="source-line-no">097</span><span id="line-97"></span>
-<span class="source-line-no">098</span><span id="line-98">        /**</span>
-<span class="source-line-no">099</span><span id="line-99">         * Gets the target position of the pivot.</span>
-<span class="source-line-no">100</span><span id="line-100">         *</span>
-<span class="source-line-no">101</span><span id="line-101">         * @return the target angle</span>
-<span class="source-line-no">102</span><span id="line-102">         */</span>
-<span class="source-line-no">103</span><span id="line-103">        public Angle getTargetAngle() {</span>
-<span class="source-line-no">104</span><span id="line-104">            return targetAngle;</span>
-<span class="source-line-no">105</span><span id="line-105">        }</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">        /**</span>
-<span class="source-line-no">108</span><span id="line-108">         * Gets the target position of the pivot.</span>
-<span class="source-line-no">109</span><span id="line-109">         *</span>
-<span class="source-line-no">110</span><span id="line-110">         * @return the target percentage of voltage of the intake rollers</span>
-<span class="source-line-no">111</span><span id="line-111">         */</span>
-<span class="source-line-no">112</span><span id="line-112">        public double getTargetDutyCycle() {</span>
-<span class="source-line-no">113</span><span id="line-113">            return targetDutyCycle;</span>
-<span class="source-line-no">114</span><span id="line-114">        }</span>
-<span class="source-line-no">115</span><span id="line-115">    }</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">    protected Intake() {</span>
-<span class="source-line-no">118</span><span id="line-118">        this.state = IntakeState.IDLE;</span>
-<span class="source-line-no">119</span><span id="line-119">    }</span>
-<span class="source-line-no">120</span><span id="line-120"></span>
-<span class="source-line-no">121</span><span id="line-121">    public void setState(IntakeState state) {</span>
-<span class="source-line-no">122</span><span id="line-122">        this.state = state;</span>
-<span class="source-line-no">123</span><span id="line-123">    }</span>
-<span class="source-line-no">124</span><span id="line-124"></span>
-<span class="source-line-no">125</span><span id="line-125">    public IntakeState getState() {</span>
-<span class="source-line-no">126</span><span id="line-126">        return state;</span>
-<span class="source-line-no">127</span><span id="line-127">    }</span>
-<span class="source-line-no">128</span><span id="line-128"></span>
-<span class="source-line-no">129</span><span id="line-129">    // Pivot Commands</span>
-<span class="source-line-no">130</span><span id="line-130">    public abstract Angle getRelativePosition();</span>
-<span class="source-line-no">131</span><span id="line-131"></span>
-<span class="source-line-no">132</span><span id="line-132">    public abstract void seedPivotAngle(Angle angle);</span>
-<span class="source-line-no">133</span><span id="line-133"></span>
-<span class="source-line-no">134</span><span id="line-134">    public boolean atTargetAngle() {</span>
-<span class="source-line-no">135</span><span id="line-135">        return getRelativePosition().minus(getState().getTargetAngle())</span>
-<span class="source-line-no">136</span><span id="line-136">                .abs(Rotations) &lt; Settings.Intake.Pivot.ANGLE_TOLERANCE.in(Rotations);</span>
-<span class="source-line-no">137</span><span id="line-137">    }</span>
-<span class="source-line-no">138</span><span id="line-138"></span>
-<span class="source-line-no">139</span><span id="line-139">    public boolean isPivotAboveThreshold() {</span>
-<span class="source-line-no">140</span><span id="line-140">        return getRelativePosition().gt(Settings.Intake.Pivot.PUSHDOWN_THRESHOLD);</span>
-<span class="source-line-no">141</span><span id="line-141">    }</span>
+<span class="source-line-no">083</span><span id="line-83">        this.leftRollerDebouncer =</span>
+<span class="source-line-no">084</span><span id="line-84">                new Debouncer(</span>
+<span class="source-line-no">085</span><span id="line-85">                        IntakeConstants.IntakeSettings.Roller.STALL_DEBOUNCE_SEC.in(Seconds),</span>
+<span class="source-line-no">086</span><span id="line-86">                        Debouncer.DebounceType.kBoth);</span>
+<span class="source-line-no">087</span><span id="line-87">        this.rightRollerDebouncer =</span>
+<span class="source-line-no">088</span><span id="line-88">                new Debouncer(</span>
+<span class="source-line-no">089</span><span id="line-89">                        IntakeConstants.IntakeSettings.Roller.STALL_DEBOUNCE_SEC.in(Seconds),</span>
+<span class="source-line-no">090</span><span id="line-90">                        Debouncer.DebounceType.kBoth);</span>
+<span class="source-line-no">091</span><span id="line-91">    }</span>
+<span class="source-line-no">092</span><span id="line-92"></span>
+<span class="source-line-no">093</span><span id="line-93">    public void resetLoadCounter() {</span>
+<span class="source-line-no">094</span><span id="line-94">        this.loadCounter = 0;</span>
+<span class="source-line-no">095</span><span id="line-95">    }</span>
+<span class="source-line-no">096</span><span id="line-96"></span>
+<span class="source-line-no">097</span><span id="line-97">    @AutoLogOutput(key = "Intake/Load Count")</span>
+<span class="source-line-no">098</span><span id="line-98">    public int getLoadCount() {</span>
+<span class="source-line-no">099</span><span id="line-99">        return this.loadCounter;</span>
+<span class="source-line-no">100</span><span id="line-100">    }</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">    public void setState(IntakeState state) {</span>
+<span class="source-line-no">103</span><span id="line-103">        this.state = state;</span>
+<span class="source-line-no">104</span><span id="line-104">    }</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">    public IntakeState getState() {</span>
+<span class="source-line-no">107</span><span id="line-107">        return state;</span>
+<span class="source-line-no">108</span><span id="line-108">    }</span>
+<span class="source-line-no">109</span><span id="line-109"></span>
+<span class="source-line-no">110</span><span id="line-110">    /** Enum representing the different possible states of the intake. */</span>
+<span class="source-line-no">111</span><span id="line-111">    public enum IntakeState {</span>
+<span class="source-line-no">112</span><span id="line-112">        AGITATE_DOWN(</span>
+<span class="source-line-no">113</span><span id="line-113">                IntakeConstants.IntakeSettings.Pivot.AGITATE_DOWN_ANGLE,</span>
+<span class="source-line-no">114</span><span id="line-114">                IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),</span>
+<span class="source-line-no">115</span><span id="line-115">        /** The intake is stowed and rollers are off. */</span>
+<span class="source-line-no">116</span><span id="line-116">        IDLE(IntakeConstants.IntakeSettings.Pivot.STOW_ANGLE, 0),</span>
+<span class="source-line-no">117</span><span id="line-117">        /** The intake is deployed but rollers are off. */</span>
+<span class="source-line-no">118</span><span id="line-118">        DOWN(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE, 0),</span>
+<span class="source-line-no">119</span><span id="line-119">        /** The intake is deployed and rollers are running to take in gamepieces. */</span>
+<span class="source-line-no">120</span><span id="line-120">        INTAKE(</span>
+<span class="source-line-no">121</span><span id="line-121">                IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE,</span>
+<span class="source-line-no">122</span><span id="line-122">                IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),</span>
+<span class="source-line-no">123</span><span id="line-123">        /** The intake is deployed and rollers are running in reverse to expel gamepieces. */</span>
+<span class="source-line-no">124</span><span id="line-124">        OUTTAKE(</span>
+<span class="source-line-no">125</span><span id="line-125">                IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE,</span>
+<span class="source-line-no">126</span><span id="line-126">                IntakeConstants.IntakeSettings.Roller.OUTTAKE_DUTY_CYCLE),</span>
+<span class="source-line-no">127</span><span id="line-127">        /**</span>
+<span class="source-line-no">128</span><span id="line-128">         * The intake is brought up repeatedly to an angle between stowed and deployed to dislodge</span>
+<span class="source-line-no">129</span><span id="line-129">         * gamepieces. Rollers do not run.</span>
+<span class="source-line-no">130</span><span id="line-130">         */</span>
+<span class="source-line-no">131</span><span id="line-131">        AGITATE(</span>
+<span class="source-line-no">132</span><span id="line-132">                IntakeConstants.IntakeSettings.Pivot.AGITATE_UP_ANGLE,</span>
+<span class="source-line-no">133</span><span id="line-133">                IntakeConstants.IntakeSettings.Roller.INTAKE_DUTY_CYCLE),</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">        /**</span>
+<span class="source-line-no">136</span><span id="line-136">         * The intake is brought up once to an angle between stowed and deployed to dislodge</span>
+<span class="source-line-no">137</span><span id="line-137">         * gamepieces. Rollers do not run.</span>
+<span class="source-line-no">138</span><span id="line-138">         */</span>
+<span class="source-line-no">139</span><span id="line-139">        DIGEST(IntakeConstants.IntakeSettings.Pivot.DIGEST_ANGLE, 0),</span>
+<span class="source-line-no">140</span><span id="line-140">        /** The intake is pushed against the bumpers to re-zero the pivot. */</span>
+<span class="source-line-no">141</span><span id="line-141">        HOMING_DOWN(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE, 0);</span>
 <span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">    // Roller Commands</span>
-<span class="source-line-no">144</span><span id="line-144">    public abstract AngularVelocity getRollerVelocity();</span>
+<span class="source-line-no">143</span><span id="line-143">        /** The target angle of the intake pivot. */</span>
+<span class="source-line-no">144</span><span id="line-144">        private Angle targetAngle;</span>
 <span class="source-line-no">145</span><span id="line-145"></span>
-<span class="source-line-no">146</span><span id="line-146">    // Stop Commands</span>
-<span class="source-line-no">147</span><span id="line-147">    protected abstract void stopRollerMotors();</span>
-<span class="source-line-no">148</span><span id="line-148">    protected abstract void stopPivotMotor();</span>
-<span class="source-line-no">149</span><span id="line-149">    protected void stopAllMotors() {</span>
-<span class="source-line-no">150</span><span id="line-150">        stopRollerMotors();</span>
-<span class="source-line-no">151</span><span id="line-151">        stopPivotMotor();</span>
-<span class="source-line-no">152</span><span id="line-152">    };</span>
-<span class="source-line-no">153</span><span id="line-153"></span>
-<span class="source-line-no">154</span><span id="line-154">    // Sysid</span>
-<span class="source-line-no">155</span><span id="line-155">    public abstract SysIdRoutine getIntakeSysIdRoutine();</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">    public abstract void setPivotVoltageOverride(Voltage voltage);</span>
-<span class="source-line-no">158</span><span id="line-158"></span>
-<span class="source-line-no">159</span><span id="line-159">    @Override</span>
-<span class="source-line-no">160</span><span id="line-160">    public void periodic() {</span>
-<span class="source-line-no">161</span><span id="line-161">        final IntakeState currentState = getState();</span>
-<span class="source-line-no">162</span><span id="line-162">        // Logging</span>
-<span class="source-line-no">163</span><span id="line-163">        DogLog.log("Intake/State", currentState.name());</span>
-<span class="source-line-no">164</span><span id="line-164">        DogLog.forceNt.log("Intake/Pivot/Limit Switch Hit", limitSwitchHit());</span>
-<span class="source-line-no">165</span><span id="line-165">        DogLog.forceNt.log("States/Intake", currentState.name());</span>
-<span class="source-line-no">166</span><span id="line-166">        DogLog.log("Intake/Pivot/Target Angle", currentState.getTargetAngle().in(Degrees));</span>
-<span class="source-line-no">167</span><span id="line-167">        DogLog.forceNt.log("Intake/Pivot/Current Angle", getRelativePosition().in(Degrees));</span>
-<span class="source-line-no">168</span><span id="line-168">        DogLog.forceNt.log("Intake/Pivot/At Target Angle", atTargetAngle());</span>
-<span class="source-line-no">169</span><span id="line-169">        DogLog.log("Intake/Pivot/Above Threshold", isPivotAboveThreshold());</span>
-<span class="source-line-no">170</span><span id="line-170">        DogLog.forceNt.log("Intake/Rollers/Target Duty Cycle", currentState.getTargetDutyCycle());</span>
-<span class="source-line-no">171</span><span id="line-171">        DogLog.log("Intake/Rollers/RPM", getRollerVelocity().in(RPM));</span>
-<span class="source-line-no">172</span><span id="line-172">    }</span>
-<span class="source-line-no">173</span><span id="line-173">}</span>
+<span class="source-line-no">146</span><span id="line-146">        /** The target percentage of voltage of the intake rollers. */</span>
+<span class="source-line-no">147</span><span id="line-147">        private double targetDutyCycle;</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">        /**</span>
+<span class="source-line-no">150</span><span id="line-150">         * Constructs an IntakeState with its target values.</span>
+<span class="source-line-no">151</span><span id="line-151">         *</span>
+<span class="source-line-no">152</span><span id="line-152">         * @param targetAngle In any unit, the target position of the intake pivot</span>
+<span class="source-line-no">153</span><span id="line-153">         * @param targetDutyCycle In any unit, the target percentage of voltage of the intake</span>
+<span class="source-line-no">154</span><span id="line-154">         *     rollers</span>
+<span class="source-line-no">155</span><span id="line-155">         */</span>
+<span class="source-line-no">156</span><span id="line-156">        private IntakeState(Angle targetAngle, double targetDutyCycle) {</span>
+<span class="source-line-no">157</span><span id="line-157">            this.targetAngle = targetAngle;</span>
+<span class="source-line-no">158</span><span id="line-158">            this.targetDutyCycle = targetDutyCycle;</span>
+<span class="source-line-no">159</span><span id="line-159">        }</span>
+<span class="source-line-no">160</span><span id="line-160"></span>
+<span class="source-line-no">161</span><span id="line-161">        /**</span>
+<span class="source-line-no">162</span><span id="line-162">         * Gets the target position of the pivot.</span>
+<span class="source-line-no">163</span><span id="line-163">         *</span>
+<span class="source-line-no">164</span><span id="line-164">         * @return the target angle</span>
+<span class="source-line-no">165</span><span id="line-165">         */</span>
+<span class="source-line-no">166</span><span id="line-166">        public Angle getTargetAngle() {</span>
+<span class="source-line-no">167</span><span id="line-167">            return targetAngle;</span>
+<span class="source-line-no">168</span><span id="line-168">        }</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">        /**</span>
+<span class="source-line-no">171</span><span id="line-171">         * Gets the target position of the pivot.</span>
+<span class="source-line-no">172</span><span id="line-172">         *</span>
+<span class="source-line-no">173</span><span id="line-173">         * @return the target percentage of voltage of the intake rollers</span>
+<span class="source-line-no">174</span><span id="line-174">         */</span>
+<span class="source-line-no">175</span><span id="line-175">        public double getTargetDutyCycle() {</span>
+<span class="source-line-no">176</span><span id="line-176">            return targetDutyCycle;</span>
+<span class="source-line-no">177</span><span id="line-177">        }</span>
+<span class="source-line-no">178</span><span id="line-178">    }</span>
+<span class="source-line-no">179</span><span id="line-179"></span>
+<span class="source-line-no">180</span><span id="line-180">    public Angle getRelativePosition() {</span>
+<span class="source-line-no">181</span><span id="line-181">        return inputs.pivotMotorInputs.position;</span>
+<span class="source-line-no">182</span><span id="line-182">    }</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">    @AutoLogOutput(key = "Intake/Left Roller Stalling")</span>
+<span class="source-line-no">185</span><span id="line-185">    public boolean isLeftRollerStalling() {</span>
+<span class="source-line-no">186</span><span id="line-186">        return leftRollerDebouncer.calculate(leftRollerStalling.getAsBoolean());</span>
+<span class="source-line-no">187</span><span id="line-187">    }</span>
+<span class="source-line-no">188</span><span id="line-188"></span>
+<span class="source-line-no">189</span><span id="line-189">    @AutoLogOutput(key = "Intake/Right Roller Stalling")</span>
+<span class="source-line-no">190</span><span id="line-190">    public boolean isRightRollerStalling() {</span>
+<span class="source-line-no">191</span><span id="line-191">        return rightRollerDebouncer.calculate(rightRollerStalling.getAsBoolean());</span>
+<span class="source-line-no">192</span><span id="line-192">    }</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">    @AutoLogOutput(key = "Intake/Pivot Stalling")</span>
+<span class="source-line-no">195</span><span id="line-195">    public boolean isPivotStalling() {</span>
+<span class="source-line-no">196</span><span id="line-196">        return pivotStalling.getAsBoolean();</span>
+<span class="source-line-no">197</span><span id="line-197">    }</span>
+<span class="source-line-no">198</span><span id="line-198"></span>
+<span class="source-line-no">199</span><span id="line-199">    @AutoLogOutput(key = "Intake/Pivot/At Target Angle")</span>
+<span class="source-line-no">200</span><span id="line-200">    public boolean atTargetAngle() {</span>
+<span class="source-line-no">201</span><span id="line-201">        return inputs.pivotMotorInputs.position.minus(getState().getTargetAngle()).abs(Rotations)</span>
+<span class="source-line-no">202</span><span id="line-202">                &lt; IntakeConstants.IntakeSettings.Pivot.ANGLE_TOLERANCE.in(Rotations);</span>
+<span class="source-line-no">203</span><span id="line-203">    }</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">    @AutoLogOutput(key = "Intake/Pivot/Past Pushdown Threshold")</span>
+<span class="source-line-no">206</span><span id="line-206">    public boolean isPivotAboveThreshold() {</span>
+<span class="source-line-no">207</span><span id="line-207">        return inputs.pivotMotorInputs.position.gt(</span>
+<span class="source-line-no">208</span><span id="line-208">                IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_THRESHOLD);</span>
+<span class="source-line-no">209</span><span id="line-209">    }</span>
+<span class="source-line-no">210</span><span id="line-210"></span>
+<span class="source-line-no">211</span><span id="line-211">    private void runPivotPosition(Angle position, int gainsSlot) {</span>
+<span class="source-line-no">212</span><span id="line-212">        outputs.pivot.outputMode = IntakeIOPivotOutputMode.POSITION;</span>
+<span class="source-line-no">213</span><span id="line-213">        outputs.pivot.position = position;</span>
+<span class="source-line-no">214</span><span id="line-214">        outputs.pivot.positionGainsSlot = gainsSlot;</span>
+<span class="source-line-no">215</span><span id="line-215">    }</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">    private void runPivotPushdown(Current current) {</span>
+<span class="source-line-no">218</span><span id="line-218">        outputs.pivot.outputMode = IntakeIOPivotOutputMode.VOLTAGE;</span>
+<span class="source-line-no">219</span><span id="line-219">        outputs.pivot.pushdown = current;</span>
+<span class="source-line-no">220</span><span id="line-220">    }</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">    private void runPivotHoming(Voltage voltage) {</span>
+<span class="source-line-no">223</span><span id="line-223">        outputs.pivot.outputMode = IntakeIOPivotOutputMode.TORQUE_CURRENT;</span>
+<span class="source-line-no">224</span><span id="line-224">        outputs.pivot.homing = voltage;</span>
+<span class="source-line-no">225</span><span id="line-225">    }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">    private void runRollerDutyCycle(double dutyCycle) {</span>
+<span class="source-line-no">228</span><span id="line-228">        outputs.roller.outputMode = IntakeIORollerOutputMode.DUTY_CYCLE;</span>
+<span class="source-line-no">229</span><span id="line-229">        outputs.roller.targetDutyCycle = dutyCycle;</span>
+<span class="source-line-no">230</span><span id="line-230">    }</span>
+<span class="source-line-no">231</span><span id="line-231"></span>
+<span class="source-line-no">232</span><span id="line-232">    public void seedPivotAngle(Angle angle) {</span>
+<span class="source-line-no">233</span><span id="line-233">        io.seedPivotAngle(angle);</span>
+<span class="source-line-no">234</span><span id="line-234">    }</span>
+<span class="source-line-no">235</span><span id="line-235"></span>
+<span class="source-line-no">236</span><span id="line-236">    private void stopAllMotors() {</span>
+<span class="source-line-no">237</span><span id="line-237">        outputs.pivot.outputMode = IntakeIOPivotOutputMode.STOP;</span>
+<span class="source-line-no">238</span><span id="line-238">        outputs.roller.outputMode = IntakeIORollerOutputMode.STOP;</span>
+<span class="source-line-no">239</span><span id="line-239">    }</span>
+<span class="source-line-no">240</span><span id="line-240"></span>
+<span class="source-line-no">241</span><span id="line-241">    @Override</span>
+<span class="source-line-no">242</span><span id="line-242">    public void periodic() {</span>
+<span class="source-line-no">243</span><span id="line-243">        io.updateInputs(inputs);</span>
+<span class="source-line-no">244</span><span id="line-244">        Logger.processInputs("Intake", inputs);</span>
+<span class="source-line-no">245</span><span id="line-245"></span>
+<span class="source-line-no">246</span><span id="line-246">        if (!Settings.EnabledSubsystems.INTAKE.get()) {</span>
+<span class="source-line-no">247</span><span id="line-247">            stopAllMotors();</span>
+<span class="source-line-no">248</span><span id="line-248">            return;</span>
+<span class="source-line-no">249</span><span id="line-249">        }</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">        if (inputs.limitSwitchHit) {</span>
+<span class="source-line-no">252</span><span id="line-252">            io.seedPivotAngle(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE);</span>
+<span class="source-line-no">253</span><span id="line-253">        }</span>
+<span class="source-line-no">254</span><span id="line-254"></span>
+<span class="source-line-no">255</span><span id="line-255">        if (state == IntakeState.HOMING_DOWN &amp;&amp; (isPivotStalling() || inputs.limitSwitchHit)) {</span>
+<span class="source-line-no">256</span><span id="line-256">            io.seedPivotAngle(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE);</span>
+<span class="source-line-no">257</span><span id="line-257">            setState(IntakeState.INTAKE);</span>
+<span class="source-line-no">258</span><span id="line-258">        }</span>
+<span class="source-line-no">259</span><span id="line-259"></span>
+<span class="source-line-no">260</span><span id="line-260">        if ((state == IntakeState.DOWN) &amp;&amp; (isPivotStalling() || inputs.limitSwitchHit)) {</span>
+<span class="source-line-no">261</span><span id="line-261">            io.seedPivotAngle(IntakeConstants.IntakeSettings.Pivot.DEPLOY_ANGLE);</span>
+<span class="source-line-no">262</span><span id="line-262">        }</span>
+<span class="source-line-no">263</span><span id="line-263"></span>
+<span class="source-line-no">264</span><span id="line-264">        switch (state) {</span>
+<span class="source-line-no">265</span><span id="line-265">            case INTAKE, OUTTAKE, DOWN -&gt; runPivotPushdown(</span>
+<span class="source-line-no">266</span><span id="line-266">                    Amps.of(IntakeConstants.IntakeSettings.Pivot.PUSHDOWN_CURRENT.get()));</span>
+<span class="source-line-no">267</span><span id="line-267">            case HOMING_DOWN -&gt; runPivotHoming(</span>
+<span class="source-line-no">268</span><span id="line-268">                    IntakeConstants.IntakeSettings.Pivot.HOMING_DOWN_VOLTAGE);</span>
+<span class="source-line-no">269</span><span id="line-269">            case AGITATE, AGITATE_DOWN -&gt; runPivotPosition(state.getTargetAngle(), 1);</span>
+<span class="source-line-no">270</span><span id="line-270">            default -&gt; runPivotPosition(state.getTargetAngle(), 0);</span>
+<span class="source-line-no">271</span><span id="line-271">        }</span>
+<span class="source-line-no">272</span><span id="line-272"></span>
+<span class="source-line-no">273</span><span id="line-273">        runRollerDutyCycle(state.getTargetDutyCycle());</span>
+<span class="source-line-no">274</span><span id="line-274">    }</span>
+<span class="source-line-no">275</span><span id="line-275"></span>
+<span class="source-line-no">276</span><span id="line-276">    @Override</span>
+<span class="source-line-no">277</span><span id="line-277">    public void periodicAfterScheduler() {</span>
+<span class="source-line-no">278</span><span id="line-278">        io.applyOutputs(outputs);</span>
+<span class="source-line-no">279</span><span id="line-279"></span>
+<span class="source-line-no">280</span><span id="line-280">        final boolean isLeftRollerStalling = this.isLeftRollerStalling();</span>
+<span class="source-line-no">281</span><span id="line-281">        if (!lastLeftRollerStalling &amp;&amp; isLeftRollerStalling) {</span>
+<span class="source-line-no">282</span><span id="line-282">            loadCounter++;</span>
+<span class="source-line-no">283</span><span id="line-283">        }</span>
+<span class="source-line-no">284</span><span id="line-284">        this.lastLeftRollerStalling = isLeftRollerStalling;</span>
+<span class="source-line-no">285</span><span id="line-285">    }</span>
+<span class="source-line-no">286</span><span id="line-286">}</span>
 
 
 

@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138180" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732126183" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -76,15 +76,12 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-31">RobotVisualizer</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-30">RobotVisualizer</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><h2>Combined robot visualizer for all of the subsystems in one canvas.</h2>
- 
- <p>
- This class employs the singleton pattern to ensure that only one visualizer
- exists,
- since only one robot instance should exist.
- </p></div>
+
+ <p>This class employs the singleton pattern to ensure that only one visualizer exists, since only
+ one robot instance should exist.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -121,16 +118,14 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code>private final edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</code></div>
 <div class="col-second odd-row-color"><code><a href="#feederRoot" class="member-name-link">feederRoot</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Root for the drawn representation of the feeder
- 
- The actual feeder is a belt, but spokes are easier.</div>
+<div class="block">Root for the drawn representation of the feeder</div>
 </div>
 <div class="col-first even-row-color"><code>private final edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</code></div>
 <div class="col-second even-row-color"><code><a href="#feederSpokes" class="member-name-link">feederSpokes</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Spokes of the feeder</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="RobotVisualizer.html" title="class in com.stuypulse.robot.util.simulation">RobotVisualizer</a></code></div>
+<div class="col-first odd-row-color"><code>private static <a href="RobotVisualizer.html" title="class in com.stuypulse.robot.util.simulation">RobotVisualizer</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#instance" class="member-name-link">instance</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>private final edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d</code></div>
@@ -260,13 +255,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="instance">
 <h3>instance</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RobotVisualizer.html" title="class in com.stuypulse.robot.util.simulation">RobotVisualizer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-32">instance</a></span></div>
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="RobotVisualizer.html" title="class in com.stuypulse.robot.util.simulation">RobotVisualizer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-31">instance</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="CANVAS_WIDTH">
 <h3>CANVAS_WIDTH</h3>
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-42">CANVAS_WIDTH</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-41">CANVAS_WIDTH</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -280,7 +275,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CANVAS_HEIGHT">
 <h3>CANVAS_HEIGHT</h3>
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-42">CANVAS_HEIGHT</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-41">CANVAS_HEIGHT</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -294,7 +289,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="NUM_SPOKES">
 <h3>NUM_SPOKES</h3>
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-49">NUM_SPOKES</a></span></div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-48">NUM_SPOKES</a></span></div>
 <div class="block">Number of spokes for wheels</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -325,21 +320,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="canvas">
 <h3>canvas</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.Mechanism2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-60">canvas</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.Mechanism2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-58">canvas</a></span></div>
 <div class="block">Sendable main canvas object for every drawn mechanism</div>
 </section>
 </li>
 <li>
 <section class="detail" id="bumperRoot">
 <h3>bumperRoot</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-65">bumperRoot</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-61">bumperRoot</a></span></div>
 <div class="block">Root of the <a href="#bumper"><code>red</code></a> bumpers to show the silhouette of the robot</div>
 </section>
 </li>
 <li>
 <section class="detail" id="bumper">
 <h3>bumper</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-71">bumper</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-68">bumper</a></span></div>
 <div class="block">Drawn representation of red bumpers to show the silhouette of the robot</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -354,17 +349,16 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="feederRoot">
 <h3>feederRoot</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-79">feederRoot</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-76">feederRoot</a></span></div>
 <div class="block">Root for the drawn representation of the feeder
- 
- The actual feeder is a belt, but spokes are easier.
- Additionally, the <a href="#feederSpokes"><code>spokes</code></a> are placed where the handoff should be...</div>
+
+ <p>The actual feeder is a belt, but spokes are easier. Additionally, the <a href="#feederSpokes"><code>spokes</code></a> are placed where the handoff should be...</div>
 </section>
 </li>
 <li>
 <section class="detail" id="feederSpokes">
 <h3>feederSpokes</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-86">feederSpokes</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-83">feederSpokes</a></span></div>
 <div class="block">Spokes of the feeder</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -379,7 +373,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="intakeRoot">
 <h3>intakeRoot</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-94">intakeRoot</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-91">intakeRoot</a></span></div>
 <div class="block">Root for the drawn representation of the intake</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -395,15 +389,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="intakePivot">
 <h3>intakePivot</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-99">intakePivot</a></span></div>
-<div class="block">Pivoting arm of the intake.
- Parent of the <a href="#intakeSpokes"><code>intake rollers</code></a></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-94">intakePivot</a></span></div>
+<div class="block">Pivoting arm of the intake. Parent of the <a href="#intakeSpokes"><code>intake rollers</code></a></div>
 </section>
 </li>
 <li>
 <section class="detail" id="intakeSpokes">
 <h3>intakeSpokes</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-105">intakeSpokes</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-101">intakeSpokes</a></span></div>
 <div class="block">Intake rollers, made into flattened array of every set of rollers for easy iteration</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -418,14 +411,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="shooterRoot">
 <h3>shooterRoot</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-110">shooterRoot</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismRoot2d</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-104">shooterRoot</a></span></div>
 <div class="block">Root for the drawn representation of the shooter</div>
 </section>
 </li>
 <li>
 <section class="detail" id="shooterSpokes">
 <h3>shooterSpokes</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-116">shooterSpokes</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-111">shooterSpokes</a></span></div>
 <div class="block">Shooter rollers</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -450,7 +443,9 @@ loadScripts(document, 'script');</script>
 <h3>RobotVisualizer</h3>
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-121">RobotVisualizer</a></span>()</div>
 <div class="block"><h4>Constructs the visualizer instance</h4>
- <p>Uses specific internal logic, viewing the source code is recommended to better understand how everything is setup.</p></div>
+
+ <p>Uses specific internal logic, viewing the source code is recommended to better understand
+ how everything is setup.</div>
 </section>
 </li>
 </ul>
@@ -464,21 +459,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getInstance()">
 <h3>getInstance</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RobotVisualizer.html" title="class in com.stuypulse.robot.util.simulation">RobotVisualizer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-38">getInstance</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RobotVisualizer.html" title="class in com.stuypulse.robot.util.simulation">RobotVisualizer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-37">getInstance</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="createSpokes(edu.wpi.first.wpilibj.smartdashboard.MechanismObject2d,java.lang.String,double,double,edu.wpi.first.wpilibj.util.Color8Bit)">
 <h3>createSpokes</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-188">createSpokes</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj.smartdashboard.MechanismObject2d&nbsp;target,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-196">createSpokes</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj.smartdashboard.MechanismObject2d&nbsp;target,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  double&nbsp;length,
  double&nbsp;width,
  edu.wpi.first.wpilibj.util.Color8Bit&nbsp;color)</span></div>
 <div class="block"><h4>Helper to create wheels</h4>
- 
- <p>Creates a simulacrum of a wheel or side view of a roller
- by making a bunch of equally-spaced, outwards-radiating lines that like are spokes of a wheel</p></div>
+
+ <p>Creates a simulacrum of a wheel or side view of a roller by making a bunch of
+ equally-spaced, outwards-radiating lines that like are spokes of a wheel</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>target</code> - the object to append the spokes to</dd>
@@ -494,15 +489,15 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="createSpokes(edu.wpi.first.wpilibj.smartdashboard.MechanismObject2d,java.lang.String,double,double)">
 <h3>createSpokes</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-217">createSpokes</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj.smartdashboard.MechanismObject2d&nbsp;target,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj.smartdashboard.MechanismLigament2d[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-225">createSpokes</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj.smartdashboard.MechanismObject2d&nbsp;target,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  double&nbsp;length,
  double&nbsp;width)</span></div>
 <div class="block"><h4>Helper to create wheels</h4>
- 
- <p>Creates a simulacrum of a wheel or side view of a roller
- by making a bunch of equally-spaced, outwards-radiating lines that like are spokes of a wheel.
- Defaults to the statically specified color <a href="#SPOKE_COLOR"><code>SPOKE_COLOR</code></a></p></div>
+
+ <p>Creates a simulacrum of a wheel or side view of a roller by making a bunch of
+ equally-spaced, outwards-radiating lines that like are spokes of a wheel. Defaults to the
+ statically specified color <a href="#SPOKE_COLOR"><code>SPOKE_COLOR</code></a></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>target</code> - the object to append the spokes to</dd>
@@ -517,10 +512,10 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="updateFeeder(edu.wpi.first.units.measure.AngularVelocity)">
 <h3>updateFeeder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-231">updateFeeder</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.AngularVelocity&nbsp;angularVelocity)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-239">updateFeeder</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.AngularVelocity&nbsp;angularVelocity)</span></div>
 <div class="block"><h4>Update method for the feeder</h4>
- 
- <p>To be called by subsystems using motor measurements</p></div>
+
+ <p>To be called by subsystems using motor measurements</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>angularVelocity</code> - measured angular velocity of the feeder rollers</dd>
@@ -530,10 +525,10 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="updateShooter(edu.wpi.first.units.measure.AngularVelocity)">
 <h3>updateShooter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-243">updateShooter</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.AngularVelocity&nbsp;angularVelocity)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-253">updateShooter</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.AngularVelocity&nbsp;angularVelocity)</span></div>
 <div class="block"><h4>Update method for the shooter</h4>
- 
- <p>To be called by subsystems using motor measurements</p></div>
+
+ <p>To be called by subsystems using motor measurements</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>angularVelocity</code> - measured angular velocity of the shooter rollers</dd>
@@ -543,11 +538,11 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="updateIntake(edu.wpi.first.units.measure.Angle,edu.wpi.first.units.measure.AngularVelocity)">
 <h3>updateIntake</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-256">updateIntake</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Angle&nbsp;pivotAngle,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-268">updateIntake</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Angle&nbsp;pivotAngle,
  edu.wpi.first.units.measure.AngularVelocity&nbsp;angularVelocity)</span></div>
 <div class="block"><h4>Update method for the intake</h4>
- 
- <p>To be called by subsystems using motor measurements</p></div>
+
+ <p>To be called by subsystems using motor measurements</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pivotAngle</code> - measured position of the intake pivot</dd>
@@ -558,8 +553,8 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="update()">
 <h3>update</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-266">update</a></span>()</div>
-<div class="block"><p>Publish the canvas to <code>SmartDashboard</code></p></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/util/simulation/RobotVisualizer.html#line-275">update</a></span>()</div>
+<div class="block">Publish the canvas to <code>SmartDashboard</code></div>
 </section>
 </li>
 </ul>

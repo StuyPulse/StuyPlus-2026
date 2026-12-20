@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../script.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1784676138282" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../javadocs.js"></script><script defer type="module" src="../../svgs.js"></script><script defer type="module" src="../../utils.js"></script><script defer type="module" src="../../theme.js"></script><link rel="icon" href="../../favicon.ico?t=1797732131633" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -78,13 +78,11 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-32">PathplannerSearch</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-29">PathplannerSearch</a></span>
 <span class="extends-implements">extends <a href="../ToolClasses/ArgumentedTool.html" title="class in tools.ToolClasses">ArgumentedTool</a>&lt;<a href="Main.ARGUMENTS.html" title="enum class in tools.PathplannerSearch">Main.ARGUMENTS</a>&gt;</span></div>
 <div class="block"><h2>Utility class that gives search features that Pathplanner lacks</h2>
 
- <p>
- This class is meant to help search for where paths and linked variables are
- used so you can
+ <p>This class is meant to help search for where paths and linked variables are used so you can
  clean up unused ones.</div>
 </section>
 <section class="summary">
@@ -168,7 +166,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>PathplannerSearch</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-38">PathplannerSearch</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-35">PathplannerSearch</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -182,13 +180,11 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="execute(java.util.Map)">
 <h3>execute</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-54">execute</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="Main.ARGUMENTS.html" title="enum class in tools.PathplannerSearch">Main.ARGUMENTS</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;parsedArgs)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-49">execute</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="Main.ARGUMENTS.html" title="enum class in tools.PathplannerSearch">Main.ARGUMENTS</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;parsedArgs)</span></div>
 <div class="block"><h4>Functionality</h4>
 
- <p>
- Searches through .path files in <code>src/main/deploy/pathplanner</code> and
- logs files that
- match a certain search term based on the search type.</div>
+ <p>Searches through .path files in <code>src/main/deploy/pathplanner</code> and logs files
+ that match a certain search term based on the search type.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../ToolClasses/ArgumentedTool.html#execute(java.util.Map)">execute</a></code>&nbsp;in class&nbsp;<code><a href="../ToolClasses/ArgumentedTool.html" title="class in tools.ToolClasses">ArgumentedTool</a>&lt;<a href="Main.ARGUMENTS.html" title="enum class in tools.PathplannerSearch">Main.ARGUMENTS</a>&gt;</code></dd>
@@ -200,46 +196,38 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parseFolderKeyFromFileContent(java.lang.String)">
 <h3>parseFolderKeyFromFileContent</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-133">parseFolderKeyFromFileContent</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-121">parseFolderKeyFromFileContent</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;content)</span></div>
 <div class="block">Parses the "folder" key from the content of a .path file.
 
- <p>
- As Java doesn't have a built in JSON parser and for only having to do this
- once, it would be
- overkill to add a dependency.
+ <p>As Java doesn't have a built in JSON parser and for only having to do this once, it would
+ be overkill to add a dependency.
 
- <p>
- This method uses regex to parse the "folder" key from the .path file.
- <code>.path</code>
+ <p>This method uses regex to parse the "folder" key from the .path file. <code>.path</code>
  files are essentially just JSON files but with a different extension.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>content</code> - the content of the .path file</dd>
 <dt>Returns:</dt>
-<dd>the value of the "folder" key in the .path file, or an empty string
-         if it doesn't exist</dd>
+<dd>the value of the "folder" key in the .path file, or an empty string if it doesn't
+     exist</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="logFiles(java.lang.String,tools.PathplannerSearch.PathplannerSearch.SearchType,java.util.List)">
 <h3>logFiles</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-179">logFiles</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;searchTerm,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../src-html/tools/PathplannerSearch/PathplannerSearch.html#line-164">logFiles</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;searchTerm,
  <a href="PathplannerSearch.SearchType.html" title="enum class in tools.PathplannerSearch">PathplannerSearch.SearchType</a>&nbsp;searchType,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;matches)</span></div>
 <div class="block">Logs the result of the search to the console with some formatting.
 
- <p>
- Uses ANSI color codes for coloring the output.
+ <p>Uses ANSI color codes for coloring the output.
 
- <p>
- If no matches are found, it will log "None were found." in red.
+ <p>If no matches are found, it will log "None were found." in red.
 
- <p>
- Otherwise, it will log the list of matches in green on separate lines.
+ <p>Otherwise, it will log the list of matches in green on separate lines.
 
- <p>
- <b>Example input and output:</b>
+ <p><b>Example input and output:</b>
 
  <pre>
  ./gradlew runPathPlannersearch -Pargs="disrupt path"

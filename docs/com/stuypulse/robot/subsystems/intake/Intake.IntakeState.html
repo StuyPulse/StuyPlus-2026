@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1784676138162" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732124257" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="Intake.html" title="class in com.stuypulse.robot.subsystems.intake">Intake</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.html#line-50">Intake.IntakeState</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.html#line-111">Intake.IntakeState</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a>&gt;</span></div>
 <div class="block">Enum representing the different possible states of the intake.</div>
 </section>
@@ -111,16 +111,15 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#AGITATE" class="member-name-link">AGITATE</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The intake is brought up repeatedly to an angle between stowed and deployed
- to dislodge
+<div class="block">The intake is brought up repeatedly to an angle between stowed and deployed to dislodge
  gamepieces.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#AGITATE_DOWN" class="member-name-link">AGITATE_DOWN</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="#DIGEST" class="member-name-link">DIGEST</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The intake is brought up once to an angle between stowed and deployed to
- dislodge gamepieces.</div>
+<div class="block">The intake is brought up once to an angle between stowed and deployed to dislodge
+ gamepieces.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#DOWN" class="member-name-link">DOWN</a></code></div>
 <div class="col-last odd-row-color">
@@ -140,8 +139,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code><a href="#OUTTAKE" class="member-name-link">OUTTAKE</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The intake is deployed and rollers are running in reverse to expel
- gamepieces.</div>
+<div class="block">The intake is deployed and rollers are running in reverse to expel gamepieces.</div>
 </div>
 </div>
 </section>
@@ -241,60 +239,57 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="AGITATE_DOWN">
 <h3>AGITATE_DOWN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-52">AGITATE_DOWN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-112">AGITATE_DOWN</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="IDLE">
 <h3>IDLE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-54">IDLE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-116">IDLE</a></span></div>
 <div class="block">The intake is stowed and rollers are off.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="DOWN">
 <h3>DOWN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-56">DOWN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-118">DOWN</a></span></div>
 <div class="block">The intake is deployed but rollers are off.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="INTAKE">
 <h3>INTAKE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-58">INTAKE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-120">INTAKE</a></span></div>
 <div class="block">The intake is deployed and rollers are running to take in gamepieces.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="OUTTAKE">
 <h3>OUTTAKE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-63">OUTTAKE</a></span></div>
-<div class="block">The intake is deployed and rollers are running in reverse to expel
- gamepieces.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-124">OUTTAKE</a></span></div>
+<div class="block">The intake is deployed and rollers are running in reverse to expel gamepieces.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="AGITATE">
 <h3>AGITATE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-69">AGITATE</a></span></div>
-<div class="block">The intake is brought up repeatedly to an angle between stowed and deployed
- to dislodge
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-131">AGITATE</a></span></div>
+<div class="block">The intake is brought up repeatedly to an angle between stowed and deployed to dislodge
  gamepieces. Rollers do not run.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="DIGEST">
 <h3>DIGEST</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-76">DIGEST</a></span></div>
-<div class="block">The intake is brought up once to an angle between stowed and deployed to
- dislodge gamepieces.
- Rollers do not run.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-139">DIGEST</a></span></div>
+<div class="block">The intake is brought up once to an angle between stowed and deployed to dislodge
+ gamepieces. Rollers do not run.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="HOMING_DOWN">
 <h3>HOMING_DOWN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-78">HOMING_DOWN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-141">HOMING_DOWN</a></span></div>
 <div class="block">The intake is pushed against the bumpers to re-zero the pivot.</div>
 </section>
 </li>
@@ -309,14 +304,14 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="targetAngle">
 <h3>targetAngle</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-81">targetAngle</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-144">targetAngle</a></span></div>
 <div class="block">The target angle of the intake pivot.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="targetDutyCycle">
 <h3>targetDutyCycle</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-84">targetDutyCycle</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-147">targetDutyCycle</a></span></div>
 <div class="block">The target percentage of voltage of the intake rollers.</div>
 </section>
 </li>
@@ -331,14 +326,14 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="&lt;init&gt;(edu.wpi.first.units.measure.Angle,double)">
 <h3>IntakeState</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-93">IntakeState</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Angle&nbsp;targetAngle,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-156">IntakeState</a></span><wbr><span class="parameters">(edu.wpi.first.units.measure.Angle&nbsp;targetAngle,
  double&nbsp;targetDutyCycle)</span></div>
 <div class="block">Constructs an IntakeState with its target values.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>targetAngle</code> - In any unit, the target position of the intake pivot</dd>
-<dd><code>targetDutyCycle</code> - In any unit, the target percentage of voltage of the
-                        intake rollers</dd>
+<dd><code>targetDutyCycle</code> - In any unit, the target percentage of voltage of the intake
+     rollers</dd>
 </dl>
 </section>
 </li>
@@ -353,7 +348,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-50">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-111">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -365,7 +360,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-50">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Intake.IntakeState.html" title="enum class in com.stuypulse.robot.subsystems.intake">Intake.IntakeState</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-111">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -384,7 +379,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="getTargetAngle()">
 <h3>getTargetAngle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-103">getTargetAngle</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.Angle</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-166">getTargetAngle</a></span>()</div>
 <div class="block">Gets the target position of the pivot.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -395,7 +390,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="getTargetDutyCycle()">
 <h3>getTargetDutyCycle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-112">getTargetDutyCycle</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/intake/Intake.IntakeState.html#line-175">getTargetDutyCycle</a></span>()</div>
 <div class="block">Gets the target position of the pivot.</div>
 <dl class="notes">
 <dt>Returns:</dt>

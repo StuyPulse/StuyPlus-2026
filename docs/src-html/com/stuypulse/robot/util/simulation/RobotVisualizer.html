@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.util.simulation, class: RobotVisualizer">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138259" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732129760" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -33,103 +33,103 @@
 <span class="source-line-no">020</span><span id="line-20">import java.util.Arrays;</span>
 <span class="source-line-no">021</span><span id="line-21"></span>
 <span class="source-line-no">022</span><span id="line-22">/**</span>
-<span class="source-line-no">023</span><span id="line-23"> * &lt;h2&gt;Combined robot visualizer for all of the subsystems in one canvas.&lt;/h2&gt;</span>
-<span class="source-line-no">024</span><span id="line-24"> * </span>
-<span class="source-line-no">025</span><span id="line-25"> * &lt;p&gt;</span>
-<span class="source-line-no">026</span><span id="line-26"> * This class employs the singleton pattern to ensure that only one visualizer</span>
-<span class="source-line-no">027</span><span id="line-27"> * exists,</span>
-<span class="source-line-no">028</span><span id="line-28"> * since only one robot instance should exist.</span>
-<span class="source-line-no">029</span><span id="line-29"> * &lt;/p&gt;</span>
-<span class="source-line-no">030</span><span id="line-30"> */</span>
-<span class="source-line-no">031</span><span id="line-31">public class RobotVisualizer {</span>
-<span class="source-line-no">032</span><span id="line-32">    public static RobotVisualizer instance;</span>
-<span class="source-line-no">033</span><span id="line-33"></span>
-<span class="source-line-no">034</span><span id="line-34">    static {</span>
-<span class="source-line-no">035</span><span id="line-35">        instance = new RobotVisualizer();</span>
-<span class="source-line-no">036</span><span id="line-36">    }</span>
-<span class="source-line-no">037</span><span id="line-37"></span>
-<span class="source-line-no">038</span><span id="line-38">    public static RobotVisualizer getInstance() {</span>
-<span class="source-line-no">039</span><span id="line-39">        return instance;</span>
-<span class="source-line-no">040</span><span id="line-40">    }</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">    private static final double CANVAS_WIDTH = 67, CANVAS_HEIGHT = 67;</span>
-<span class="source-line-no">043</span><span id="line-43"></span>
-<span class="source-line-no">044</span><span id="line-44">    /**</span>
-<span class="source-line-no">045</span><span id="line-45">     * Number of spokes for wheels</span>
-<span class="source-line-no">046</span><span id="line-46">     * </span>
-<span class="source-line-no">047</span><span id="line-47">     * @see #createSpokes(MechanismObject2d, String, double, double, Color8Bit)</span>
-<span class="source-line-no">048</span><span id="line-48">     */</span>
-<span class="source-line-no">049</span><span id="line-49">    private static final int NUM_SPOKES = 5;</span>
+<span class="source-line-no">023</span><span id="line-23"> *</span>
+<span class="source-line-no">024</span><span id="line-24"> *</span>
+<span class="source-line-no">025</span><span id="line-25"> * &lt;h2&gt;Combined robot visualizer for all of the subsystems in one canvas.&lt;/h2&gt;</span>
+<span class="source-line-no">026</span><span id="line-26"> *</span>
+<span class="source-line-no">027</span><span id="line-27"> * &lt;p&gt;This class employs the singleton pattern to ensure that only one visualizer exists, since only</span>
+<span class="source-line-no">028</span><span id="line-28"> * one robot instance should exist.</span>
+<span class="source-line-no">029</span><span id="line-29"> */</span>
+<span class="source-line-no">030</span><span id="line-30">public class RobotVisualizer {</span>
+<span class="source-line-no">031</span><span id="line-31">    private static RobotVisualizer instance;</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">    static {</span>
+<span class="source-line-no">034</span><span id="line-34">        instance = new RobotVisualizer();</span>
+<span class="source-line-no">035</span><span id="line-35">    }</span>
+<span class="source-line-no">036</span><span id="line-36"></span>
+<span class="source-line-no">037</span><span id="line-37">    public static RobotVisualizer getInstance() {</span>
+<span class="source-line-no">038</span><span id="line-38">        return instance;</span>
+<span class="source-line-no">039</span><span id="line-39">    }</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">    private static final double CANVAS_WIDTH = 67, CANVAS_HEIGHT = 67;</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">    /**</span>
+<span class="source-line-no">044</span><span id="line-44">     * Number of spokes for wheels</span>
+<span class="source-line-no">045</span><span id="line-45">     *</span>
+<span class="source-line-no">046</span><span id="line-46">     * @see #createSpokes(MechanismObject2d, String, double, double, Color8Bit)</span>
+<span class="source-line-no">047</span><span id="line-47">     */</span>
+<span class="source-line-no">048</span><span id="line-48">    private static final int NUM_SPOKES = 5;</span>
+<span class="source-line-no">049</span><span id="line-49"></span>
 <span class="source-line-no">050</span><span id="line-50">    /**</span>
 <span class="source-line-no">051</span><span id="line-51">     * Color of spokes for wheels</span>
-<span class="source-line-no">052</span><span id="line-52">     * </span>
+<span class="source-line-no">052</span><span id="line-52">     *</span>
 <span class="source-line-no">053</span><span id="line-53">     * @see #createSpokes(MechanismObject2d, String, double, double, Color8Bit)</span>
 <span class="source-line-no">054</span><span id="line-54">     */</span>
 <span class="source-line-no">055</span><span id="line-55">    private static Color8Bit SPOKE_COLOR;</span>
 <span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">    /**</span>
-<span class="source-line-no">058</span><span id="line-58">     * Sendable main canvas object for every drawn mechanism</span>
-<span class="source-line-no">059</span><span id="line-59">     */</span>
-<span class="source-line-no">060</span><span id="line-60">    private final Mechanism2d canvas;</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">    /**</span>
-<span class="source-line-no">063</span><span id="line-63">     * Root of the {@link #bumper red} bumpers to show the silhouette of the robot</span>
-<span class="source-line-no">064</span><span id="line-64">     */</span>
-<span class="source-line-no">065</span><span id="line-65">    private final MechanismRoot2d bumperRoot;</span>
-<span class="source-line-no">066</span><span id="line-66">    /**</span>
-<span class="source-line-no">067</span><span id="line-67">     * Drawn representation of red bumpers to show the silhouette of the robot</span>
-<span class="source-line-no">068</span><span id="line-68">     * </span>
-<span class="source-line-no">069</span><span id="line-69">     * @see #bumperRoot</span>
-<span class="source-line-no">070</span><span id="line-70">     */</span>
-<span class="source-line-no">071</span><span id="line-71">    private final MechanismLigament2d bumper;</span>
-<span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">    /**</span>
-<span class="source-line-no">074</span><span id="line-74">     * Root for the drawn representation of the feeder</span>
-<span class="source-line-no">075</span><span id="line-75">     * </span>
-<span class="source-line-no">076</span><span id="line-76">     * The actual feeder is a belt, but spokes are easier.</span>
-<span class="source-line-no">077</span><span id="line-77">     * Additionally, the {@link #feederSpokes spokes} are placed where the handoff should be...</span>
-<span class="source-line-no">078</span><span id="line-78">     */</span>
-<span class="source-line-no">079</span><span id="line-79">    private final MechanismRoot2d feederRoot;</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">    /**</span>
-<span class="source-line-no">082</span><span id="line-82">     * Spokes of the feeder</span>
-<span class="source-line-no">083</span><span id="line-83">     * </span>
-<span class="source-line-no">084</span><span id="line-84">     * @see #feederRoot</span>
-<span class="source-line-no">085</span><span id="line-85">     */</span>
-<span class="source-line-no">086</span><span id="line-86">    private final MechanismLigament2d[] feederSpokes;</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">    /**</span>
-<span class="source-line-no">089</span><span id="line-89">     * Root for the drawn representation of the intake</span>
-<span class="source-line-no">090</span><span id="line-90">     * </span>
-<span class="source-line-no">091</span><span id="line-91">     * @see #intakePivot</span>
-<span class="source-line-no">092</span><span id="line-92">     * @see #intakeSpokes</span>
-<span class="source-line-no">093</span><span id="line-93">     */</span>
-<span class="source-line-no">094</span><span id="line-94">    private final MechanismRoot2d intakeRoot;</span>
-<span class="source-line-no">095</span><span id="line-95">    /**</span>
-<span class="source-line-no">096</span><span id="line-96">     * Pivoting arm of the intake.</span>
-<span class="source-line-no">097</span><span id="line-97">     * Parent of the {@link #intakeSpokes intake rollers}</span>
-<span class="source-line-no">098</span><span id="line-98">     */</span>
-<span class="source-line-no">099</span><span id="line-99">    private final MechanismLigament2d intakePivot;</span>
-<span class="source-line-no">100</span><span id="line-100">    /**</span>
-<span class="source-line-no">101</span><span id="line-101">     * Intake rollers, made into flattened array of every set of rollers for easy iteration</span>
-<span class="source-line-no">102</span><span id="line-102">     * </span>
-<span class="source-line-no">103</span><span id="line-103">     * @see #RobotVisualizer()</span>
-<span class="source-line-no">104</span><span id="line-104">     */</span>
-<span class="source-line-no">105</span><span id="line-105">    private final MechanismLigament2d[] intakeSpokes;</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">    /**</span>
-<span class="source-line-no">108</span><span id="line-108">     * Root for the drawn representation of the shooter</span>
-<span class="source-line-no">109</span><span id="line-109">     */</span>
-<span class="source-line-no">110</span><span id="line-110">    private final MechanismRoot2d shooterRoot;</span>
-<span class="source-line-no">111</span><span id="line-111">    /**</span>
-<span class="source-line-no">112</span><span id="line-112">     * Shooter rollers</span>
-<span class="source-line-no">113</span><span id="line-113">     * </span>
-<span class="source-line-no">114</span><span id="line-114">     * @see #shooterRoot</span>
-<span class="source-line-no">115</span><span id="line-115">     */</span>
-<span class="source-line-no">116</span><span id="line-116">    private final MechanismLigament2d[] shooterSpokes;</span>
-<span class="source-line-no">117</span><span id="line-117">    /**</span>
-<span class="source-line-no">118</span><span id="line-118">     * &lt;h4&gt;Constructs the visualizer instance&lt;/h4&gt;</span>
-<span class="source-line-no">119</span><span id="line-119">     * &lt;p&gt;Uses specific internal logic, viewing the source code is recommended to better understand how everything is setup.&lt;/p&gt;</span>
+<span class="source-line-no">057</span><span id="line-57">    /** Sendable main canvas object for every drawn mechanism */</span>
+<span class="source-line-no">058</span><span id="line-58">    private final Mechanism2d canvas;</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">    /** Root of the {@link #bumper red} bumpers to show the silhouette of the robot */</span>
+<span class="source-line-no">061</span><span id="line-61">    private final MechanismRoot2d bumperRoot;</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">    /**</span>
+<span class="source-line-no">064</span><span id="line-64">     * Drawn representation of red bumpers to show the silhouette of the robot</span>
+<span class="source-line-no">065</span><span id="line-65">     *</span>
+<span class="source-line-no">066</span><span id="line-66">     * @see #bumperRoot</span>
+<span class="source-line-no">067</span><span id="line-67">     */</span>
+<span class="source-line-no">068</span><span id="line-68">    private final MechanismLigament2d bumper;</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">    /**</span>
+<span class="source-line-no">071</span><span id="line-71">     * Root for the drawn representation of the feeder</span>
+<span class="source-line-no">072</span><span id="line-72">     *</span>
+<span class="source-line-no">073</span><span id="line-73">     * &lt;p&gt;The actual feeder is a belt, but spokes are easier. Additionally, the {@link #feederSpokes</span>
+<span class="source-line-no">074</span><span id="line-74">     * spokes} are placed where the handoff should be...</span>
+<span class="source-line-no">075</span><span id="line-75">     */</span>
+<span class="source-line-no">076</span><span id="line-76">    private final MechanismRoot2d feederRoot;</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">    /**</span>
+<span class="source-line-no">079</span><span id="line-79">     * Spokes of the feeder</span>
+<span class="source-line-no">080</span><span id="line-80">     *</span>
+<span class="source-line-no">081</span><span id="line-81">     * @see #feederRoot</span>
+<span class="source-line-no">082</span><span id="line-82">     */</span>
+<span class="source-line-no">083</span><span id="line-83">    private final MechanismLigament2d[] feederSpokes;</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">    /**</span>
+<span class="source-line-no">086</span><span id="line-86">     * Root for the drawn representation of the intake</span>
+<span class="source-line-no">087</span><span id="line-87">     *</span>
+<span class="source-line-no">088</span><span id="line-88">     * @see #intakePivot</span>
+<span class="source-line-no">089</span><span id="line-89">     * @see #intakeSpokes</span>
+<span class="source-line-no">090</span><span id="line-90">     */</span>
+<span class="source-line-no">091</span><span id="line-91">    private final MechanismRoot2d intakeRoot;</span>
+<span class="source-line-no">092</span><span id="line-92"></span>
+<span class="source-line-no">093</span><span id="line-93">    /** Pivoting arm of the intake. Parent of the {@link #intakeSpokes intake rollers} */</span>
+<span class="source-line-no">094</span><span id="line-94">    private final MechanismLigament2d intakePivot;</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96">    /**</span>
+<span class="source-line-no">097</span><span id="line-97">     * Intake rollers, made into flattened array of every set of rollers for easy iteration</span>
+<span class="source-line-no">098</span><span id="line-98">     *</span>
+<span class="source-line-no">099</span><span id="line-99">     * @see #RobotVisualizer()</span>
+<span class="source-line-no">100</span><span id="line-100">     */</span>
+<span class="source-line-no">101</span><span id="line-101">    private final MechanismLigament2d[] intakeSpokes;</span>
+<span class="source-line-no">102</span><span id="line-102"></span>
+<span class="source-line-no">103</span><span id="line-103">    /** Root for the drawn representation of the shooter */</span>
+<span class="source-line-no">104</span><span id="line-104">    private final MechanismRoot2d shooterRoot;</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">    /**</span>
+<span class="source-line-no">107</span><span id="line-107">     * Shooter rollers</span>
+<span class="source-line-no">108</span><span id="line-108">     *</span>
+<span class="source-line-no">109</span><span id="line-109">     * @see #shooterRoot</span>
+<span class="source-line-no">110</span><span id="line-110">     */</span>
+<span class="source-line-no">111</span><span id="line-111">    private final MechanismLigament2d[] shooterSpokes;</span>
+<span class="source-line-no">112</span><span id="line-112"></span>
+<span class="source-line-no">113</span><span id="line-113">    /**</span>
+<span class="source-line-no">114</span><span id="line-114">     *</span>
+<span class="source-line-no">115</span><span id="line-115">     *</span>
+<span class="source-line-no">116</span><span id="line-116">     * &lt;h4&gt;Constructs the visualizer instance&lt;/h4&gt;</span>
+<span class="source-line-no">117</span><span id="line-117">     *</span>
+<span class="source-line-no">118</span><span id="line-118">     * &lt;p&gt;Uses specific internal logic, viewing the source code is recommended to better understand</span>
+<span class="source-line-no">119</span><span id="line-119">     * how everything is setup.</span>
 <span class="source-line-no">120</span><span id="line-120">     */</span>
 <span class="source-line-no">121</span><span id="line-121">    private RobotVisualizer() {</span>
 <span class="source-line-no">122</span><span id="line-122">        SPOKE_COLOR = new Color8Bit(Color.kWhite);</span>
@@ -146,140 +146,149 @@
 <span class="source-line-no">133</span><span id="line-133">        shooterSpokes = createSpokes(shooterRoot, "Shooter Spoke", 6.7, 2);</span>
 <span class="source-line-no">134</span><span id="line-134">        // Intake</span>
 <span class="source-line-no">135</span><span id="line-135">        intakeRoot = canvas.getRoot("Intake Root", 15, 10);</span>
-<span class="source-line-no">136</span><span id="line-136">        intakePivot = new MechanismLigament2d(</span>
-<span class="source-line-no">137</span><span id="line-137">                "Intake Arm",</span>
-<span class="source-line-no">138</span><span id="line-138">                9,</span>
-<span class="source-line-no">139</span><span id="line-139">                IntakeState.IDLE.getTargetAngle().in(Degrees),</span>
-<span class="source-line-no">140</span><span id="line-140">                4,</span>
-<span class="source-line-no">141</span><span id="line-141">                new Color8Bit(Color.kGray));</span>
-<span class="source-line-no">142</span><span id="line-142">        intakeRoot.append(intakePivot);</span>
-<span class="source-line-no">143</span><span id="line-143">        MechanismLigament2d intakeTopRollers = new MechanismLigament2d("Intake Top Rollers", 4, -20, 4,</span>
-<span class="source-line-no">144</span><span id="line-144">                new Color8Bit(Color.kGray));</span>
-<span class="source-line-no">145</span><span id="line-145">        MechanismLigament2d intakeMiddleRollers = new MechanismLigament2d("Intake Middle Rollers", 4, 150, 4,</span>
-<span class="source-line-no">146</span><span id="line-146">                new Color8Bit(Color.kGray));</span>
-<span class="source-line-no">147</span><span id="line-147">        MechanismLigament2d intakeBottomRollers = new MechanismLigament2d("Intake Bottom Rollers", 8, 90, 4,</span>
-<span class="source-line-no">148</span><span id="line-148">                new Color8Bit(Color.kGray));</span>
-<span class="source-line-no">149</span><span id="line-149">        intakeBottomRollers.append(intakeMiddleRollers);</span>
-<span class="source-line-no">150</span><span id="line-150">        intakeMiddleRollers.append(intakeTopRollers);</span>
-<span class="source-line-no">151</span><span id="line-151">        {</span>
-<span class="source-line-no">152</span><span id="line-152">            /* </span>
-<span class="source-line-no">153</span><span id="line-153">             * Draw the other lines in the intake structure.</span>
-<span class="source-line-no">154</span><span id="line-154">             * We do this Within a separate scope using {} to ensure the _a and _b variables are temporary.</span>
-<span class="source-line-no">155</span><span id="line-155">             */</span>
-<span class="source-line-no">156</span><span id="line-156">            var _a = new MechanismLigament2d("_a", 8, 50, 4, new Color8Bit(Color.kGray));</span>
-<span class="source-line-no">157</span><span id="line-157">            _a.append(intakeBottomRollers);</span>
-<span class="source-line-no">158</span><span id="line-158">            var _b = new MechanismLigament2d("_b", 13.75, 95, 4, new Color8Bit(Color.kGray));</span>
-<span class="source-line-no">159</span><span id="line-159">            intakeBottomRollers.append(_b);</span>
-<span class="source-line-no">160</span><span id="line-160">            intakePivot.append(_a);</span>
-<span class="source-line-no">161</span><span id="line-161">        }</span>
-<span class="source-line-no">162</span><span id="line-162">        // Flatten all the sets of intake rollers into one big array</span>
-<span class="source-line-no">163</span><span id="line-163">        intakeSpokes = Arrays.stream(</span>
-<span class="source-line-no">164</span><span id="line-164">                new MechanismLigament2d[][] {</span>
-<span class="source-line-no">165</span><span id="line-165">                        createSpokes(intakeTopRollers, "Intake Top Spoke", .67, 2),</span>
-<span class="source-line-no">166</span><span id="line-166">                        createSpokes(intakeMiddleRollers, "Intake Middle Spoke", .67, 2),</span>
-<span class="source-line-no">167</span><span id="line-167">                        createSpokes(intakeBottomRollers, "Intake Bottom Spoke", .67, 2)</span>
-<span class="source-line-no">168</span><span id="line-168">                })</span>
-<span class="source-line-no">169</span><span id="line-169">                .flatMap(Arrays::stream)</span>
-<span class="source-line-no">170</span><span id="line-170">                .toArray(MechanismLigament2d[]::new);</span>
-<span class="source-line-no">171</span><span id="line-171">        // Publish the canvas to Smartdashboard</span>
-<span class="source-line-no">172</span><span id="line-172">        SmartDashboard.putData("Visualizers/Robot", canvas);</span>
-<span class="source-line-no">173</span><span id="line-173">    }</span>
-<span class="source-line-no">174</span><span id="line-174"></span>
-<span class="source-line-no">175</span><span id="line-175">    /**</span>
-<span class="source-line-no">176</span><span id="line-176">     * </span>
-<span class="source-line-no">177</span><span id="line-177">     * &lt;h4&gt;Helper to create wheels&lt;/h4&gt;</span>
-<span class="source-line-no">178</span><span id="line-178">     * </span>
-<span class="source-line-no">179</span><span id="line-179">     * &lt;p&gt;Creates a simulacrum of a wheel or side view of a roller</span>
-<span class="source-line-no">180</span><span id="line-180">     * by making a bunch of equally-spaced, outwards-radiating lines that like are spokes of a wheel&lt;/p&gt;</span>
-<span class="source-line-no">181</span><span id="line-181">     * @param target the object to append the spokes to</span>
-<span class="source-line-no">182</span><span id="line-182">     * @param name name of each spoke, with name mangling applied internally</span>
-<span class="source-line-no">183</span><span id="line-183">     * @param length length of the spokes</span>
-<span class="source-line-no">184</span><span id="line-184">     * @param width width of the spokes</span>
-<span class="source-line-no">185</span><span id="line-185">     * @param color color of the spokes</span>
-<span class="source-line-no">186</span><span id="line-186">     * @return An array of the generated spokes</span>
-<span class="source-line-no">187</span><span id="line-187">     */</span>
-<span class="source-line-no">188</span><span id="line-188">    private MechanismLigament2d[] createSpokes(</span>
-<span class="source-line-no">189</span><span id="line-189">            MechanismObject2d target,</span>
-<span class="source-line-no">190</span><span id="line-190">            String name,</span>
-<span class="source-line-no">191</span><span id="line-191">            double length,</span>
-<span class="source-line-no">192</span><span id="line-192">            double width,</span>
-<span class="source-line-no">193</span><span id="line-193">            Color8Bit color) {</span>
-<span class="source-line-no">194</span><span id="line-194">        MechanismLigament2d[] spokes = new MechanismLigament2d[NUM_SPOKES];</span>
-<span class="source-line-no">195</span><span id="line-195">        double spacing = 360 / NUM_SPOKES;</span>
-<span class="source-line-no">196</span><span id="line-196">        for (int i = 0; i &lt; NUM_SPOKES; i++) {</span>
-<span class="source-line-no">197</span><span id="line-197">            MechanismLigament2d spoke = new MechanismLigament2d(name.trim() + " " + i, length, spacing * i, width, color);</span>
-<span class="source-line-no">198</span><span id="line-198">            target.append(spoke);</span>
-<span class="source-line-no">199</span><span id="line-199">            spokes[i] = spoke;</span>
-<span class="source-line-no">200</span><span id="line-200">        }</span>
-<span class="source-line-no">201</span><span id="line-201">        return spokes;</span>
-<span class="source-line-no">202</span><span id="line-202">    }</span>
-<span class="source-line-no">203</span><span id="line-203"></span>
-<span class="source-line-no">204</span><span id="line-204">    /**</span>
-<span class="source-line-no">205</span><span id="line-205">     * </span>
-<span class="source-line-no">206</span><span id="line-206">     * &lt;h4&gt;Helper to create wheels&lt;/h4&gt;</span>
-<span class="source-line-no">207</span><span id="line-207">     * </span>
-<span class="source-line-no">208</span><span id="line-208">     * &lt;p&gt;Creates a simulacrum of a wheel or side view of a roller</span>
-<span class="source-line-no">209</span><span id="line-209">     * by making a bunch of equally-spaced, outwards-radiating lines that like are spokes of a wheel.</span>
-<span class="source-line-no">210</span><span id="line-210">     * Defaults to the statically specified color {@link #SPOKE_COLOR}&lt;/p&gt;</span>
-<span class="source-line-no">211</span><span id="line-211">     * @param target the object to append the spokes to</span>
-<span class="source-line-no">212</span><span id="line-212">     * @param name name of each spoke, with name mangling applied internally</span>
-<span class="source-line-no">213</span><span id="line-213">     * @param length length of the spokes</span>
-<span class="source-line-no">214</span><span id="line-214">     * @param width width of the spokes</span>
-<span class="source-line-no">215</span><span id="line-215">     * @return An array of the generated spokes</span>
-<span class="source-line-no">216</span><span id="line-216">     */</span>
-<span class="source-line-no">217</span><span id="line-217">    private MechanismLigament2d[] createSpokes(</span>
-<span class="source-line-no">218</span><span id="line-218">            MechanismObject2d target,</span>
-<span class="source-line-no">219</span><span id="line-219">            String name,</span>
-<span class="source-line-no">220</span><span id="line-220">            double length,</span>
-<span class="source-line-no">221</span><span id="line-221">            double width) {</span>
-<span class="source-line-no">222</span><span id="line-222">        return createSpokes(target, name, length, width, SPOKE_COLOR);</span>
-<span class="source-line-no">223</span><span id="line-223">    }</span>
-<span class="source-line-no">224</span><span id="line-224"></span>
-<span class="source-line-no">225</span><span id="line-225">    /**</span>
-<span class="source-line-no">226</span><span id="line-226">     * &lt;h4&gt;Update method for the feeder&lt;/h4&gt;</span>
-<span class="source-line-no">227</span><span id="line-227">     * </span>
-<span class="source-line-no">228</span><span id="line-228">     * &lt;p&gt;To be called by subsystems using motor measurements&lt;/p&gt;</span>
-<span class="source-line-no">229</span><span id="line-229">     * @param angularVelocity measured angular velocity of the feeder rollers</span>
-<span class="source-line-no">230</span><span id="line-230">     */</span>
-<span class="source-line-no">231</span><span id="line-231">    public void updateFeeder(AngularVelocity angularVelocity) {</span>
-<span class="source-line-no">232</span><span id="line-232">        double rot = angularVelocity.in(RPM) * 6 * Settings.DT.in(Seconds);</span>
-<span class="source-line-no">233</span><span id="line-233">        for (MechanismLigament2d spoke : feederSpokes)</span>
-<span class="source-line-no">234</span><span id="line-234">            spoke.setAngle(spoke.getAngle() + rot);</span>
-<span class="source-line-no">235</span><span id="line-235">    }</span>
-<span class="source-line-no">236</span><span id="line-236"></span>
-<span class="source-line-no">237</span><span id="line-237">    /**</span>
-<span class="source-line-no">238</span><span id="line-238">     * &lt;h4&gt;Update method for the shooter&lt;/h4&gt;</span>
-<span class="source-line-no">239</span><span id="line-239">     * </span>
-<span class="source-line-no">240</span><span id="line-240">     * &lt;p&gt;To be called by subsystems using motor measurements&lt;/p&gt;</span>
-<span class="source-line-no">241</span><span id="line-241">     * @param angularVelocity measured angular velocity of the shooter rollers</span>
-<span class="source-line-no">242</span><span id="line-242">     */</span>
-<span class="source-line-no">243</span><span id="line-243">    public void updateShooter(AngularVelocity angularVelocity) {</span>
-<span class="source-line-no">244</span><span id="line-244">        double rot = angularVelocity.in(RPM) * 6 * Settings.DT.in(Seconds);</span>
-<span class="source-line-no">245</span><span id="line-245">        for (MechanismLigament2d spoke : shooterSpokes)</span>
-<span class="source-line-no">246</span><span id="line-246">            spoke.setAngle(spoke.getAngle() + rot);</span>
-<span class="source-line-no">247</span><span id="line-247">    }</span>
-<span class="source-line-no">248</span><span id="line-248"></span>
-<span class="source-line-no">249</span><span id="line-249">    /**</span>
-<span class="source-line-no">250</span><span id="line-250">     * &lt;h4&gt;Update method for the intake&lt;/h4&gt;</span>
-<span class="source-line-no">251</span><span id="line-251">     * </span>
-<span class="source-line-no">252</span><span id="line-252">     * &lt;p&gt;To be called by subsystems using motor measurements&lt;/p&gt;</span>
-<span class="source-line-no">253</span><span id="line-253">     * @param pivotAngle measured position of the intake pivot</span>
-<span class="source-line-no">254</span><span id="line-254">     * @param angularVelocity measured angular velocity of the intake rollers</span>
-<span class="source-line-no">255</span><span id="line-255">     */</span>
-<span class="source-line-no">256</span><span id="line-256">    public void updateIntake(Angle pivotAngle, AngularVelocity angularVelocity) {</span>
-<span class="source-line-no">257</span><span id="line-257">        intakePivot.setAngle(pivotAngle.in(Degrees) + 102); // counteract the weird zeroing</span>
-<span class="source-line-no">258</span><span id="line-258">        double rot = angularVelocity.in(RPM) * Settings.DT.in(Seconds);</span>
-<span class="source-line-no">259</span><span id="line-259">        for (MechanismLigament2d spoke : intakeSpokes)</span>
-<span class="source-line-no">260</span><span id="line-260">            spoke.setAngle(spoke.getAngle() + rot);</span>
-<span class="source-line-no">261</span><span id="line-261">    }</span>
-<span class="source-line-no">262</span><span id="line-262"></span>
-<span class="source-line-no">263</span><span id="line-263">    /**</span>
-<span class="source-line-no">264</span><span id="line-264">     * &lt;p&gt;Publish the canvas to {@link SmartDashboard}&lt;/p&gt;</span>
-<span class="source-line-no">265</span><span id="line-265">     */</span>
-<span class="source-line-no">266</span><span id="line-266">    public void update() {</span>
-<span class="source-line-no">267</span><span id="line-267">        SmartDashboard.putData("Visualizers/Robot", canvas);</span>
-<span class="source-line-no">268</span><span id="line-268">    }</span>
-<span class="source-line-no">269</span><span id="line-269">}</span>
+<span class="source-line-no">136</span><span id="line-136">        intakePivot =</span>
+<span class="source-line-no">137</span><span id="line-137">                new MechanismLigament2d(</span>
+<span class="source-line-no">138</span><span id="line-138">                        "Intake Arm",</span>
+<span class="source-line-no">139</span><span id="line-139">                        9,</span>
+<span class="source-line-no">140</span><span id="line-140">                        IntakeState.IDLE.getTargetAngle().in(Degrees),</span>
+<span class="source-line-no">141</span><span id="line-141">                        4,</span>
+<span class="source-line-no">142</span><span id="line-142">                        new Color8Bit(Color.kGray));</span>
+<span class="source-line-no">143</span><span id="line-143">        intakeRoot.append(intakePivot);</span>
+<span class="source-line-no">144</span><span id="line-144">        MechanismLigament2d intakeTopRollers =</span>
+<span class="source-line-no">145</span><span id="line-145">                new MechanismLigament2d(</span>
+<span class="source-line-no">146</span><span id="line-146">                        "Intake Top Rollers", 4, -20, 4, new Color8Bit(Color.kGray));</span>
+<span class="source-line-no">147</span><span id="line-147">        MechanismLigament2d intakeMiddleRollers =</span>
+<span class="source-line-no">148</span><span id="line-148">                new MechanismLigament2d(</span>
+<span class="source-line-no">149</span><span id="line-149">                        "Intake Middle Rollers", 4, 150, 4, new Color8Bit(Color.kGray));</span>
+<span class="source-line-no">150</span><span id="line-150">        MechanismLigament2d intakeBottomRollers =</span>
+<span class="source-line-no">151</span><span id="line-151">                new MechanismLigament2d(</span>
+<span class="source-line-no">152</span><span id="line-152">                        "Intake Bottom Rollers", 8, 90, 4, new Color8Bit(Color.kGray));</span>
+<span class="source-line-no">153</span><span id="line-153">        intakeBottomRollers.append(intakeMiddleRollers);</span>
+<span class="source-line-no">154</span><span id="line-154">        intakeMiddleRollers.append(intakeTopRollers);</span>
+<span class="source-line-no">155</span><span id="line-155">        {</span>
+<span class="source-line-no">156</span><span id="line-156">            /*</span>
+<span class="source-line-no">157</span><span id="line-157">             * Draw the other lines in the intake structure.</span>
+<span class="source-line-no">158</span><span id="line-158">             * We do this Within a separate scope using {} to ensure the _a and _b variables are temporary.</span>
+<span class="source-line-no">159</span><span id="line-159">             */</span>
+<span class="source-line-no">160</span><span id="line-160">            var _a = new MechanismLigament2d("_a", 8, 50, 4, new Color8Bit(Color.kGray));</span>
+<span class="source-line-no">161</span><span id="line-161">            _a.append(intakeBottomRollers);</span>
+<span class="source-line-no">162</span><span id="line-162">            var _b = new MechanismLigament2d("_b", 13.75, 95, 4, new Color8Bit(Color.kGray));</span>
+<span class="source-line-no">163</span><span id="line-163">            intakeBottomRollers.append(_b);</span>
+<span class="source-line-no">164</span><span id="line-164">            intakePivot.append(_a);</span>
+<span class="source-line-no">165</span><span id="line-165">        }</span>
+<span class="source-line-no">166</span><span id="line-166">        // Flatten all the sets of intake rollers into one big array</span>
+<span class="source-line-no">167</span><span id="line-167">        intakeSpokes =</span>
+<span class="source-line-no">168</span><span id="line-168">                Arrays.stream(</span>
+<span class="source-line-no">169</span><span id="line-169">                                new MechanismLigament2d[][] {</span>
+<span class="source-line-no">170</span><span id="line-170">                                    createSpokes(intakeTopRollers, "Intake Top Spoke", .67, 2),</span>
+<span class="source-line-no">171</span><span id="line-171">                                    createSpokes(</span>
+<span class="source-line-no">172</span><span id="line-172">                                            intakeMiddleRollers, "Intake Middle Spoke", .67, 2),</span>
+<span class="source-line-no">173</span><span id="line-173">                                    createSpokes(intakeBottomRollers, "Intake Bottom Spoke", .67, 2)</span>
+<span class="source-line-no">174</span><span id="line-174">                                })</span>
+<span class="source-line-no">175</span><span id="line-175">                        .flatMap(Arrays::stream)</span>
+<span class="source-line-no">176</span><span id="line-176">                        .toArray(MechanismLigament2d[]::new);</span>
+<span class="source-line-no">177</span><span id="line-177">        // Publish the canvas to Smartdashboard</span>
+<span class="source-line-no">178</span><span id="line-178">        SmartDashboard.putData("Visualizers/Robot", canvas);</span>
+<span class="source-line-no">179</span><span id="line-179">    }</span>
+<span class="source-line-no">180</span><span id="line-180"></span>
+<span class="source-line-no">181</span><span id="line-181">    /**</span>
+<span class="source-line-no">182</span><span id="line-182">     *</span>
+<span class="source-line-no">183</span><span id="line-183">     *</span>
+<span class="source-line-no">184</span><span id="line-184">     * &lt;h4&gt;Helper to create wheels&lt;/h4&gt;</span>
+<span class="source-line-no">185</span><span id="line-185">     *</span>
+<span class="source-line-no">186</span><span id="line-186">     * &lt;p&gt;Creates a simulacrum of a wheel or side view of a roller by making a bunch of</span>
+<span class="source-line-no">187</span><span id="line-187">     * equally-spaced, outwards-radiating lines that like are spokes of a wheel</span>
+<span class="source-line-no">188</span><span id="line-188">     *</span>
+<span class="source-line-no">189</span><span id="line-189">     * @param target the object to append the spokes to</span>
+<span class="source-line-no">190</span><span id="line-190">     * @param name name of each spoke, with name mangling applied internally</span>
+<span class="source-line-no">191</span><span id="line-191">     * @param length length of the spokes</span>
+<span class="source-line-no">192</span><span id="line-192">     * @param width width of the spokes</span>
+<span class="source-line-no">193</span><span id="line-193">     * @param color color of the spokes</span>
+<span class="source-line-no">194</span><span id="line-194">     * @return An array of the generated spokes</span>
+<span class="source-line-no">195</span><span id="line-195">     */</span>
+<span class="source-line-no">196</span><span id="line-196">    private MechanismLigament2d[] createSpokes(</span>
+<span class="source-line-no">197</span><span id="line-197">            MechanismObject2d target, String name, double length, double width, Color8Bit color) {</span>
+<span class="source-line-no">198</span><span id="line-198">        MechanismLigament2d[] spokes = new MechanismLigament2d[NUM_SPOKES];</span>
+<span class="source-line-no">199</span><span id="line-199">        double spacing = 360 / NUM_SPOKES;</span>
+<span class="source-line-no">200</span><span id="line-200">        for (int i = 0; i &lt; NUM_SPOKES; i++) {</span>
+<span class="source-line-no">201</span><span id="line-201">            MechanismLigament2d spoke =</span>
+<span class="source-line-no">202</span><span id="line-202">                    new MechanismLigament2d(</span>
+<span class="source-line-no">203</span><span id="line-203">                            name.trim() + " " + i, length, spacing * i, width, color);</span>
+<span class="source-line-no">204</span><span id="line-204">            target.append(spoke);</span>
+<span class="source-line-no">205</span><span id="line-205">            spokes[i] = spoke;</span>
+<span class="source-line-no">206</span><span id="line-206">        }</span>
+<span class="source-line-no">207</span><span id="line-207">        return spokes;</span>
+<span class="source-line-no">208</span><span id="line-208">    }</span>
+<span class="source-line-no">209</span><span id="line-209"></span>
+<span class="source-line-no">210</span><span id="line-210">    /**</span>
+<span class="source-line-no">211</span><span id="line-211">     *</span>
+<span class="source-line-no">212</span><span id="line-212">     *</span>
+<span class="source-line-no">213</span><span id="line-213">     * &lt;h4&gt;Helper to create wheels&lt;/h4&gt;</span>
+<span class="source-line-no">214</span><span id="line-214">     *</span>
+<span class="source-line-no">215</span><span id="line-215">     * &lt;p&gt;Creates a simulacrum of a wheel or side view of a roller by making a bunch of</span>
+<span class="source-line-no">216</span><span id="line-216">     * equally-spaced, outwards-radiating lines that like are spokes of a wheel. Defaults to the</span>
+<span class="source-line-no">217</span><span id="line-217">     * statically specified color {@link #SPOKE_COLOR}</span>
+<span class="source-line-no">218</span><span id="line-218">     *</span>
+<span class="source-line-no">219</span><span id="line-219">     * @param target the object to append the spokes to</span>
+<span class="source-line-no">220</span><span id="line-220">     * @param name name of each spoke, with name mangling applied internally</span>
+<span class="source-line-no">221</span><span id="line-221">     * @param length length of the spokes</span>
+<span class="source-line-no">222</span><span id="line-222">     * @param width width of the spokes</span>
+<span class="source-line-no">223</span><span id="line-223">     * @return An array of the generated spokes</span>
+<span class="source-line-no">224</span><span id="line-224">     */</span>
+<span class="source-line-no">225</span><span id="line-225">    private MechanismLigament2d[] createSpokes(</span>
+<span class="source-line-no">226</span><span id="line-226">            MechanismObject2d target, String name, double length, double width) {</span>
+<span class="source-line-no">227</span><span id="line-227">        return createSpokes(target, name, length, width, SPOKE_COLOR);</span>
+<span class="source-line-no">228</span><span id="line-228">    }</span>
+<span class="source-line-no">229</span><span id="line-229"></span>
+<span class="source-line-no">230</span><span id="line-230">    /**</span>
+<span class="source-line-no">231</span><span id="line-231">     *</span>
+<span class="source-line-no">232</span><span id="line-232">     *</span>
+<span class="source-line-no">233</span><span id="line-233">     * &lt;h4&gt;Update method for the feeder&lt;/h4&gt;</span>
+<span class="source-line-no">234</span><span id="line-234">     *</span>
+<span class="source-line-no">235</span><span id="line-235">     * &lt;p&gt;To be called by subsystems using motor measurements</span>
+<span class="source-line-no">236</span><span id="line-236">     *</span>
+<span class="source-line-no">237</span><span id="line-237">     * @param angularVelocity measured angular velocity of the feeder rollers</span>
+<span class="source-line-no">238</span><span id="line-238">     */</span>
+<span class="source-line-no">239</span><span id="line-239">    public void updateFeeder(AngularVelocity angularVelocity) {</span>
+<span class="source-line-no">240</span><span id="line-240">        double rot = angularVelocity.in(RPM) * 6 * Settings.DT.in(Seconds);</span>
+<span class="source-line-no">241</span><span id="line-241">        for (MechanismLigament2d spoke : feederSpokes) spoke.setAngle(spoke.getAngle() + rot);</span>
+<span class="source-line-no">242</span><span id="line-242">    }</span>
+<span class="source-line-no">243</span><span id="line-243"></span>
+<span class="source-line-no">244</span><span id="line-244">    /**</span>
+<span class="source-line-no">245</span><span id="line-245">     *</span>
+<span class="source-line-no">246</span><span id="line-246">     *</span>
+<span class="source-line-no">247</span><span id="line-247">     * &lt;h4&gt;Update method for the shooter&lt;/h4&gt;</span>
+<span class="source-line-no">248</span><span id="line-248">     *</span>
+<span class="source-line-no">249</span><span id="line-249">     * &lt;p&gt;To be called by subsystems using motor measurements</span>
+<span class="source-line-no">250</span><span id="line-250">     *</span>
+<span class="source-line-no">251</span><span id="line-251">     * @param angularVelocity measured angular velocity of the shooter rollers</span>
+<span class="source-line-no">252</span><span id="line-252">     */</span>
+<span class="source-line-no">253</span><span id="line-253">    public void updateShooter(AngularVelocity angularVelocity) {</span>
+<span class="source-line-no">254</span><span id="line-254">        double rot = angularVelocity.in(RPM) * 6 * Settings.DT.in(Seconds);</span>
+<span class="source-line-no">255</span><span id="line-255">        for (MechanismLigament2d spoke : shooterSpokes) spoke.setAngle(spoke.getAngle() + rot);</span>
+<span class="source-line-no">256</span><span id="line-256">    }</span>
+<span class="source-line-no">257</span><span id="line-257"></span>
+<span class="source-line-no">258</span><span id="line-258">    /**</span>
+<span class="source-line-no">259</span><span id="line-259">     *</span>
+<span class="source-line-no">260</span><span id="line-260">     *</span>
+<span class="source-line-no">261</span><span id="line-261">     * &lt;h4&gt;Update method for the intake&lt;/h4&gt;</span>
+<span class="source-line-no">262</span><span id="line-262">     *</span>
+<span class="source-line-no">263</span><span id="line-263">     * &lt;p&gt;To be called by subsystems using motor measurements</span>
+<span class="source-line-no">264</span><span id="line-264">     *</span>
+<span class="source-line-no">265</span><span id="line-265">     * @param pivotAngle measured position of the intake pivot</span>
+<span class="source-line-no">266</span><span id="line-266">     * @param angularVelocity measured angular velocity of the intake rollers</span>
+<span class="source-line-no">267</span><span id="line-267">     */</span>
+<span class="source-line-no">268</span><span id="line-268">    public void updateIntake(Angle pivotAngle, AngularVelocity angularVelocity) {</span>
+<span class="source-line-no">269</span><span id="line-269">        intakePivot.setAngle(pivotAngle.in(Degrees) + 102); // counteract the weird zeroing</span>
+<span class="source-line-no">270</span><span id="line-270">        double rot = angularVelocity.in(RPM) * Settings.DT.in(Seconds);</span>
+<span class="source-line-no">271</span><span id="line-271">        for (MechanismLigament2d spoke : intakeSpokes) spoke.setAngle(spoke.getAngle() + rot);</span>
+<span class="source-line-no">272</span><span id="line-272">    }</span>
+<span class="source-line-no">273</span><span id="line-273"></span>
+<span class="source-line-no">274</span><span id="line-274">    /** Publish the canvas to {@link SmartDashboard} */</span>
+<span class="source-line-no">275</span><span id="line-275">    public void update() {</span>
+<span class="source-line-no">276</span><span id="line-276">        SmartDashboard.putData("Visualizers/Robot", canvas);</span>
+<span class="source-line-no">277</span><span id="line-277">    }</span>
+<span class="source-line-no">278</span><span id="line-278">}</span>
 
 
 

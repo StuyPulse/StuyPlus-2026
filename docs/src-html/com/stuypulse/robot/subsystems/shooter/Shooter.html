@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.shooter, class: Shooter">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138251" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732129246" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -20,135 +20,154 @@
 <span class="source-line-no">007</span><span id="line-7"></span>
 <span class="source-line-no">008</span><span id="line-8">import static edu.wpi.first.units.Units.RPM;</span>
 <span class="source-line-no">009</span><span id="line-9"></span>
-<span class="source-line-no">010</span><span id="line-10">import java.util.function.DoubleSupplier;</span>
-<span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">import com.ctre.phoenix6.hardware.TalonFX;</span>
-<span class="source-line-no">013</span><span id="line-13">import com.stuypulse.robot.Robot;</span>
-<span class="source-line-no">014</span><span id="line-14">import com.stuypulse.robot.constants.Settings;</span>
-<span class="source-line-no">015</span><span id="line-15">import com.stuypulse.robot.util.shooter.InterpolationCalculator;</span>
-<span class="source-line-no">016</span><span id="line-16">import dev.doglog.DogLog;</span>
-<span class="source-line-no">017</span><span id="line-17">import edu.wpi.first.units.measure.AngularVelocity;</span>
-<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.units.measure.Voltage;</span>
-<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.wpilibj2.command.SubsystemBase;</span>
-<span class="source-line-no">020</span><span id="line-20">import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;</span>
+<span class="source-line-no">010</span><span id="line-10">import com.stuypulse.robot.constants.Settings;</span>
+<span class="source-line-no">011</span><span id="line-11">import com.stuypulse.robot.subsystems.shooter.ShooterIO.ShooterIOOutputs;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.util.FullSubsystem;</span>
+<span class="source-line-no">013</span><span id="line-13">import com.stuypulse.robot.util.shooter.InterpolationCalculator;</span>
+<span class="source-line-no">014</span><span id="line-14">import edu.wpi.first.units.measure.AngularVelocity;</span>
+<span class="source-line-no">015</span><span id="line-15">import java.util.function.DoubleSupplier;</span>
+<span class="source-line-no">016</span><span id="line-16">import org.littletonrobotics.junction.AutoLogOutput;</span>
+<span class="source-line-no">017</span><span id="line-17">import org.littletonrobotics.junction.Logger;</span>
+<span class="source-line-no">018</span><span id="line-18"></span>
+<span class="source-line-no">019</span><span id="line-19">public class Shooter extends FullSubsystem {</span>
+<span class="source-line-no">020</span><span id="line-20">    private static final Shooter instance;</span>
 <span class="source-line-no">021</span><span id="line-21"></span>
-<span class="source-line-no">022</span><span id="line-22">public abstract class Shooter extends SubsystemBase {</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">    private static final Shooter instance;</span>
+<span class="source-line-no">022</span><span id="line-22">    static {</span>
+<span class="source-line-no">023</span><span id="line-23">        switch (Settings.CURRENT_MODE) {</span>
+<span class="source-line-no">024</span><span id="line-24">            case REAL -&gt; instance = new Shooter(new ShooterIOReal());</span>
 <span class="source-line-no">025</span><span id="line-25"></span>
-<span class="source-line-no">026</span><span id="line-26">    private static AngularVelocity bonusVelocity;</span>
+<span class="source-line-no">026</span><span id="line-26">            case SIM -&gt; instance = new Shooter(new ShooterIOSim());</span>
 <span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">    private ShooterState state;</span>
-<span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">    protected int gainSlot;</span>
+<span class="source-line-no">028</span><span id="line-28">            default -&gt; instance = new Shooter(new ShooterIO() {});</span>
+<span class="source-line-no">029</span><span id="line-29">        }</span>
+<span class="source-line-no">030</span><span id="line-30">    }</span>
 <span class="source-line-no">031</span><span id="line-31"></span>
-<span class="source-line-no">032</span><span id="line-32">    static {</span>
-<span class="source-line-no">033</span><span id="line-33">        if (Robot.isReal()) {</span>
-<span class="source-line-no">034</span><span id="line-34">            instance = new ShooterImpl();</span>
-<span class="source-line-no">035</span><span id="line-35">        } else {</span>
-<span class="source-line-no">036</span><span id="line-36">            instance = new ShooterSim();</span>
-<span class="source-line-no">037</span><span id="line-37">        }</span>
-<span class="source-line-no">038</span><span id="line-38">    }</span>
+<span class="source-line-no">032</span><span id="line-32">    public static Shooter getInstance() {</span>
+<span class="source-line-no">033</span><span id="line-33">        return instance;</span>
+<span class="source-line-no">034</span><span id="line-34">    }</span>
+<span class="source-line-no">035</span><span id="line-35"></span>
+<span class="source-line-no">036</span><span id="line-36">    private final ShooterIO io;</span>
+<span class="source-line-no">037</span><span id="line-37">    private final ShooterIOInputsAutoLogged inputs;</span>
+<span class="source-line-no">038</span><span id="line-38">    private final ShooterIOOutputs outputs;</span>
 <span class="source-line-no">039</span><span id="line-39"></span>
-<span class="source-line-no">040</span><span id="line-40">    public static Shooter getInstance() {</span>
-<span class="source-line-no">041</span><span id="line-41">        return instance;</span>
-<span class="source-line-no">042</span><span id="line-42">    }</span>
-<span class="source-line-no">043</span><span id="line-43"></span>
-<span class="source-line-no">044</span><span id="line-44">    protected Shooter() {</span>
-<span class="source-line-no">045</span><span id="line-45">        setState(ShooterState.SHOOT);</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">        setGainSlot(0);</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">        bonusVelocity = RPM.of(0);</span>
-<span class="source-line-no">050</span><span id="line-50">    }</span>
-<span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">    public void setState(ShooterState state) {</span>
-<span class="source-line-no">053</span><span id="line-53">        this.state = state;</span>
+<span class="source-line-no">040</span><span id="line-40">    @AutoLogOutput(key = "States/Shooter")</span>
+<span class="source-line-no">041</span><span id="line-41">    private ShooterState state;</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">    private AngularVelocity bonusVelocity;</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">    private Shooter(ShooterIO io) {</span>
+<span class="source-line-no">046</span><span id="line-46">        this.io = io;</span>
+<span class="source-line-no">047</span><span id="line-47">        this.inputs = new ShooterIOInputsAutoLogged();</span>
+<span class="source-line-no">048</span><span id="line-48">        this.outputs = new ShooterIOOutputs();</span>
+<span class="source-line-no">049</span><span id="line-49">        this.state = ShooterState.SHOOT;</span>
+<span class="source-line-no">050</span><span id="line-50"></span>
+<span class="source-line-no">051</span><span id="line-51">        outputs.gainSlot = 0;</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">        bonusVelocity = RPM.zero();</span>
 <span class="source-line-no">054</span><span id="line-54">    }</span>
 <span class="source-line-no">055</span><span id="line-55"></span>
 <span class="source-line-no">056</span><span id="line-56">    public ShooterState getState() {</span>
 <span class="source-line-no">057</span><span id="line-57">        return this.state;</span>
 <span class="source-line-no">058</span><span id="line-58">    }</span>
 <span class="source-line-no">059</span><span id="line-59"></span>
-<span class="source-line-no">060</span><span id="line-60">    public void setGainSlot(int slot) {</span>
-<span class="source-line-no">061</span><span id="line-61">        this.gainSlot = slot;</span>
+<span class="source-line-no">060</span><span id="line-60">    public void setState(ShooterState state) {</span>
+<span class="source-line-no">061</span><span id="line-61">        this.state = state;</span>
 <span class="source-line-no">062</span><span id="line-62">    }</span>
 <span class="source-line-no">063</span><span id="line-63"></span>
-<span class="source-line-no">064</span><span id="line-64">    public void logMotor(String motorName, TalonFX motor) {</span>
-<span class="source-line-no">065</span><span id="line-65">        String stem = "Shooter/Motors/" + motorName + "/";</span>
-<span class="source-line-no">066</span><span id="line-66">        DogLog.log(stem + "MotorVoltage", motor.getMotorVoltage().getValueAsDouble());</span>
-<span class="source-line-no">067</span><span id="line-67">        DogLog.log(stem + "SupplyCurrent", motor.getSupplyCurrent().getValueAsDouble());</span>
-<span class="source-line-no">068</span><span id="line-68">        DogLog.log(stem + "StatorCurrent", motor.getStatorCurrent().getValueAsDouble());</span>
-<span class="source-line-no">069</span><span id="line-69">        DogLog.log(stem + "RPM", motor.getVelocity().getValue().in(RPM));</span>
-<span class="source-line-no">070</span><span id="line-70">    }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">    /** Enum representing the different possible states of the shooter. */</span>
-<span class="source-line-no">073</span><span id="line-73">    public enum ShooterState {</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">        // SOTM(() -&gt; 0.0), </span>
-<span class="source-line-no">076</span><span id="line-76">        // FOTM(() -&gt; 0.0),</span>
-<span class="source-line-no">077</span><span id="line-77">        /** Shooter doesn't run. */</span>
-<span class="source-line-no">078</span><span id="line-78">        IDLE(() -&gt; 0.0),</span>
-<span class="source-line-no">079</span><span id="line-79">        /** Shooter wheels spin at it's target RPM, interpolated based on distance to hub. */</span>
-<span class="source-line-no">080</span><span id="line-80">        // SHOOT(Settings.Shooter.SHOOT_TUNING_RPM), //TODO:Replace with interpolated RPM after data is gathered</span>
-<span class="source-line-no">081</span><span id="line-81">        /** Shooter wheels spin at it's target RPM, interpolated based on distance to ferry zone. */</span>
-<span class="source-line-no">082</span><span id="line-82">        // FERRY(Settings.Shooter.FERRY_TUNING_RPM),</span>
-<span class="source-line-no">083</span><span id="line-83">        SHOOT(() -&gt; InterpolationCalculator.interpolateShotInfo().targetRPM()),</span>
-<span class="source-line-no">084</span><span id="line-84">        FERRY(() -&gt; InterpolationCalculator.interpolateFerryingInfo().targetRPM()),</span>
-<span class="source-line-no">085</span><span id="line-85">        /** Shooter wheels spin at a predetermined constant rate without interpolation. */</span>
-<span class="source-line-no">086</span><span id="line-86">        MANUAL_HUB(Settings.Shooter.MANUAL_HUB_RPM);</span>
+<span class="source-line-no">064</span><span id="line-64">    public void setGainSlot(int slot) {</span>
+<span class="source-line-no">065</span><span id="line-65">        outputs.gainSlot = slot;</span>
+<span class="source-line-no">066</span><span id="line-66">    }</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">    /** Enum representing the different possible states of the shooter. */</span>
+<span class="source-line-no">069</span><span id="line-69">    public enum ShooterState {</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">        // SOTM(() -&gt; 0.0),</span>
+<span class="source-line-no">072</span><span id="line-72">        // FOTM(() -&gt; 0.0),</span>
+<span class="source-line-no">073</span><span id="line-73">        /** Shooter doesn't run. */</span>
+<span class="source-line-no">074</span><span id="line-74">        IDLE(() -&gt; 0.0),</span>
+<span class="source-line-no">075</span><span id="line-75">        /** Shooter wheels spin at it's target RPM, interpolated based on distance to hub. */</span>
+<span class="source-line-no">076</span><span id="line-76">        // SHOOT(Settings.Shooter.SHOOT_TUNING_RPM), //TODO:Replace with interpolated RPM after data</span>
+<span class="source-line-no">077</span><span id="line-77">        // is gathered</span>
+<span class="source-line-no">078</span><span id="line-78">        /** Shooter wheels spin at it's target RPM, interpolated based on distance to ferry zone. */</span>
+<span class="source-line-no">079</span><span id="line-79">        // FERRY(Settings.Shooter.FERRY_TUNING_RPM),</span>
+<span class="source-line-no">080</span><span id="line-80">        SHOOT(() -&gt; InterpolationCalculator.interpolateShotInfo().targetRPM()),</span>
+<span class="source-line-no">081</span><span id="line-81">        FERRY(() -&gt; InterpolationCalculator.interpolateFerryingInfo().targetRPM()),</span>
+<span class="source-line-no">082</span><span id="line-82">        /** Shooter wheels spin at a predetermined constant rate without interpolation. */</span>
+<span class="source-line-no">083</span><span id="line-83">        MANUAL_HUB(ShooterConstants.ShooterSettings.MANUAL_HUB_RPM);</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">        /** The supplier for the target RPM of the shooter in the corresponding state. */</span>
+<span class="source-line-no">086</span><span id="line-86">        private DoubleSupplier RPMSupplier;</span>
 <span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">        /** The supplier for the target RPM of the shooter in the corresponding state. */</span>
-<span class="source-line-no">089</span><span id="line-89">        private DoubleSupplier RPMSupplier;</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">        /**</span>
-<span class="source-line-no">092</span><span id="line-92">         * Constructs a ShooterState with the given supplier for the target RPM of the shooter.</span>
-<span class="source-line-no">093</span><span id="line-93">         * @param RPMSupplier the supplier for the target RPM of the shooter in the corresponding state</span>
-<span class="source-line-no">094</span><span id="line-94">         */</span>
-<span class="source-line-no">095</span><span id="line-95">        private ShooterState(DoubleSupplier RPMSupplier) {</span>
-<span class="source-line-no">096</span><span id="line-96">            this.RPMSupplier = RPMSupplier;</span>
-<span class="source-line-no">097</span><span id="line-97">        }</span>
-<span class="source-line-no">098</span><span id="line-98"></span>
-<span class="source-line-no">099</span><span id="line-99">        /**</span>
-<span class="source-line-no">100</span><span id="line-100">         * Gets the target angular velocity of the shooter in the corresponding state by converting the target RPM from the supplier to an AngularVelocity.</span>
-<span class="source-line-no">101</span><span id="line-101">         * @return the target angular velocity of the shooter</span>
-<span class="source-line-no">102</span><span id="line-102">         */</span>
-<span class="source-line-no">103</span><span id="line-103">        public AngularVelocity getTargetAngularVelocity() {</span>
-<span class="source-line-no">104</span><span id="line-104">            return RPM.of(RPMSupplier.getAsDouble()).plus(bonusVelocity); // adding here allows target RPM readings to be accurate</span>
-<span class="source-line-no">105</span><span id="line-105">        }</span>
-<span class="source-line-no">106</span><span id="line-106">    }</span>
-<span class="source-line-no">107</span><span id="line-107"></span>
-<span class="source-line-no">108</span><span id="line-108">    public void addToBonusVelocity(double velocity) {</span>
-<span class="source-line-no">109</span><span id="line-109">        bonusVelocity = bonusVelocity.plus(RPM.of(velocity));</span>
-<span class="source-line-no">110</span><span id="line-110">    }</span>
-<span class="source-line-no">111</span><span id="line-111"></span>
-<span class="source-line-no">112</span><span id="line-112">    public void resetBonusVelocity() {</span>
-<span class="source-line-no">113</span><span id="line-113">        bonusVelocity = RPM.of(0);</span>
-<span class="source-line-no">114</span><span id="line-114">    }</span>
-<span class="source-line-no">115</span><span id="line-115"></span>
-<span class="source-line-no">116</span><span id="line-116">    public abstract AngularVelocity getCurrentAngularVelocity();</span>
-<span class="source-line-no">117</span><span id="line-117"></span>
-<span class="source-line-no">118</span><span id="line-118">    protected abstract void stopMotors();</span>
-<span class="source-line-no">119</span><span id="line-119"></span>
-<span class="source-line-no">120</span><span id="line-120">    public abstract SysIdRoutine getShooterSysIdRoutine();</span>
+<span class="source-line-no">088</span><span id="line-88">        /**</span>
+<span class="source-line-no">089</span><span id="line-89">         * Constructs a ShooterState with the given supplier for the target RPM of the shooter.</span>
+<span class="source-line-no">090</span><span id="line-90">         *</span>
+<span class="source-line-no">091</span><span id="line-91">         * @param RPMSupplier the supplier for the target RPM of the shooter in the corresponding</span>
+<span class="source-line-no">092</span><span id="line-92">         *     state</span>
+<span class="source-line-no">093</span><span id="line-93">         */</span>
+<span class="source-line-no">094</span><span id="line-94">        private ShooterState(DoubleSupplier RPMSupplier) {</span>
+<span class="source-line-no">095</span><span id="line-95">            this.RPMSupplier = RPMSupplier;</span>
+<span class="source-line-no">096</span><span id="line-96">        }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">        /**</span>
+<span class="source-line-no">099</span><span id="line-99">         * Gets the target angular velocity of the shooter in the corresponding state by converting</span>
+<span class="source-line-no">100</span><span id="line-100">         * the target RPM from the supplier to an AngularVelocity.</span>
+<span class="source-line-no">101</span><span id="line-101">         *</span>
+<span class="source-line-no">102</span><span id="line-102">         * @return the target angular velocity of the shooter</span>
+<span class="source-line-no">103</span><span id="line-103">         */</span>
+<span class="source-line-no">104</span><span id="line-104">        public AngularVelocity getTargetAngularVelocity() {</span>
+<span class="source-line-no">105</span><span id="line-105">            return RPM.of(RPMSupplier.getAsDouble());</span>
+<span class="source-line-no">106</span><span id="line-106">        }</span>
+<span class="source-line-no">107</span><span id="line-107">    }</span>
+<span class="source-line-no">108</span><span id="line-108"></span>
+<span class="source-line-no">109</span><span id="line-109">    public AngularVelocity getCurrentAngularVelocity() {</span>
+<span class="source-line-no">110</span><span id="line-110">        return inputs.shooterMotorRightInputs.velocity;</span>
+<span class="source-line-no">111</span><span id="line-111">    }</span>
+<span class="source-line-no">112</span><span id="line-112"></span>
+<span class="source-line-no">113</span><span id="line-113">    @AutoLogOutput(key = "Shooter/isSpunUp")</span>
+<span class="source-line-no">114</span><span id="line-114">    public boolean shooterSpunUp() {</span>
+<span class="source-line-no">115</span><span id="line-115">        return getCurrentAngularVelocity()</span>
+<span class="source-line-no">116</span><span id="line-116">                .gte(</span>
+<span class="source-line-no">117</span><span id="line-117">                        getState()</span>
+<span class="source-line-no">118</span><span id="line-118">                                .getTargetAngularVelocity()</span>
+<span class="source-line-no">119</span><span id="line-119">                                .minus(ShooterConstants.ShooterSettings.SHOOTER_SPUN_UP_TOLERANCE));</span>
+<span class="source-line-no">120</span><span id="line-120">    }</span>
 <span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">    public abstract void setVoltageOverride(Voltage voltage);</span>
-<span class="source-line-no">123</span><span id="line-123"></span>
-<span class="source-line-no">124</span><span id="line-124">    public boolean shooterSpunUp() {</span>
-<span class="source-line-no">125</span><span id="line-125">        return getCurrentAngularVelocity().gte(getState().getTargetAngularVelocity().minus(Settings.Shooter.SHOOTER_SPUN_UP_TOLERANCE));</span>
-<span class="source-line-no">126</span><span id="line-126">    }</span>
-<span class="source-line-no">127</span><span id="line-127"></span>
-<span class="source-line-no">128</span><span id="line-128">    @Override</span>
-<span class="source-line-no">129</span><span id="line-129">    public void periodic() {</span>
-<span class="source-line-no">130</span><span id="line-130">        final ShooterState currentState = getState();</span>
-<span class="source-line-no">131</span><span id="line-131">        DogLog.log("Shooter/Bonus Velocity", bonusVelocity);</span>
-<span class="source-line-no">132</span><span id="line-132">        DogLog.log("Shooter/Target RPM", (int) currentState.getTargetAngularVelocity().in(RPM));</span>
-<span class="source-line-no">133</span><span id="line-133">        DogLog.log("Shooter/Current RPM", (int) getCurrentAngularVelocity().in(RPM));</span>
-<span class="source-line-no">134</span><span id="line-134">        DogLog.log("Shooter/State", currentState.name());</span>
-<span class="source-line-no">135</span><span id="line-135">        DogLog.forceNt.log("States/Shooter", currentState.name());</span>
-<span class="source-line-no">136</span><span id="line-136">        DogLog.forceNt.log("Shooter/At Target RPM", shooterSpunUp());</span>
-<span class="source-line-no">137</span><span id="line-137">    }</span>
-<span class="source-line-no">138</span><span id="line-138">}</span>
+<span class="source-line-no">122</span><span id="line-122">    // setters</span>
+<span class="source-line-no">123</span><span id="line-123">    public void addToBonusVelocity(double velocity) {</span>
+<span class="source-line-no">124</span><span id="line-124">        bonusVelocity = bonusVelocity.plus(RPM.of(velocity));</span>
+<span class="source-line-no">125</span><span id="line-125">    }</span>
+<span class="source-line-no">126</span><span id="line-126"></span>
+<span class="source-line-no">127</span><span id="line-127">    public void resetBonusVelocity() {</span>
+<span class="source-line-no">128</span><span id="line-128">        bonusVelocity = RPM.of(0);</span>
+<span class="source-line-no">129</span><span id="line-129">    }</span>
+<span class="source-line-no">130</span><span id="line-130"></span>
+<span class="source-line-no">131</span><span id="line-131">    @Override</span>
+<span class="source-line-no">132</span><span id="line-132">    public void periodic() {</span>
+<span class="source-line-no">133</span><span id="line-133">        io.updateInputs(inputs);</span>
+<span class="source-line-no">134</span><span id="line-134">        Logger.processInputs("Shooter", inputs);</span>
+<span class="source-line-no">135</span><span id="line-135"></span>
+<span class="source-line-no">136</span><span id="line-136">        if (!Settings.EnabledSubsystems.SHOOTER.get()) {</span>
+<span class="source-line-no">137</span><span id="line-137">            stopMotors();</span>
+<span class="source-line-no">138</span><span id="line-138">            return;</span>
+<span class="source-line-no">139</span><span id="line-139">        }</span>
+<span class="source-line-no">140</span><span id="line-140"></span>
+<span class="source-line-no">141</span><span id="line-141">        runVelocity(state.getTargetAngularVelocity().plus(bonusVelocity));</span>
+<span class="source-line-no">142</span><span id="line-142">    }</span>
+<span class="source-line-no">143</span><span id="line-143"></span>
+<span class="source-line-no">144</span><span id="line-144">    @Override</span>
+<span class="source-line-no">145</span><span id="line-145">    public void periodicAfterScheduler() {</span>
+<span class="source-line-no">146</span><span id="line-146">        io.applyOutputs(outputs);</span>
+<span class="source-line-no">147</span><span id="line-147">    }</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">    private void runVelocity(AngularVelocity velocity) {</span>
+<span class="source-line-no">150</span><span id="line-150">        outputs.mode = ShooterIO.ShooterIOOutputMode.VELOCITY;</span>
+<span class="source-line-no">151</span><span id="line-151">        outputs.targetVelocity = velocity;</span>
+<span class="source-line-no">152</span><span id="line-152">    }</span>
+<span class="source-line-no">153</span><span id="line-153"></span>
+<span class="source-line-no">154</span><span id="line-154">    private void stopMotors() {</span>
+<span class="source-line-no">155</span><span id="line-155">        outputs.mode = ShooterIO.ShooterIOOutputMode.STOP;</span>
+<span class="source-line-no">156</span><span id="line-156">    }</span>
+<span class="source-line-no">157</span><span id="line-157">}</span>
 
 
 

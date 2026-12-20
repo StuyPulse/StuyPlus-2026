@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../script.js"></script>
 <script type="text/javascript" src="../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../javadocs.js"></script><script defer type="module" src="../../../svgs.js"></script><script defer type="module" src="../../../utils.js"></script><script defer type="module" src="../../../theme.js"></script><link rel="icon" href="../../../favicon.ico?t=1784676138281" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../javadocs.js"></script><script defer type="module" src="../../../svgs.js"></script><script defer type="module" src="../../../utils.js"></script><script defer type="module" src="../../../theme.js"></script><link rel="icon" href="../../../favicon.ico?t=1797732131525" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -78,12 +78,15 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-23">PathplannerAutonFlip</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-31">PathplannerAutonFlip</a></span>
 <span class="extends-implements">extends <a href="../../ToolClasses/VarArgumentedTool.html" title="class in tools.ToolClasses">VarArgumentedTool</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span></div>
 <div class="block"><h2>Pathplanner Auton Flipper</h2>
- <p>Flips autons of your choice across the y coordinate axis</p>
+
+ <p>Flips autons of your choice across the y coordinate axis
+
  <p>This class extends <a href="../../ToolClasses/VarArgumentedTool.html" title="class in tools.ToolClasses"><code>VarArgumentedTool</code></a> and takes in a list of auton names as arguments.
- It reads each .auto file, flips the paths used in the auton, and saves a new .auto file with " Flipped" appended to the original name.</p></div>
+ It reads each .auto file, flips the paths used in the auton, and saves a new .auto file with "
+ Flipped" appended to the original name.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -182,7 +185,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="AUTON_DIR">
 <h3>AUTON_DIR</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-24">AUTON_DIR</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-32">AUTON_DIR</a></span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -196,7 +199,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="blankPathObject">
 <h3>blankPathObject</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.fasterxml.jackson.databind.node.ObjectNode</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-80">blankPathObject</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.fasterxml.jackson.databind.node.ObjectNode</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-92">blankPathObject</a></span></div>
 </section>
 </li>
 </ul>
@@ -210,7 +213,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>PathplannerAutonFlip</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-26">PathplannerAutonFlip</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-34">PathplannerAutonFlip</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -224,13 +227,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="fileValid(java.io.File)">
 <h3>fileValid</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-30">fileValid</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;file)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-38">fileValid</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;file)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="execute(java.util.List)">
 <h3>execute</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-34">execute</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;arguments)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-42">execute</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;arguments)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../../ToolClasses/VarArgumentedTool.html#execute(java.util.List)">execute</a></code>&nbsp;in class&nbsp;<code><a href="../../ToolClasses/VarArgumentedTool.html" title="class in tools.ToolClasses">VarArgumentedTool</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></dd>
@@ -240,7 +243,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="writeAuton(com.fasterxml.jackson.databind.node.ObjectNode,java.lang.String,java.lang.String[])">
 <h3>writeAuton</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-84">writeAuton</a></span><wbr><span class="parameters">(com.fasterxml.jackson.databind.node.ObjectNode&nbsp;autonObj,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-98">writeAuton</a></span><wbr><span class="parameters">(com.fasterxml.jackson.databind.node.ObjectNode&nbsp;autonObj,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;paths)</span>
                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
@@ -253,7 +256,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="logPath(tools.PathplannerFlip.AutonFlip.PathplannerAutonFlip.FLIP_STATUS,java.lang.String)">
 <h3>logPath</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-111">logPath</a></span><wbr><span class="parameters">(<a href="PathplannerAutonFlip.FLIP_STATUS.html" title="enum class in tools.PathplannerFlip.AutonFlip">PathplannerAutonFlip.FLIP_STATUS</a>&nbsp;status,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../src-html/tools/PathplannerFlip/AutonFlip/PathplannerAutonFlip.html#line-126">logPath</a></span><wbr><span class="parameters">(<a href="PathplannerAutonFlip.FLIP_STATUS.html" title="enum class in tools.PathplannerFlip.AutonFlip">PathplannerAutonFlip.FLIP_STATUS</a>&nbsp;status,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pathName)</span></div>
 </section>
 </li>

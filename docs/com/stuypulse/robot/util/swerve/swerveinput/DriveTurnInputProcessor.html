@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138186" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732126258" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var evenRowColor = "even-row-color";
 var oddRowColor = "odd-row-color";
@@ -76,23 +76,27 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-33">DriveTurnInputProcessor</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-38">DriveTurnInputProcessor</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><h2>DriveTurnInputProcessor</h2>
- <p>Class for processing driver turn input for the drivetrain. It's intended to replace StuyLib's IStream 
- and Filters and use pure WPILib and Java.</p>
- <p>This will be used to be as close as the original StuyLib implementation as possible</p>
- 
- It will be used for
+
+ <p>Class for processing driver turn input for the drivetrain. It's intended to replace StuyLib's
+ IStream and Filters and use pure WPILib and Java.
+
+ <p>This will be used to be as close as the original StuyLib implementation as possible It will be
+ used for
+
  <ul>
-   <li>Applying deadbands</li>
-   <li>Applying power curves</li>
-   <li>Applying max angular velocity</li>
-   <li>Applying a low pass filter</li>
+   <li>Applying deadbands
+   <li>Applying power curves
+   <li>Applying max angular velocity
+   <li>Applying a low pass filter
  </ul>
- 
- <p>To use within a command, create an instance of this class and call the <a href="#update()"><code>update()</code></a> method in the <code>Command.execute()</code> method of the command.</p>
- <p>To get the processed speed, call the <a href="#get()"><code>get()</code></a> method.</p></div>
+
+ <p>To use within a command, create an instance of this class and call the <a href="#update()"><code>update()</code></a>
+ method in the <code>Command.execute()</code> method of the command.
+
+ <p>To get the processed speed, call the <a href="#get()"><code>get()</code></a> method.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -168,8 +172,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyLowPassFilter()" class="member-name-link">applyLowPassFilter</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies a low pass filter to <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> using
- a <code>LinearFilter</code>.</div>
+<div class="block">Applies a low pass filter to <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> using a <code>LinearFilter</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyPowerCurve()" class="member-name-link">applyPowerCurve</a>()</code></div>
@@ -216,38 +219,38 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="controller">
 <h3>controller</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.button.CommandXboxController</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-34">controller</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.wpilibj2.command.button.CommandXboxController</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-39">controller</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="deadband">
 <h3>deadband</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-35">deadband</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-40">deadband</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="power">
 <h3>power</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-36">power</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-41">power</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="maxAngularVelocity">
 <h3>maxAngularVelocity</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-38">maxAngularVelocity</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-44">maxAngularVelocity</a></span></div>
 <div class="block">The max angular velocity in radians per second</div>
 </section>
 </li>
 <li>
 <section class="detail" id="lowPassFilter">
 <h3>lowPassFilter</h3>
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.LinearFilter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-40">lowPassFilter</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">edu.wpi.first.math.filter.LinearFilter</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-46">lowPassFilter</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="processedAngularVelocity">
 <h3>processedAngularVelocity</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-43">processedAngularVelocity</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-49">processedAngularVelocity</a></span></div>
 <div class="block">The processed angular velocity after the full processing and filtering.</div>
 </section>
 </li>
@@ -262,13 +265,15 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(edu.wpi.first.wpilibj2.command.button.CommandXboxController,double,double,double,double)">
 <h3>DriveTurnInputProcessor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-54">DriveTurnInputProcessor</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj2.command.button.CommandXboxController&nbsp;controller,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-65">DriveTurnInputProcessor</a></span><wbr><span class="parameters">(edu.wpi.first.wpilibj2.command.button.CommandXboxController&nbsp;controller,
  double&nbsp;deadband,
  double&nbsp;power,
  double&nbsp;maxAngularVelocity,
  double&nbsp;rc)</span></div>
 <div class="block"><h4>Constructor for the DriveInputProcessor</h4>
- <p>Creates a new DriveInputProcessor with the specified parameters processes the input periodically.</p></div>
+
+ <p>Creates a new DriveInputProcessor with the specified parameters processes the input
+ periodically.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>controller</code> - The CommandXboxController to get driver input from</dd>
@@ -290,7 +295,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRightX()">
 <h3>getRightX</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-69">getRightX</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-87">getRightX</a></span>()</div>
 <div class="block">Read the raw joystick axis value for the right X axis and store it in <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -301,7 +306,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyDeadband()">
 <h3>applyDeadband</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-78">applyDeadband</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-97">applyDeadband</a></span>()</div>
 <div class="block">Applies a deadband to the current <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> value.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -312,7 +317,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyPowerCurve()">
 <h3>applyPowerCurve</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-87">applyPowerCurve</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-108">applyPowerCurve</a></span>()</div>
 <div class="block">Apply a power curve to the current <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> value.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -323,7 +328,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyScalingToMaxAngularVelocity()">
 <h3>applyScalingToMaxAngularVelocity</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-96">applyScalingToMaxAngularVelocity</a></span>()</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-120">applyScalingToMaxAngularVelocity</a></span>()</div>
 <div class="block">Scale the <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> value to the robot's maximum velocity.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -334,10 +339,8 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="applyLowPassFilter()">
 <h3>applyLowPassFilter</h3>
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-108">applyLowPassFilter</a></span>()</div>
-<div class="block">Applies a low pass filter to <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> using
- a <code>LinearFilter</code>.
- This smooths out the input and reduces noise.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="DriveTurnInputProcessor.html" title="class in com.stuypulse.robot.util.swerve.swerveinput">DriveTurnInputProcessor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-131">applyLowPassFilter</a></span>()</div>
+<div class="block">Applies a low pass filter to <a href="#processedAngularVelocity"><code>processedAngularVelocity</code></a> using a <code>LinearFilter</code>. This smooths out the input and reduces noise.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This instance of the class</dd>
@@ -347,16 +350,16 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="update()">
 <h3>update</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-118">update</a></span>()</div>
-<div class="block">Update method that processes all filters and updates the filtered angular velocity.
- This should be called within the <code>Command.execute()</code> 
- method of the command using this DriveTurnInputProcessor.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-141">update</a></span>()</div>
+<div class="block">Update method that processes all filters and updates the filtered angular velocity. This
+ should be called within the <code>Command.execute()</code> method
+ of the command using this DriveTurnInputProcessor.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="get()">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-130">get</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/stuypulse/robot/util/swerve/swerveinput/DriveTurnInputProcessor.html#line-154">get</a></span>()</div>
 <div class="block">Get the processed angular velocity</div>
 <dl class="notes">
 <dt>Returns:</dt>

@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.handoff, class: Handoff, enum: HandoffState">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1784676138249" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732127317" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -18,82 +18,136 @@
 <span class="source-line-no">005</span><span id="line-5">/***************************************************************/</span>
 <span class="source-line-no">006</span><span id="line-6">package com.stuypulse.robot.subsystems.handoff;</span>
 <span class="source-line-no">007</span><span id="line-7"></span>
-<span class="source-line-no">008</span><span id="line-8">import com.stuypulse.robot.Robot;</span>
-<span class="source-line-no">009</span><span id="line-9">import com.stuypulse.robot.constants.Settings;</span>
-<span class="source-line-no">010</span><span id="line-10">import dev.doglog.DogLog;</span>
-<span class="source-line-no">011</span><span id="line-11">import edu.wpi.first.units.measure.Voltage;</span>
-<span class="source-line-no">012</span><span id="line-12">import edu.wpi.first.wpilibj2.command.SubsystemBase;</span>
-<span class="source-line-no">013</span><span id="line-13"></span>
-<span class="source-line-no">014</span><span id="line-14">public abstract class Handoff extends SubsystemBase {</span>
-<span class="source-line-no">015</span><span id="line-15">    private static final Handoff instance;</span>
-<span class="source-line-no">016</span><span id="line-16"></span>
-<span class="source-line-no">017</span><span id="line-17">    private HandoffState state;</span>
-<span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">    static {</span>
-<span class="source-line-no">020</span><span id="line-20">        if (Robot.isReal()) {</span>
-<span class="source-line-no">021</span><span id="line-21">            instance = new HandoffImpl();</span>
-<span class="source-line-no">022</span><span id="line-22">        } else {</span>
-<span class="source-line-no">023</span><span id="line-23">            instance = new HandoffSim();</span>
-<span class="source-line-no">024</span><span id="line-24">        }</span>
-<span class="source-line-no">025</span><span id="line-25">    }</span>
+<span class="source-line-no">008</span><span id="line-8">import static edu.wpi.first.units.Units.Amps;</span>
+<span class="source-line-no">009</span><span id="line-9"></span>
+<span class="source-line-no">010</span><span id="line-10">import com.stuypulse.robot.constants.Settings;</span>
+<span class="source-line-no">011</span><span id="line-11">import com.stuypulse.robot.subsystems.handoff.HandoffIO.HandoffIOOutputs;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.util.FullSubsystem;</span>
+<span class="source-line-no">013</span><span id="line-13">import edu.wpi.first.math.filter.Debouncer;</span>
+<span class="source-line-no">014</span><span id="line-14">import edu.wpi.first.math.filter.Debouncer.DebounceType;</span>
+<span class="source-line-no">015</span><span id="line-15">import edu.wpi.first.units.measure.Voltage;</span>
+<span class="source-line-no">016</span><span id="line-16">import java.util.function.BooleanSupplier;</span>
+<span class="source-line-no">017</span><span id="line-17">import org.littletonrobotics.junction.AutoLogOutput;</span>
+<span class="source-line-no">018</span><span id="line-18">import org.littletonrobotics.junction.Logger;</span>
+<span class="source-line-no">019</span><span id="line-19"></span>
+<span class="source-line-no">020</span><span id="line-20">public class Handoff extends FullSubsystem {</span>
+<span class="source-line-no">021</span><span id="line-21">    private static final Handoff instance;</span>
+<span class="source-line-no">022</span><span id="line-22"></span>
+<span class="source-line-no">023</span><span id="line-23">    static {</span>
+<span class="source-line-no">024</span><span id="line-24">        switch (Settings.CURRENT_MODE) {</span>
+<span class="source-line-no">025</span><span id="line-25">            case REAL -&gt; instance = new Handoff(new HandoffIOReal());</span>
 <span class="source-line-no">026</span><span id="line-26"></span>
-<span class="source-line-no">027</span><span id="line-27">    public static Handoff getInstance() {</span>
-<span class="source-line-no">028</span><span id="line-28">        return instance;</span>
-<span class="source-line-no">029</span><span id="line-29">    }</span>
-<span class="source-line-no">030</span><span id="line-30"></span>
-<span class="source-line-no">031</span><span id="line-31">    protected Handoff() {</span>
-<span class="source-line-no">032</span><span id="line-32">        this.state = HandoffState.IDLE;</span>
-<span class="source-line-no">033</span><span id="line-33">    }</span>
-<span class="source-line-no">034</span><span id="line-34"></span>
-<span class="source-line-no">035</span><span id="line-35">    public void setState(HandoffState state) {</span>
-<span class="source-line-no">036</span><span id="line-36">        this.state = state;</span>
-<span class="source-line-no">037</span><span id="line-37">    }</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">    public HandoffState getState() {</span>
-<span class="source-line-no">040</span><span id="line-40">        return this.state;</span>
-<span class="source-line-no">041</span><span id="line-41">    }</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">    /** Enum representing the different possible states of the handoff. */</span>
-<span class="source-line-no">044</span><span id="line-44">    public enum HandoffState {</span>
-<span class="source-line-no">045</span><span id="line-45">        /** Handoff is stopped. */</span>
-<span class="source-line-no">046</span><span id="line-46">        IDLE(Settings.Handoff.IDLE_VOLTAGE),</span>
-<span class="source-line-no">047</span><span id="line-47">        /** The handoff runs forward. */</span>
-<span class="source-line-no">048</span><span id="line-48">        FORWARD(Settings.Handoff.FORWARD_VOLTAGE),</span>
-<span class="source-line-no">049</span><span id="line-49">        /** The handoff runs backward. */</span>
-<span class="source-line-no">050</span><span id="line-50">        REVERSE(Settings.Handoff.REVERSE_VOLTAGE);</span>
-<span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">        /** The target voltage of the handoff motor. */</span>
-<span class="source-line-no">053</span><span id="line-53">        private Voltage targetVoltage;</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">        /**</span>
-<span class="source-line-no">056</span><span id="line-56">         * Constructs a HandoffState with the given target voltage.</span>
-<span class="source-line-no">057</span><span id="line-57">         * @param targetVoltage the target voltage of the handoff motor in the corresponding state.</span>
-<span class="source-line-no">058</span><span id="line-58">         */</span>
-<span class="source-line-no">059</span><span id="line-59">        private HandoffState(Voltage targetVoltage) {</span>
-<span class="source-line-no">060</span><span id="line-60">            this.targetVoltage = targetVoltage;</span>
-<span class="source-line-no">061</span><span id="line-61">        }</span>
-<span class="source-line-no">062</span><span id="line-62"></span>
-<span class="source-line-no">063</span><span id="line-63">        /**</span>
-<span class="source-line-no">064</span><span id="line-64">         * Gets the target voltage of the handoff motor in the corresponding state.</span>
-<span class="source-line-no">065</span><span id="line-65">         * @return the target voltage of the handoff motor</span>
-<span class="source-line-no">066</span><span id="line-66">         */</span>
-<span class="source-line-no">067</span><span id="line-67">        public Voltage getTargetVoltage() {</span>
-<span class="source-line-no">068</span><span id="line-68">            return targetVoltage;</span>
-<span class="source-line-no">069</span><span id="line-69">        }</span>
-<span class="source-line-no">070</span><span id="line-70">    }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">    protected abstract void stopMotors();</span>
-<span class="source-line-no">073</span><span id="line-73">    protected abstract boolean handoffStalling();</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">    @Override</span>
-<span class="source-line-no">076</span><span id="line-76">    public void periodic() {</span>
-<span class="source-line-no">077</span><span id="line-77">        final HandoffState currentState = getState();</span>
-<span class="source-line-no">078</span><span id="line-78">        DogLog.log("Handoff/State", currentState.name());</span>
-<span class="source-line-no">079</span><span id="line-79">        DogLog.forceNt.log("States/Handoff", currentState.name());</span>
-<span class="source-line-no">080</span><span id="line-80">        DogLog.log("Handoff/Handoff Target Voltage", currentState.getTargetVoltage());</span>
-<span class="source-line-no">081</span><span id="line-81">        DogLog.forceNt.log("Handoff/Stalling", handoffStalling());</span>
-<span class="source-line-no">082</span><span id="line-82">    }</span>
-<span class="source-line-no">083</span><span id="line-83">}</span>
+<span class="source-line-no">027</span><span id="line-27">            case SIM -&gt; instance = new Handoff(new HandoffIOSim());</span>
+<span class="source-line-no">028</span><span id="line-28"></span>
+<span class="source-line-no">029</span><span id="line-29">            default -&gt; instance = new Handoff(new HandoffIO() {});</span>
+<span class="source-line-no">030</span><span id="line-30">        }</span>
+<span class="source-line-no">031</span><span id="line-31">    }</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">    public static Handoff getInstance() {</span>
+<span class="source-line-no">034</span><span id="line-34">        return instance;</span>
+<span class="source-line-no">035</span><span id="line-35">    }</span>
+<span class="source-line-no">036</span><span id="line-36"></span>
+<span class="source-line-no">037</span><span id="line-37">    private final HandoffIO io;</span>
+<span class="source-line-no">038</span><span id="line-38">    private final HandoffIOInputsAutoLogged inputs;</span>
+<span class="source-line-no">039</span><span id="line-39">    private final HandoffIOOutputs outputs;</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">    @AutoLogOutput(key = "States/Handoff")</span>
+<span class="source-line-no">042</span><span id="line-42">    private HandoffState state;</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">    private final BooleanSupplier handoffStalling;</span>
+<span class="source-line-no">045</span><span id="line-45">    private final Debouncer handoffDebouncer;</span>
+<span class="source-line-no">046</span><span id="line-46"></span>
+<span class="source-line-no">047</span><span id="line-47">    private Handoff(HandoffIO io) {</span>
+<span class="source-line-no">048</span><span id="line-48">        this.io = io;</span>
+<span class="source-line-no">049</span><span id="line-49">        this.inputs = new HandoffIOInputsAutoLogged();</span>
+<span class="source-line-no">050</span><span id="line-50">        this.outputs = new HandoffIOOutputs();</span>
+<span class="source-line-no">051</span><span id="line-51">        this.state = HandoffState.IDLE;</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">        this.handoffStalling =</span>
+<span class="source-line-no">054</span><span id="line-54">                () -&gt;</span>
+<span class="source-line-no">055</span><span id="line-55">                        inputs.handoffMotorInputs.statorCurrent.abs(Amps)</span>
+<span class="source-line-no">056</span><span id="line-56">                                &gt; HandoffConstants.HandoffSettings.STALL_CURRENT;</span>
+<span class="source-line-no">057</span><span id="line-57">        this.handoffDebouncer =</span>
+<span class="source-line-no">058</span><span id="line-58">                new Debouncer(</span>
+<span class="source-line-no">059</span><span id="line-59">                        HandoffConstants.HandoffSettings.STALL_DEBOUNCE, DebounceType.kRising);</span>
+<span class="source-line-no">060</span><span id="line-60">    }</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">    public void setState(HandoffState state) {</span>
+<span class="source-line-no">063</span><span id="line-63">        this.state = state;</span>
+<span class="source-line-no">064</span><span id="line-64">    }</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">    public HandoffState getState() {</span>
+<span class="source-line-no">067</span><span id="line-67">        return this.state;</span>
+<span class="source-line-no">068</span><span id="line-68">    }</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">    /** Enum representing the different possible states of the handoff. */</span>
+<span class="source-line-no">071</span><span id="line-71">    public enum HandoffState {</span>
+<span class="source-line-no">072</span><span id="line-72">        /** Handoff is stopped. */</span>
+<span class="source-line-no">073</span><span id="line-73">        IDLE(HandoffConstants.HandoffSettings.IDLE_VOLTAGE),</span>
+<span class="source-line-no">074</span><span id="line-74">        /** The handoff runs forward. */</span>
+<span class="source-line-no">075</span><span id="line-75">        FORWARD(HandoffConstants.HandoffSettings.FORWARD_VOLTAGE),</span>
+<span class="source-line-no">076</span><span id="line-76">        /** The handoff runs backward. */</span>
+<span class="source-line-no">077</span><span id="line-77">        REVERSE(HandoffConstants.HandoffSettings.REVERSE_VOLTAGE);</span>
+<span class="source-line-no">078</span><span id="line-78"></span>
+<span class="source-line-no">079</span><span id="line-79">        /** The target voltage of the handoff motor. */</span>
+<span class="source-line-no">080</span><span id="line-80">        private Voltage targetVoltage;</span>
+<span class="source-line-no">081</span><span id="line-81"></span>
+<span class="source-line-no">082</span><span id="line-82">        /**</span>
+<span class="source-line-no">083</span><span id="line-83">         * Constructs a HandoffState with the given target voltage.</span>
+<span class="source-line-no">084</span><span id="line-84">         *</span>
+<span class="source-line-no">085</span><span id="line-85">         * @param targetVoltage the target voltage of the handoff motor in the corresponding state.</span>
+<span class="source-line-no">086</span><span id="line-86">         */</span>
+<span class="source-line-no">087</span><span id="line-87">        private HandoffState(Voltage targetVoltage) {</span>
+<span class="source-line-no">088</span><span id="line-88">            this.targetVoltage = targetVoltage;</span>
+<span class="source-line-no">089</span><span id="line-89">        }</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">        /**</span>
+<span class="source-line-no">092</span><span id="line-92">         * Gets the target voltage of the handoff motor in the corresponding state.</span>
+<span class="source-line-no">093</span><span id="line-93">         *</span>
+<span class="source-line-no">094</span><span id="line-94">         * @return the target voltage of the handoff motor</span>
+<span class="source-line-no">095</span><span id="line-95">         */</span>
+<span class="source-line-no">096</span><span id="line-96">        public Voltage getTargetVoltage() {</span>
+<span class="source-line-no">097</span><span id="line-97">            return targetVoltage;</span>
+<span class="source-line-no">098</span><span id="line-98">        }</span>
+<span class="source-line-no">099</span><span id="line-99">    }</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">    @AutoLogOutput(key = "Handoff/isStalling")</span>
+<span class="source-line-no">102</span><span id="line-102">    public boolean handoffStalling() {</span>
+<span class="source-line-no">103</span><span id="line-103">        return handoffDebouncer.calculate(this.handoffStalling.getAsBoolean());</span>
+<span class="source-line-no">104</span><span id="line-104">    }</span>
+<span class="source-line-no">105</span><span id="line-105">    ;</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">    @Override</span>
+<span class="source-line-no">108</span><span id="line-108">    public void periodic() {</span>
+<span class="source-line-no">109</span><span id="line-109">        io.updateInputs(inputs);</span>
+<span class="source-line-no">110</span><span id="line-110">        Logger.processInputs("Handoff", inputs);</span>
+<span class="source-line-no">111</span><span id="line-111"></span>
+<span class="source-line-no">112</span><span id="line-112">        if (!Settings.EnabledSubsystems.HANDOFF.get()) {</span>
+<span class="source-line-no">113</span><span id="line-113">            stopMotor();</span>
+<span class="source-line-no">114</span><span id="line-114">            return;</span>
+<span class="source-line-no">115</span><span id="line-115">        }</span>
+<span class="source-line-no">116</span><span id="line-116"></span>
+<span class="source-line-no">117</span><span id="line-117">        if (state == HandoffState.IDLE) {</span>
+<span class="source-line-no">118</span><span id="line-118">            stopMotor();</span>
+<span class="source-line-no">119</span><span id="line-119">        } else {</span>
+<span class="source-line-no">120</span><span id="line-120">            runVoltage(state.getTargetVoltage());</span>
+<span class="source-line-no">121</span><span id="line-121">        }</span>
+<span class="source-line-no">122</span><span id="line-122">    }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">    @Override</span>
+<span class="source-line-no">125</span><span id="line-125">    public void periodicAfterScheduler() {</span>
+<span class="source-line-no">126</span><span id="line-126">        io.applyOutputs(outputs);</span>
+<span class="source-line-no">127</span><span id="line-127">    }</span>
+<span class="source-line-no">128</span><span id="line-128"></span>
+<span class="source-line-no">129</span><span id="line-129">    private void runVoltage(Voltage voltage) {</span>
+<span class="source-line-no">130</span><span id="line-130">        outputs.mode = HandoffIO.HandoffIOOutputMode.VOLTAGE;</span>
+<span class="source-line-no">131</span><span id="line-131">        outputs.voltage = voltage;</span>
+<span class="source-line-no">132</span><span id="line-132">    }</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">    private void stopMotor() {</span>
+<span class="source-line-no">135</span><span id="line-135">        outputs.mode = HandoffIO.HandoffIOOutputMode.STOP;</span>
+<span class="source-line-no">136</span><span id="line-136">    }</span>
+<span class="source-line-no">137</span><span id="line-137">}</span>
 
 
 
