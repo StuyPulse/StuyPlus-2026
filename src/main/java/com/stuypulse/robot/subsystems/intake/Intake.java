@@ -283,4 +283,9 @@ public class Intake extends FullSubsystem {
         }
         this.lastLeftRollerStalling = isLeftRollerStalling;
     }
+
+    @Override
+    public void simulationPeriodic() {
+        IntakeVisualizer.getInstance().update(inputs.pivotMotorInputs.position);
+    }
 }
