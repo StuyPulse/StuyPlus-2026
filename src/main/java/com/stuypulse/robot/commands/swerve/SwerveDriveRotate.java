@@ -6,11 +6,9 @@
 package com.stuypulse.robot.commands.swerve;
 
 import com.stuypulse.robot.Robot;
-import com.stuypulse.robot.constants.Settings.Driver.Drive;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
 import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveGains;
-import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings;
-import com.stuypulse.robot.util.swerve.swerveinput.DriveInputProcessor;
+import com.stuypulse.robot.util.swerve.DriveInputProcessor;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -35,14 +33,7 @@ public class SwerveDriveRotate extends Command {
         this.swerve = Swerve.getInstance();
         this.rotation = rotation;
         this.driver = driver;
-        this.speed =
-                new DriveInputProcessor(
-                        driver,
-                        Drive.DEADBAND,
-                        Drive.POWER,
-                        SwerveSettings.Constraints.MAX_VELOCITY_M_PER_S,
-                        SwerveSettings.Constraints.MAX_ACCEL_M_PER_S_SQUARED,
-                        Drive.RC);
+        this.speed = DriveInputProcessor.getDefaultProcessor(driver);
         addRequirements(swerve);
 
         headingController =

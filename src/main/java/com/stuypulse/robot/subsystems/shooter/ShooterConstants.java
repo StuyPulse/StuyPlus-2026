@@ -14,7 +14,7 @@ import static edu.wpi.first.units.Units.Volts;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.stuypulse.robot.constants.Motors.TalonFXConfig;
+import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;
 import edu.wpi.first.units.VoltageUnit;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
@@ -154,8 +154,8 @@ public interface ShooterConstants {
                                 ShooterConstants.ShooterGains.FirstShot.kI,
                                 ShooterConstants.ShooterGains.FirstShot.kD,
                                 1)
-                        .withSupplyCurrentLimitAmps(200)
-                        .withStatorCurrentLimitAmps(200)
+                        .withSupplyCurrentLimit(200)
+                        .withStatorCurrentLimit(200)
                         .withNeutralMode(NeutralModeValue.Coast)
                         .withFFConstants(
                                 ShooterConstants.ShooterGains.kS.get(),
@@ -176,8 +176,8 @@ public interface ShooterConstants {
                                 ShooterConstants.ShooterGains.FirstShot.kI,
                                 ShooterConstants.ShooterGains.FirstShot.kD,
                                 1)
-                        .withSupplyCurrentLimitAmps(200)
-                        .withStatorCurrentLimitAmps(200)
+                        .withSupplyCurrentLimit(200)
+                        .withStatorCurrentLimit(200)
                         .withNeutralMode(NeutralModeValue.Coast)
                         .withFFConstants(
                                 ShooterConstants.ShooterGains.kS.get(),
@@ -198,8 +198,8 @@ public interface ShooterConstants {
                                 ShooterConstants.ShooterGains.FirstShot.kI,
                                 ShooterConstants.ShooterGains.FirstShot.kD,
                                 1)
-                        .withSupplyCurrentLimitAmps(200)
-                        .withStatorCurrentLimitAmps(200)
+                        .withSupplyCurrentLimit(200)
+                        .withStatorCurrentLimit(200)
                         .withNeutralMode(NeutralModeValue.Coast)
                         .withFFConstants(
                                 ShooterConstants.ShooterGains.kS.get(),

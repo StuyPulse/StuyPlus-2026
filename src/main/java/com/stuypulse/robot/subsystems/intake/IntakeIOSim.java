@@ -10,9 +10,8 @@ import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
 import com.stuypulse.robot.constants.Settings;
-import com.stuypulse.robot.util.simulation.RobotVisualizer;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
+import com.stuypulse.robot.util.talonfx.sim.SystemSim;
+import com.stuypulse.robot.util.talonfx.sim.TalonFXSimulation;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
@@ -93,9 +92,5 @@ public class IntakeIOSim extends IntakeIOBase {
         rollerMotorLeft.refresh();
         rollerMotorRight.refresh();
         super.updateInputs(inputs);
-
-        RobotVisualizer.getInstance()
-                .updateIntake(
-                        inputs.pivotMotorInputs.position, inputs.leftRollerMotorInputs.velocity);
     }
 }

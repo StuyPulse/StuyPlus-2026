@@ -3,15 +3,20 @@
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
-package com.stuypulse.robot.util.swerve.swerveinput;
+package com.stuypulse.robot.util.swerve;
 
-import static edu.wpi.first.units.Units.*;
+import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
+import static edu.wpi.first.units.Units.Seconds;
 
 import com.stuypulse.robot.constants.Settings;
+import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.filter.LinearFilter;
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.units.measure.LinearAcceleration;
+import edu.wpi.first.units.measure.LinearVelocity;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 /**
@@ -35,9 +40,11 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
  * </ul>
  *
  * <p>To use within a command, create an instance of this class and call the {@link #update()}
- * method in the {@link edu.wpi.first.wpilibj2.command.Command#execute()} method of the command.
+ * method in the start of the Command.
  *
  * <p>To get the processed speed, call the {@link #get()} method.
+ *
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class DriveInputProcessor {
     private final CommandXboxController controller;
@@ -45,7 +52,7 @@ public class DriveInputProcessor {
     private final double power;
 
     /** The max velocity in meters per second/ */
-    private final double maxVelocity;
+    private final LinearVelocity maxVelocity;
 
     private final SlewRateLimiter xRateLimiter;
     private final SlewRateLimiter yRateLimiter;
@@ -67,28 +74,45 @@ public class DriveInputProcessor {
      * @param controller The CommandXboxController to get driver input from
      * @param deadband The deadband to apply to the input (0-1)
      * @param power The power to apply to the input
-     * @param maxVelocity The maximum velocity to scale the input to (m/s)
-     * @param maxAcceleration The maximum acceleration to apply to the input (m/s^2)
+     * @param maxVelocity The maximum velocity to scale the input to
+     * @param maxAcceleration The maximum acceleration to apply to the input
      * @param rc The time constant for the low pass filter (seconds)
      */
     public DriveInputProcessor(
             CommandXboxController controller,
             double deadband,
             double power,
-            double maxVelocity,
-            double maxAcceleration,
+            LinearVelocity maxVelocity,
+            LinearAcceleration maxAcceleration,
             double rc) {
         this.controller = controller;
         this.deadband = deadband;
         this.power = power;
         this.maxVelocity = maxVelocity;
 
-        this.xRateLimiter = new SlewRateLimiter(maxAcceleration);
-        this.yRateLimiter = new SlewRateLimiter(maxAcceleration);
+        this.xRateLimiter = new SlewRateLimiter(maxAcceleration.in(MetersPerSecondPerSecond));
+        this.yRateLimiter = new SlewRateLimiter(maxAcceleration.in(MetersPerSecondPerSecond));
         this.xLowPassFilter = LinearFilter.singlePoleIIR(rc, Settings.DT.in(Seconds));
         this.yLowPassFilter = LinearFilter.singlePoleIIR(rc, Settings.DT.in(Seconds));
 
         this.processedSpeed = Translation2d.kZero;
+    }
+
+    /**
+     * Gets the default DriveInputProcessor based on settings from DriverConstants ({@link
+     * com.stuypulse.robot.constants.DriverConstants.Driver})
+     *
+     * @param controller Controller to read inputs from
+     * @return a DriveInputProcessor with default settings
+     */
+    public static DriveInputProcessor getDefaultProcessor(CommandXboxController controller) {
+        return new DriveInputProcessor(
+                controller,
+                Settings.Driver.Drive.DEADBAND,
+                Settings.Driver.Drive.POWER,
+                SwerveSettings.Constraints.MAX_VELOCITY,
+                SwerveSettings.Constraints.MAX_ACCEL,
+                Settings.Driver.Drive.RC);
     }
 
     /**
@@ -97,7 +121,7 @@ public class DriveInputProcessor {
      * @return This instance of the class
      */
     private DriveInputProcessor getDriverInputAsVelocity() {
-        this.processedSpeed = new Translation2d(-controller.getLeftY(), -controller.getLeftX());
+        this.processedSpeed = new Translation2d(controller.getLeftY(), controller.getLeftX());
         return this;
     }
 
@@ -148,14 +172,13 @@ public class DriveInputProcessor {
      * @return This instance of the class
      */
     private DriveInputProcessor applyScalingToMaxVelocity() {
-        this.processedSpeed = this.processedSpeed.times(maxVelocity);
+        this.processedSpeed = this.processedSpeed.times(maxVelocity.in(MetersPerSecond));
         return this;
     }
 
     /**
-     * Applies a rate limit to {@link #processedSpeed} using a {@link
-     * edu.wpi.first.math.filter.SlewRateLimiter} for each axis. This limits the rate of change of
-     * the velocity vector to the max acceleration (m/s^2).
+     * Applies a rate limit to {@link #processedSpeed} using a {@link SlewRateLimiter} for each
+     * axis. This limits the rate of change of the velocity vector to the max acceleration (m/s^2).
      *
      * @return This instance of the class
      */
@@ -167,9 +190,8 @@ public class DriveInputProcessor {
     }
 
     /**
-     * Applies a low pass filter to {@link #processedSpeed} using a {@link
-     * edu.wpi.first.math.filter.LinearFilter} for each axis. This smooths out the velocity vector
-     * and reduces noise.
+     * Applies a low pass filter to {@link #processedSpeed} using a {@link LinearFilter} for each
+     * axis. This smooths out the velocity vector and reduces noise.
      *
      * @return This instance of the class
      */
@@ -182,8 +204,8 @@ public class DriveInputProcessor {
 
     /**
      * Update method that processes all filters and updates the filtered speed. This should be
-     * called within the start of the {@link edu.wpi.first.wpilibj2.command.Command#execute()}
-     * method of the command using DriveInputProcessor.
+     * called once per cycle in the Command using this processor, before retrieving the processed
+     * velocity vector via {@link #get()}.
      */
     public void update() {
         getDriverInputAsVelocity()

@@ -8,7 +8,12 @@ package com.stuypulse.robot.util.swerve;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 
-public class AlignmentUtil {
+public final class AlignmentUtil {
+    private AlignmentUtil() {
+        throw new UnsupportedOperationException(
+                "This is a utility class and cannot be instantiated");
+    }
+
     public static Rotation2d getTargetAlignmentAngle(Pose2d currentPose, Pose2d targetPose) {
         double atan =
                 Math.atan2(

@@ -11,7 +11,7 @@ import com.ctre.phoenix6.controls.PositionTorqueCurrentFOC;
 import com.ctre.phoenix6.controls.TorqueCurrentFOC;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
-import com.stuypulse.robot.util.logged.LoggedTalonFX.LoggedTalonFX;
+import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 import edu.wpi.first.units.measure.*;
 import edu.wpi.first.wpilibj.DigitalInput;
 

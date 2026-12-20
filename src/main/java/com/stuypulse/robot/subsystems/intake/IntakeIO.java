@@ -7,7 +7,7 @@ package com.stuypulse.robot.subsystems.intake;
 
 import static edu.wpi.first.units.Units.*;
 
-import com.stuypulse.robot.util.logged.LoggedTalonFX.TalonFXInputs;
+import com.stuypulse.robot.util.talonfx.logged.TalonFXInputs;
 import edu.wpi.first.units.measure.*;
 import org.littletonrobotics.junction.AutoLog;
 import org.littletonrobotics.junction.AutoLogOutput;

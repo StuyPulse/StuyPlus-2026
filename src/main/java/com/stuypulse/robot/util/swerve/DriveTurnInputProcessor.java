@@ -3,13 +3,15 @@
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
-package com.stuypulse.robot.util.swerve.swerveinput;
+package com.stuypulse.robot.util.swerve;
 
 import static edu.wpi.first.units.Units.*;
 
 import com.stuypulse.robot.constants.Settings;
+import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.filter.LinearFilter;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 /**
@@ -31,9 +33,11 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
  * </ul>
  *
  * <p>To use within a command, create an instance of this class and call the {@link #update()}
- * method in the {@link edu.wpi.first.wpilibj2.command.Command#execute()} method of the command.
+ * method in the start of the Command.
  *
  * <p>To get the processed speed, call the {@link #get()} method.
+ *
+ * @author Faizaan (https://github.com/Faizaan-J)
  */
 public class DriveTurnInputProcessor {
     private final CommandXboxController controller;
@@ -41,7 +45,7 @@ public class DriveTurnInputProcessor {
     private final double power;
 
     /** The max angular velocity in radians per second */
-    private final double maxAngularVelocity;
+    private final AngularVelocity maxAngularVelocity;
 
     private final LinearFilter lowPassFilter;
 
@@ -66,7 +70,7 @@ public class DriveTurnInputProcessor {
             CommandXboxController controller,
             double deadband,
             double power,
-            double maxAngularVelocity,
+            AngularVelocity maxAngularVelocity,
             double rc) {
         this.controller = controller;
         this.deadband = deadband;
@@ -76,6 +80,22 @@ public class DriveTurnInputProcessor {
         this.lowPassFilter = LinearFilter.singlePoleIIR(rc, Settings.DT.in(Seconds));
 
         this.processedAngularVelocity = 0;
+    }
+
+    /**
+     * Gets the default DriveInputProcessor based on settings from DriverConstants ({@link
+     * com.stuypulse.robot.constants.DriverConstants.Driver})
+     *
+     * @param controller Controller to read inputs from
+     * @return a DriveInputProcessor with default settings
+     */
+    public static DriveTurnInputProcessor getDefaultProcessor(CommandXboxController controller) {
+        return new DriveTurnInputProcessor(
+                controller,
+                Settings.Driver.Turn.DEADBAND,
+                Settings.Driver.Turn.POWER,
+                SwerveSettings.Constraints.MAX_ANGULAR_VEL,
+                Settings.Driver.Turn.RC);
     }
 
     /**
@@ -118,13 +138,14 @@ public class DriveTurnInputProcessor {
      * @return This instance of the class
      */
     private DriveTurnInputProcessor applyScalingToMaxAngularVelocity() {
-        this.processedAngularVelocity = this.processedAngularVelocity * maxAngularVelocity;
+        this.processedAngularVelocity =
+                this.processedAngularVelocity * maxAngularVelocity.in(RadiansPerSecond);
         return this;
     }
 
     /**
-     * Applies a low pass filter to {@link #processedAngularVelocity} using a {@link
-     * edu.wpi.first.math.filter.LinearFilter}. This smooths out the input and reduces noise.
+     * Applies a low pass filter to {@link #processedAngularVelocity} using a {@link LinearFilter}.
+     * This smooths out the input and reduces noise.
      *
      * @return This instance of the class
      */
@@ -135,8 +156,8 @@ public class DriveTurnInputProcessor {
 
     /**
      * Update method that processes all filters and updates the filtered angular velocity. This
-     * should be called within the {@link edu.wpi.first.wpilibj2.command.Command#execute()} method
-     * of the command using this DriveTurnInputProcessor.
+     * should be called once per cycle in the Command using this processor, before retrieving the
+     * processed angular velociy via {@link #get()}.
      */
     public void update() {
         getRightX()
@@ -151,7 +172,7 @@ public class DriveTurnInputProcessor {
      *
      * @return The processed angular velocity
      */
-    public double get() {
-        return processedAngularVelocity;
+    public AngularVelocity get() {
+        return RadiansPerSecond.of(processedAngularVelocity);
     }
 }

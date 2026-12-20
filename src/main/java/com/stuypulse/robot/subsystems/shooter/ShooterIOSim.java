@@ -8,9 +8,8 @@ package com.stuypulse.robot.subsystems.shooter;
 import static edu.wpi.first.units.Units.*;
 
 import com.stuypulse.robot.constants.Settings;
-import com.stuypulse.robot.util.simulation.RobotVisualizer;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
+import com.stuypulse.robot.util.talonfx.sim.SystemSim;
+import com.stuypulse.robot.util.talonfx.sim.TalonFXSimulation;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.FlywheelSim;
@@ -57,6 +56,5 @@ public class ShooterIOSim extends ShooterIOBase {
         shooterMotorCenter.refresh();
         shooterMotorLeft.refresh();
         super.updateInputs(inputs);
-        RobotVisualizer.getInstance().updateShooter(inputs.shooterMotorRightInputs.velocity);
     }
 }

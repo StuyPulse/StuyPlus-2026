@@ -16,7 +16,7 @@ import static edu.wpi.first.units.Units.Volts;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.stuypulse.robot.constants.Motors.TalonFXConfig;
+import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;
 import edu.wpi.first.units.VoltageUnit;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
@@ -142,8 +142,8 @@ public interface IntakeConstants {
     public interface IntakeMotorConfigs {
         TalonFXConfig PIVOT_CONFIG =
                 new TalonFXConfig()
-                        .withSupplyCurrentLimitAmps(30)
-                        .withStatorCurrentLimitAmps(40)
+                        .withSupplyCurrentLimit(30)
+                        .withStatorCurrentLimit(40)
                         .withInvertedValue( // not necessarily true, get inverted val
                                 InvertedValue.Clockwise_Positive)
                         .withNeutralMode(NeutralModeValue.Brake)
@@ -174,7 +174,7 @@ public interface IntakeConstants {
 
         TalonFXConfig LEFT_ROLLER_CONFIG = // TODO: apply later
                 new TalonFXConfig()
-                        .withStatorCurrentLimitAmps(50)
+                        .withStatorCurrentLimit(50)
                         .withInvertedValue( // not necessarily true, get inverted val
                                 InvertedValue.CounterClockwise_Positive)
                         .withNeutralMode(NeutralModeValue.Coast)
@@ -183,7 +183,7 @@ public interface IntakeConstants {
 
         TalonFXConfig RIGHT_ROLLER_CONFIG = // TODO: apply later
                 new TalonFXConfig()
-                        .withStatorCurrentLimitAmps(50)
+                        .withStatorCurrentLimit(50)
                         .withInvertedValue(InvertedValue.Clockwise_Positive)
                         .withNeutralMode(NeutralModeValue.Coast)
                         .withSensorToMechanismRatio(

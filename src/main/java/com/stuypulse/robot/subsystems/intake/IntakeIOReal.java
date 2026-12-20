@@ -5,7 +5,7 @@
 /***************************************************************/
 package com.stuypulse.robot.subsystems.intake;
 
-import com.stuypulse.robot.util.logged.LoggedTalonFX.LoggedTalonFX;
+import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 
 public class IntakeIOReal extends IntakeIOBase {
     public IntakeIOReal() {

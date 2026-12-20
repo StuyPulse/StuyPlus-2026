@@ -5,11 +5,9 @@
 /***************************************************************/
 package com.stuypulse.robot.commands.swerve.driveAligned;
 
-import com.stuypulse.robot.constants.Settings.Driver.Drive;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
-import com.stuypulse.robot.subsystems.swerve.SwerveConstants;
 import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveGains;
-import com.stuypulse.robot.util.swerve.swerveinput.DriveInputProcessor;
+import com.stuypulse.robot.util.swerve.DriveInputProcessor;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -32,14 +30,7 @@ public class SwerveDriveDriveWhileAligned extends Command {
     private final PIDController headingController;
 
     public SwerveDriveDriveWhileAligned(CommandXboxController driver, Supplier<Pose2d> targetPose) {
-        this.speed =
-                new DriveInputProcessor(
-                        driver,
-                        Drive.DEADBAND,
-                        Drive.POWER,
-                        SwerveConstants.SwerveSettings.Constraints.MAX_VELOCITY_M_PER_S,
-                        SwerveConstants.SwerveSettings.Constraints.MAX_ACCEL_M_PER_S_SQUARED,
-                        Drive.RC);
+        this.speed = DriveInputProcessor.getDefaultProcessor(driver);
         this.driver = driver;
         this.targetPose = targetPose;
         this.headingController =

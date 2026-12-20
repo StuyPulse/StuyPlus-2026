@@ -10,12 +10,8 @@ import com.stuypulse.robot.commands.shooter.ShooterSetShoot;
 import com.stuypulse.robot.commands.vision.SetMegaTagMode;
 import com.stuypulse.robot.commands.vision.SetVisionEnabled;
 import com.stuypulse.robot.constants.Settings;
-import com.stuypulse.robot.subsystems.swerve.Swerve;
 import com.stuypulse.robot.subsystems.vision.VisionIO.MegaTagMode;
 import com.stuypulse.robot.util.FullSubsystem;
-import com.stuypulse.robot.util.LoggedSignals;
-import com.stuypulse.robot.util.simulation.RobotVisualizer;
-import com.stuypulse.robot.util.simulation.SimulationConstants;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
@@ -99,8 +95,6 @@ public class Robot extends LoggedRobot {
     /** This function is called every 20ms, regardless of the robot mode. */
     @Override
     public void robotPeriodic() {
-        LoggedSignals.refreshAll();
-
         CommandScheduler.getInstance().run();
         FullSubsystem.runAllPeriodicAfterScheduler();
     }
@@ -111,17 +105,11 @@ public class Robot extends LoggedRobot {
 
     /** This method is called when the robot first starts in simulation mode. */
     @Override
-    public void simulationInit() {
-        // start off in a convenient spot
-        Swerve.getInstance().resetPose(SimulationConstants.ROBOTS_STARTING_POSITIONS[0]);
-    }
+    public void simulationInit() {}
 
     /** This method is called every 20ms during simulation mode. */
     @Override
-    public void simulationPeriodic() {
-        // Simulation.getInstance().update();
-        RobotVisualizer.getInstance().update();
-    }
+    public void simulationPeriodic() {}
 
     /*********************/
     /*** DISABLED MODE ***/

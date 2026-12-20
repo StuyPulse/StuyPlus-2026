@@ -5,13 +5,12 @@
 /***************************************************************/
 package com.stuypulse.robot.commands.swerve;
 
+import static edu.wpi.first.units.Units.RadiansPerSecond;
+
 import com.stuypulse.robot.Robot;
-import com.stuypulse.robot.constants.Settings.Driver.Drive;
-import com.stuypulse.robot.constants.Settings.Driver.Turn;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
-import com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings;
-import com.stuypulse.robot.util.swerve.swerveinput.DriveInputProcessor;
-import com.stuypulse.robot.util.swerve.swerveinput.DriveTurnInputProcessor;
+import com.stuypulse.robot.util.swerve.DriveInputProcessor;
+import com.stuypulse.robot.util.swerve.DriveTurnInputProcessor;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -30,21 +29,8 @@ public class SwerveDriveDrive extends Command {
 
     public SwerveDriveDrive(CommandXboxController driver) {
         swerve = Swerve.getInstance();
-        this.speed =
-                new DriveInputProcessor(
-                        driver,
-                        Drive.DEADBAND,
-                        Drive.POWER,
-                        SwerveSettings.Constraints.MAX_VELOCITY_M_PER_S,
-                        SwerveSettings.Constraints.MAX_ACCEL_M_PER_S_SQUARED,
-                        Drive.RC);
-        turn =
-                new DriveTurnInputProcessor(
-                        driver,
-                        Turn.DEADBAND,
-                        Turn.POWER,
-                        SwerveSettings.Constraints.MAX_ANGULAR_VEL_RAD_PER_S,
-                        Turn.RC);
+        this.speed = DriveInputProcessor.getDefaultProcessor(driver);
+        turn = DriveTurnInputProcessor.getDefaultProcessor(driver);
         this.driver = driver;
         addRequirements(swerve);
     }
@@ -59,7 +45,8 @@ public class SwerveDriveDrive extends Command {
         turn.update();
 
         ChassisSpeeds speeds =
-                new ChassisSpeeds(speed.get().getX(), speed.get().getY(), -turn.get());
+                new ChassisSpeeds(
+                        speed.get().getX(), speed.get().getY(), -turn.get().in(RadiansPerSecond));
 
         boolean isFlipped = !Robot.isBlue();
 

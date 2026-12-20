@@ -7,8 +7,8 @@ package com.stuypulse.robot.subsystems.handoff;
 
 import com.stuypulse.robot.constants.Settings;
 import com.stuypulse.robot.subsystems.feeder.FeederConstants;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
+import com.stuypulse.robot.util.talonfx.sim.SystemSim;
+import com.stuypulse.robot.util.talonfx.sim.TalonFXSimulation;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
