@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.intake, interface: IntakeConstants, interface: IntakeGains">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732127428" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1798403740744" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -18,191 +18,211 @@
 <span class="source-line-no">005</span><span id="line-5">/***************************************************************/</span>
 <span class="source-line-no">006</span><span id="line-6">package com.stuypulse.robot.subsystems.intake;</span>
 <span class="source-line-no">007</span><span id="line-7"></span>
-<span class="source-line-no">008</span><span id="line-8">import static edu.wpi.first.units.Units.Amps;</span>
-<span class="source-line-no">009</span><span id="line-9">import static edu.wpi.first.units.Units.Degrees;</span>
-<span class="source-line-no">010</span><span id="line-10">import static edu.wpi.first.units.Units.KilogramSquareMeters;</span>
-<span class="source-line-no">011</span><span id="line-11">import static edu.wpi.first.units.Units.Meters;</span>
-<span class="source-line-no">012</span><span id="line-12">import static edu.wpi.first.units.Units.Second;</span>
-<span class="source-line-no">013</span><span id="line-13">import static edu.wpi.first.units.Units.Seconds;</span>
-<span class="source-line-no">014</span><span id="line-14">import static edu.wpi.first.units.Units.Volts;</span>
-<span class="source-line-no">015</span><span id="line-15"></span>
-<span class="source-line-no">016</span><span id="line-16">import com.ctre.phoenix6.signals.GravityTypeValue;</span>
-<span class="source-line-no">017</span><span id="line-17">import com.ctre.phoenix6.signals.InvertedValue;</span>
-<span class="source-line-no">018</span><span id="line-18">import com.ctre.phoenix6.signals.NeutralModeValue;</span>
-<span class="source-line-no">019</span><span id="line-19">import com.stuypulse.robot.constants.Motors.TalonFXConfig;</span>
-<span class="source-line-no">020</span><span id="line-20">import edu.wpi.first.units.VoltageUnit;</span>
-<span class="source-line-no">021</span><span id="line-21">import edu.wpi.first.units.measure.Angle;</span>
-<span class="source-line-no">022</span><span id="line-22">import edu.wpi.first.units.measure.Current;</span>
-<span class="source-line-no">023</span><span id="line-23">import edu.wpi.first.units.measure.Distance;</span>
-<span class="source-line-no">024</span><span id="line-24">import edu.wpi.first.units.measure.MomentOfInertia;</span>
-<span class="source-line-no">025</span><span id="line-25">import edu.wpi.first.units.measure.Time;</span>
-<span class="source-line-no">026</span><span id="line-26">import edu.wpi.first.units.measure.Velocity;</span>
-<span class="source-line-no">027</span><span id="line-27">import edu.wpi.first.units.measure.Voltage;</span>
-<span class="source-line-no">028</span><span id="line-28">import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;</span>
-<span class="source-line-no">029</span><span id="line-29">import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;</span>
-<span class="source-line-no">030</span><span id="line-30"></span>
-<span class="source-line-no">031</span><span id="line-31">public interface IntakeConstants {</span>
-<span class="source-line-no">032</span><span id="line-32">    public interface IntakeSettings {</span>
-<span class="source-line-no">033</span><span id="line-33">        public interface Pivot {</span>
-<span class="source-line-no">034</span><span id="line-34"></span>
-<span class="source-line-no">035</span><span id="line-35">            // state angles</span>
-<span class="source-line-no">036</span><span id="line-36">            // TODO:Get new pivot angles</span>
-<span class="source-line-no">037</span><span id="line-37">            Angle INITIAL_ANGLE = Degrees.of(-102);</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">            Angle STOW_ANGLE = Degrees.of(-102);</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">            Angle DEPLOY_ANGLE = Degrees.of(-22);</span>
+<span class="source-line-no">008</span><span id="line-8">import static edu.wpi.first.units.Units.*;</span>
+<span class="source-line-no">009</span><span id="line-9"></span>
+<span class="source-line-no">010</span><span id="line-10">import com.ctre.phoenix6.signals.GravityTypeValue;</span>
+<span class="source-line-no">011</span><span id="line-11">import com.ctre.phoenix6.signals.InvertedValue;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.ctre.phoenix6.signals.NeutralModeValue;</span>
+<span class="source-line-no">013</span><span id="line-13">import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;</span>
+<span class="source-line-no">014</span><span id="line-14">import edu.wpi.first.math.geometry.Rotation3d;</span>
+<span class="source-line-no">015</span><span id="line-15">import edu.wpi.first.math.geometry.Transform3d;</span>
+<span class="source-line-no">016</span><span id="line-16">import edu.wpi.first.math.util.Units;</span>
+<span class="source-line-no">017</span><span id="line-17">import edu.wpi.first.units.VoltageUnit;</span>
+<span class="source-line-no">018</span><span id="line-18">import edu.wpi.first.units.measure.*;</span>
+<span class="source-line-no">019</span><span id="line-19">import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;</span>
+<span class="source-line-no">020</span><span id="line-20">import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;</span>
+<span class="source-line-no">021</span><span id="line-21"></span>
+<span class="source-line-no">022</span><span id="line-22">public interface IntakeConstants {</span>
+<span class="source-line-no">023</span><span id="line-23">    public interface IntakeSettings {</span>
+<span class="source-line-no">024</span><span id="line-24">        public interface Pivot {</span>
+<span class="source-line-no">025</span><span id="line-25"></span>
+<span class="source-line-no">026</span><span id="line-26">            // state angles</span>
+<span class="source-line-no">027</span><span id="line-27">            // TODO:Get new pivot angles</span>
+<span class="source-line-no">028</span><span id="line-28">            Angle INITIAL_ANGLE = Degrees.of(-102);</span>
+<span class="source-line-no">029</span><span id="line-29"></span>
+<span class="source-line-no">030</span><span id="line-30">            Angle STOW_ANGLE = Degrees.of(-102);</span>
+<span class="source-line-no">031</span><span id="line-31"></span>
+<span class="source-line-no">032</span><span id="line-32">            Angle DEPLOY_ANGLE = Degrees.of(-22);</span>
+<span class="source-line-no">033</span><span id="line-33"></span>
+<span class="source-line-no">034</span><span id="line-34">            Angle AGITATE_UP_ANGLE = Degrees.of(-62);</span>
+<span class="source-line-no">035</span><span id="line-35"></span>
+<span class="source-line-no">036</span><span id="line-36">            Angle DIGEST_ANGLE = Degrees.of(-92);</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">            Angle AGITATE_DOWN_ANGLE = Degrees.of(-22);</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">            // misc</span>
+<span class="source-line-no">041</span><span id="line-41">            Angle ANGLE_TOLERANCE = Degrees.of(0.5);</span>
 <span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">            Angle AGITATE_UP_ANGLE = Degrees.of(-62);</span>
+<span class="source-line-no">043</span><span id="line-43">            Angle PUSHDOWN_THRESHOLD = Degrees.of(-30);</span>
 <span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">            Angle DIGEST_ANGLE = Degrees.of(-92);</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">            Angle AGITATE_DOWN_ANGLE = Degrees.of(-22);</span>
+<span class="source-line-no">045</span><span id="line-45">            LoggedNetworkNumber PUSHDOWN_CURRENT =</span>
+<span class="source-line-no">046</span><span id="line-46">                    new LoggedNetworkNumber(</span>
+<span class="source-line-no">047</span><span id="line-47">                            "/Tuning/Intake/Pivot/Pushdown Current Tuning Amps", 13.0);</span>
 <span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">            // misc</span>
-<span class="source-line-no">050</span><span id="line-50">            Angle ANGLE_TOLERANCE = Degrees.of(0.5);</span>
+<span class="source-line-no">049</span><span id="line-49">            // amps</span>
+<span class="source-line-no">050</span><span id="line-50">            Current STALL_CURRENT = Amps.of(25);</span>
 <span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">            Angle PUSHDOWN_THRESHOLD = Degrees.of(-30);</span>
-<span class="source-line-no">053</span><span id="line-53"></span>
-<span class="source-line-no">054</span><span id="line-54">            LoggedNetworkNumber PUSHDOWN_CURRENT =</span>
-<span class="source-line-no">055</span><span id="line-55">                    new LoggedNetworkNumber(</span>
-<span class="source-line-no">056</span><span id="line-56">                            "/Tuning/Intake/Pivot/Pushdown Current Tuning Amps", 13.0);</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">            // amps</span>
-<span class="source-line-no">059</span><span id="line-59">            Current STALL_CURRENT = Amps.of(25);</span>
-<span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">            // TODO: set this up?</span>
-<span class="source-line-no">062</span><span id="line-62">            Time STALL_DEBOUNCE_SEC = Seconds.of(0.0);</span>
-<span class="source-line-no">063</span><span id="line-63"></span>
-<span class="source-line-no">064</span><span id="line-64">            Voltage HOMING_DOWN_VOLTAGE = Volts.of(3);</span>
-<span class="source-line-no">065</span><span id="line-65"></span>
-<span class="source-line-no">066</span><span id="line-66">            // sysid</span>
-<span class="source-line-no">067</span><span id="line-67">            Velocity&lt;VoltageUnit&gt; RAMP_RATE = Volts.of(1).per(Second);</span>
+<span class="source-line-no">052</span><span id="line-52">            // TODO: set this up?</span>
+<span class="source-line-no">053</span><span id="line-53">            Time STALL_DEBOUNCE_SEC = Seconds.of(0.0);</span>
+<span class="source-line-no">054</span><span id="line-54"></span>
+<span class="source-line-no">055</span><span id="line-55">            Voltage HOMING_DOWN_VOLTAGE = Volts.of(3);</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">            // sysid</span>
+<span class="source-line-no">058</span><span id="line-58">            Velocity&lt;VoltageUnit&gt; RAMP_RATE = Volts.of(1).per(Second);</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">            Voltage STEP_VOLTAGE = Volts.of(1);</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">            // sim</span>
+<span class="source-line-no">063</span><span id="line-63">            Angle MIN_ANGLE = STOW_ANGLE;</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">            Angle MAX_ANGLE = DEPLOY_ANGLE;</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">            double GEAR_RATIO = 60.0;</span>
 <span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">            Voltage STEP_VOLTAGE = Volts.of(1);</span>
+<span class="source-line-no">069</span><span id="line-69">            Distance PIVOT_ARM_LENGTH = Meters.of(0.1439822);</span>
 <span class="source-line-no">070</span><span id="line-70"></span>
-<span class="source-line-no">071</span><span id="line-71">            // sim</span>
-<span class="source-line-no">072</span><span id="line-72">            Angle MIN_ANGLE = Degrees.of(0);</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">            Angle MAX_ANGLE = Degrees.of(-102.0);</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">            double GEAR_RATIO = 60.0;</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">            Distance PIVOT_ARM_LENGTH = Meters.of(0.1439822);</span>
+<span class="source-line-no">071</span><span id="line-71">            Mass PIVOT_ARM_MASS = Pounds.of(15); // very rough estimate</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">            // mass in kg</span>
+<span class="source-line-no">074</span><span id="line-74">            MomentOfInertia MOI =</span>
+<span class="source-line-no">075</span><span id="line-75">                    KilogramSquareMeters.of(</span>
+<span class="source-line-no">076</span><span id="line-76">                            SingleJointedArmSim.estimateMOI(</span>
+<span class="source-line-no">077</span><span id="line-77">                                    PIVOT_ARM_LENGTH.in(Meters), PIVOT_ARM_MASS.in(Kilograms)));</span>
+<span class="source-line-no">078</span><span id="line-78">        }</span>
 <span class="source-line-no">079</span><span id="line-79"></span>
-<span class="source-line-no">080</span><span id="line-80">            // mass in kg</span>
-<span class="source-line-no">081</span><span id="line-81">            MomentOfInertia MOI =</span>
-<span class="source-line-no">082</span><span id="line-82">                    KilogramSquareMeters.of(</span>
-<span class="source-line-no">083</span><span id="line-83">                            SingleJointedArmSim.estimateMOI(PIVOT_ARM_LENGTH.in(Meters), 1));</span>
-<span class="source-line-no">084</span><span id="line-84">        }</span>
+<span class="source-line-no">080</span><span id="line-80">        public interface Roller {</span>
+<span class="source-line-no">081</span><span id="line-81"></span>
+<span class="source-line-no">082</span><span id="line-82">            Current STALL_CURRENT = Amps.of(15);</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">            Time STALL_DEBOUNCE_SEC = Seconds.of(0.15);</span>
 <span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">        public interface Roller {</span>
+<span class="source-line-no">086</span><span id="line-86">            double GEAR_RATIO = 16.0 / 27.0;</span>
 <span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">            Current STALL_CURRENT = Amps.of(15);</span>
+<span class="source-line-no">088</span><span id="line-88">            MomentOfInertia J = KilogramSquareMeters.of(0.001);</span>
 <span class="source-line-no">089</span><span id="line-89"></span>
-<span class="source-line-no">090</span><span id="line-90">            Time STALL_DEBOUNCE_SEC = Seconds.of(0.15);</span>
+<span class="source-line-no">090</span><span id="line-90">            double IDLE_DUTY_CYCLE = 0;</span>
 <span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">            double GEAR_RATIO = 16.0 / 27.0;</span>
+<span class="source-line-no">092</span><span id="line-92">            double INTAKE_DUTY_CYCLE = 1;</span>
 <span class="source-line-no">093</span><span id="line-93"></span>
-<span class="source-line-no">094</span><span id="line-94">            MomentOfInertia J = KilogramSquareMeters.of(0.001);</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">            double IDLE_DUTY_CYCLE = 0;</span>
+<span class="source-line-no">094</span><span id="line-94">            double OUTTAKE_DUTY_CYCLE = -1;</span>
+<span class="source-line-no">095</span><span id="line-95">        }</span>
+<span class="source-line-no">096</span><span id="line-96">    }</span>
 <span class="source-line-no">097</span><span id="line-97"></span>
-<span class="source-line-no">098</span><span id="line-98">            double INTAKE_DUTY_CYCLE = 1;</span>
-<span class="source-line-no">099</span><span id="line-99"></span>
-<span class="source-line-no">100</span><span id="line-100">            double OUTTAKE_DUTY_CYCLE = -1;</span>
-<span class="source-line-no">101</span><span id="line-101">        }</span>
-<span class="source-line-no">102</span><span id="line-102">    }</span>
-<span class="source-line-no">103</span><span id="line-103"></span>
-<span class="source-line-no">104</span><span id="line-104">    public interface IntakeGains {</span>
-<span class="source-line-no">105</span><span id="line-105"></span>
-<span class="source-line-no">106</span><span id="line-106">        // pivot gains</span>
-<span class="source-line-no">107</span><span id="line-107">        double kP = 300; // 300</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">        double kI = 0;</span>
+<span class="source-line-no">098</span><span id="line-98">    public interface IntakeSimulationSettings {</span>
+<span class="source-line-no">099</span><span id="line-99">        Angle STOW_ANGLE = IntakeSettings.Pivot.DEPLOY_ANGLE.plus(Degrees.of(-142.71));</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">        Transform3d PIVOT_OFFSET =</span>
+<span class="source-line-no">102</span><span id="line-102">                new Transform3d(</span>
+<span class="source-line-no">103</span><span id="line-103">                        0.31,</span>
+<span class="source-line-no">104</span><span id="line-104">                        0.0,</span>
+<span class="source-line-no">105</span><span id="line-105">                        0.23,</span>
+<span class="source-line-no">106</span><span id="line-106">                        new Rotation3d(</span>
+<span class="source-line-no">107</span><span id="line-107">                                Units.degreesToRadians(99.15),</span>
+<span class="source-line-no">108</span><span id="line-108">                                Units.degreesToRadians(0),</span>
+<span class="source-line-no">109</span><span id="line-109">                                Units.degreesToRadians(90)));</span>
 <span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">        double kD = 75;</span>
+<span class="source-line-no">111</span><span id="line-111">        double PIVOT_END_X = 0;</span>
 <span class="source-line-no">112</span><span id="line-112"></span>
-<span class="source-line-no">113</span><span id="line-113">        Current kS = Amps.of(0);</span>
-<span class="source-line-no">114</span><span id="line-114"></span>
-<span class="source-line-no">115</span><span id="line-115">        Current kV = Amps.of(0);</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">        Current kA = Amps.of(0);</span>
-<span class="source-line-no">118</span><span id="line-118"></span>
-<span class="source-line-no">119</span><span id="line-119">        Current kG = Amps.of(-12);</span>
-<span class="source-line-no">120</span><span id="line-120"></span>
-<span class="source-line-no">121</span><span id="line-121">        public interface Digestion {</span>
-<span class="source-line-no">122</span><span id="line-122"></span>
-<span class="source-line-no">123</span><span id="line-123">            double kP = 325;</span>
-<span class="source-line-no">124</span><span id="line-124"></span>
-<span class="source-line-no">125</span><span id="line-125">            double kI = 0;</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">            // TODO: tune</span>
-<span class="source-line-no">128</span><span id="line-128">            double kD = 75;</span>
-<span class="source-line-no">129</span><span id="line-129">        }</span>
-<span class="source-line-no">130</span><span id="line-130">    }</span>
-<span class="source-line-no">131</span><span id="line-131"></span>
-<span class="source-line-no">132</span><span id="line-132">    public interface IntakeDeviceIds {</span>
-<span class="source-line-no">133</span><span id="line-133">        int PIVOT_LIMIT_SWITCH = 0;</span>
+<span class="source-line-no">113</span><span id="line-113">        Transform3d HOPPER_OFFSET =</span>
+<span class="source-line-no">114</span><span id="line-114">                new Transform3d(</span>
+<span class="source-line-no">115</span><span id="line-115">                        -0.06,</span>
+<span class="source-line-no">116</span><span id="line-116">                        0,</span>
+<span class="source-line-no">117</span><span id="line-117">                        0.25,</span>
+<span class="source-line-no">118</span><span id="line-118">                        new Rotation3d(Units.degreesToRadians(90), 0, Units.degreesToRadians(90)));</span>
+<span class="source-line-no">119</span><span id="line-119">        double MIN_HOPPER_X = -0.12;</span>
+<span class="source-line-no">120</span><span id="line-120">        double EXPANDED_HOPPER_X = 0.082;</span>
+<span class="source-line-no">121</span><span id="line-121">        double EXPANDED_TOLERANCE = 0.03;</span>
+<span class="source-line-no">122</span><span id="line-122">    }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">    public interface IntakeGains {</span>
+<span class="source-line-no">125</span><span id="line-125"></span>
+<span class="source-line-no">126</span><span id="line-126">        // pivot gains</span>
+<span class="source-line-no">127</span><span id="line-127">        double kP = 300; // 300</span>
+<span class="source-line-no">128</span><span id="line-128"></span>
+<span class="source-line-no">129</span><span id="line-129">        double kI = 0;</span>
+<span class="source-line-no">130</span><span id="line-130"></span>
+<span class="source-line-no">131</span><span id="line-131">        double kD = 75;</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">        Current kS = Amps.of(0);</span>
 <span class="source-line-no">134</span><span id="line-134"></span>
-<span class="source-line-no">135</span><span id="line-135">        int INTAKE_ROLLER_MOTOR_LEFT = 22;</span>
+<span class="source-line-no">135</span><span id="line-135">        Current kV = Amps.of(0);</span>
 <span class="source-line-no">136</span><span id="line-136"></span>
-<span class="source-line-no">137</span><span id="line-137">        int INTAKE_ROLLER_MOTOR_RIGHT = 17;</span>
+<span class="source-line-no">137</span><span id="line-137">        Current kA = Amps.of(0);</span>
 <span class="source-line-no">138</span><span id="line-138"></span>
-<span class="source-line-no">139</span><span id="line-139">        int INTAKE_PIVOT_MOTOR = 10;</span>
-<span class="source-line-no">140</span><span id="line-140">    }</span>
-<span class="source-line-no">141</span><span id="line-141"></span>
-<span class="source-line-no">142</span><span id="line-142">    public interface IntakeMotorConfigs {</span>
-<span class="source-line-no">143</span><span id="line-143">        TalonFXConfig PIVOT_CONFIG =</span>
-<span class="source-line-no">144</span><span id="line-144">                new TalonFXConfig()</span>
-<span class="source-line-no">145</span><span id="line-145">                        .withSupplyCurrentLimitAmps(30)</span>
-<span class="source-line-no">146</span><span id="line-146">                        .withStatorCurrentLimitAmps(40)</span>
-<span class="source-line-no">147</span><span id="line-147">                        .withInvertedValue( // not necessarily true, get inverted val</span>
-<span class="source-line-no">148</span><span id="line-148">                                InvertedValue.Clockwise_Positive)</span>
-<span class="source-line-no">149</span><span id="line-149">                        .withNeutralMode(NeutralModeValue.Brake)</span>
-<span class="source-line-no">150</span><span id="line-150">                        .withSensorToMechanismRatio(IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO)</span>
-<span class="source-line-no">151</span><span id="line-151">                        .withGravityType(GravityTypeValue.Arm_Cosine)</span>
-<span class="source-line-no">152</span><span id="line-152">                        .withPIDConstants(</span>
-<span class="source-line-no">153</span><span id="line-153">                                IntakeConstants.IntakeGains.kP,</span>
-<span class="source-line-no">154</span><span id="line-154">                                IntakeConstants.IntakeGains.kI,</span>
-<span class="source-line-no">155</span><span id="line-155">                                IntakeConstants.IntakeGains.kD,</span>
-<span class="source-line-no">156</span><span id="line-156">                                0)</span>
-<span class="source-line-no">157</span><span id="line-157">                        .withFFConstants(</span>
-<span class="source-line-no">158</span><span id="line-158">                                IntakeConstants.IntakeGains.kS.in(Amps),</span>
-<span class="source-line-no">159</span><span id="line-159">                                IntakeConstants.IntakeGains.kA.in(Amps),</span>
-<span class="source-line-no">160</span><span id="line-160">                                IntakeConstants.IntakeGains.kV.in(Amps),</span>
-<span class="source-line-no">161</span><span id="line-161">                                IntakeConstants.IntakeGains.kG.in(Amps), // regular constants</span>
-<span class="source-line-no">162</span><span id="line-162">                                0)</span>
-<span class="source-line-no">163</span><span id="line-163">                        .withPIDConstants(</span>
-<span class="source-line-no">164</span><span id="line-164">                                IntakeConstants.IntakeGains.Digestion.kP,</span>
-<span class="source-line-no">165</span><span id="line-165">                                IntakeConstants.IntakeGains.Digestion.kI,</span>
-<span class="source-line-no">166</span><span id="line-166">                                IntakeConstants.IntakeGains.Digestion.kD,</span>
-<span class="source-line-no">167</span><span id="line-167">                                1)</span>
-<span class="source-line-no">168</span><span id="line-168">                        .withFFConstants(</span>
-<span class="source-line-no">169</span><span id="line-169">                                IntakeConstants.IntakeGains.kS.in(Amps),</span>
-<span class="source-line-no">170</span><span id="line-170">                                IntakeConstants.IntakeGains.kA.in(Amps),</span>
-<span class="source-line-no">171</span><span id="line-171">                                IntakeConstants.IntakeGains.kV.in(Amps),</span>
-<span class="source-line-no">172</span><span id="line-172">                                IntakeConstants.IntakeGains.kG.in(Amps), // digestion constants</span>
-<span class="source-line-no">173</span><span id="line-173">                                1);</span>
-<span class="source-line-no">174</span><span id="line-174"></span>
-<span class="source-line-no">175</span><span id="line-175">        TalonFXConfig LEFT_ROLLER_CONFIG = // TODO: apply later</span>
-<span class="source-line-no">176</span><span id="line-176">                new TalonFXConfig()</span>
-<span class="source-line-no">177</span><span id="line-177">                        .withStatorCurrentLimitAmps(50)</span>
-<span class="source-line-no">178</span><span id="line-178">                        .withInvertedValue( // not necessarily true, get inverted val</span>
-<span class="source-line-no">179</span><span id="line-179">                                InvertedValue.CounterClockwise_Positive)</span>
-<span class="source-line-no">180</span><span id="line-180">                        .withNeutralMode(NeutralModeValue.Coast)</span>
-<span class="source-line-no">181</span><span id="line-181">                        .withSensorToMechanismRatio(</span>
-<span class="source-line-no">182</span><span id="line-182">                                IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);</span>
-<span class="source-line-no">183</span><span id="line-183"></span>
-<span class="source-line-no">184</span><span id="line-184">        TalonFXConfig RIGHT_ROLLER_CONFIG = // TODO: apply later</span>
-<span class="source-line-no">185</span><span id="line-185">                new TalonFXConfig()</span>
-<span class="source-line-no">186</span><span id="line-186">                        .withStatorCurrentLimitAmps(50)</span>
-<span class="source-line-no">187</span><span id="line-187">                        .withInvertedValue(InvertedValue.Clockwise_Positive)</span>
-<span class="source-line-no">188</span><span id="line-188">                        .withNeutralMode(NeutralModeValue.Coast)</span>
-<span class="source-line-no">189</span><span id="line-189">                        .withSensorToMechanismRatio(</span>
-<span class="source-line-no">190</span><span id="line-190">                                IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);</span>
-<span class="source-line-no">191</span><span id="line-191">    }</span>
-<span class="source-line-no">192</span><span id="line-192">}</span>
+<span class="source-line-no">139</span><span id="line-139">        Current kG = Amps.of(-12);</span>
+<span class="source-line-no">140</span><span id="line-140"></span>
+<span class="source-line-no">141</span><span id="line-141">        public interface Digestion {</span>
+<span class="source-line-no">142</span><span id="line-142"></span>
+<span class="source-line-no">143</span><span id="line-143">            double kP = 325;</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">            double kI = 0;</span>
+<span class="source-line-no">146</span><span id="line-146"></span>
+<span class="source-line-no">147</span><span id="line-147">            // TODO: tune</span>
+<span class="source-line-no">148</span><span id="line-148">            double kD = 75;</span>
+<span class="source-line-no">149</span><span id="line-149">        }</span>
+<span class="source-line-no">150</span><span id="line-150">    }</span>
+<span class="source-line-no">151</span><span id="line-151"></span>
+<span class="source-line-no">152</span><span id="line-152">    public interface IntakeDeviceIds {</span>
+<span class="source-line-no">153</span><span id="line-153">        int PIVOT_LIMIT_SWITCH = 0;</span>
+<span class="source-line-no">154</span><span id="line-154"></span>
+<span class="source-line-no">155</span><span id="line-155">        int INTAKE_ROLLER_MOTOR_LEFT = 22;</span>
+<span class="source-line-no">156</span><span id="line-156"></span>
+<span class="source-line-no">157</span><span id="line-157">        int INTAKE_ROLLER_MOTOR_RIGHT = 17;</span>
+<span class="source-line-no">158</span><span id="line-158"></span>
+<span class="source-line-no">159</span><span id="line-159">        int INTAKE_PIVOT_MOTOR = 10;</span>
+<span class="source-line-no">160</span><span id="line-160">    }</span>
+<span class="source-line-no">161</span><span id="line-161"></span>
+<span class="source-line-no">162</span><span id="line-162">    public interface IntakeMotorConfigs {</span>
+<span class="source-line-no">163</span><span id="line-163">        TalonFXConfig PIVOT_CONFIG =</span>
+<span class="source-line-no">164</span><span id="line-164">                new TalonFXConfig()</span>
+<span class="source-line-no">165</span><span id="line-165">                        .withSupplyCurrentLimit(30)</span>
+<span class="source-line-no">166</span><span id="line-166">                        .withStatorCurrentLimit(40)</span>
+<span class="source-line-no">167</span><span id="line-167">                        .withInvertedValue( // not necessarily true, get inverted val</span>
+<span class="source-line-no">168</span><span id="line-168">                                InvertedValue.Clockwise_Positive)</span>
+<span class="source-line-no">169</span><span id="line-169">                        .withNeutralMode(NeutralModeValue.Brake)</span>
+<span class="source-line-no">170</span><span id="line-170">                        .withSensorToMechanismRatio(IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO)</span>
+<span class="source-line-no">171</span><span id="line-171">                        .withGravityType(GravityTypeValue.Arm_Cosine)</span>
+<span class="source-line-no">172</span><span id="line-172">                        .withPIDConstants(</span>
+<span class="source-line-no">173</span><span id="line-173">                                IntakeConstants.IntakeGains.kP,</span>
+<span class="source-line-no">174</span><span id="line-174">                                IntakeConstants.IntakeGains.kI,</span>
+<span class="source-line-no">175</span><span id="line-175">                                IntakeConstants.IntakeGains.kD,</span>
+<span class="source-line-no">176</span><span id="line-176">                                0)</span>
+<span class="source-line-no">177</span><span id="line-177">                        .withFFConstants(</span>
+<span class="source-line-no">178</span><span id="line-178">                                IntakeConstants.IntakeGains.kS.in(Amps),</span>
+<span class="source-line-no">179</span><span id="line-179">                                IntakeConstants.IntakeGains.kA.in(Amps),</span>
+<span class="source-line-no">180</span><span id="line-180">                                IntakeConstants.IntakeGains.kV.in(Amps),</span>
+<span class="source-line-no">181</span><span id="line-181">                                IntakeConstants.IntakeGains.kG.in(Amps), // regular constants</span>
+<span class="source-line-no">182</span><span id="line-182">                                0)</span>
+<span class="source-line-no">183</span><span id="line-183">                        .withPIDConstants(</span>
+<span class="source-line-no">184</span><span id="line-184">                                IntakeConstants.IntakeGains.Digestion.kP,</span>
+<span class="source-line-no">185</span><span id="line-185">                                IntakeConstants.IntakeGains.Digestion.kI,</span>
+<span class="source-line-no">186</span><span id="line-186">                                IntakeConstants.IntakeGains.Digestion.kD,</span>
+<span class="source-line-no">187</span><span id="line-187">                                1)</span>
+<span class="source-line-no">188</span><span id="line-188">                        .withFFConstants(</span>
+<span class="source-line-no">189</span><span id="line-189">                                IntakeConstants.IntakeGains.kS.in(Amps),</span>
+<span class="source-line-no">190</span><span id="line-190">                                IntakeConstants.IntakeGains.kA.in(Amps),</span>
+<span class="source-line-no">191</span><span id="line-191">                                IntakeConstants.IntakeGains.kV.in(Amps),</span>
+<span class="source-line-no">192</span><span id="line-192">                                IntakeConstants.IntakeGains.kG.in(Amps), // digestion constants</span>
+<span class="source-line-no">193</span><span id="line-193">                                1);</span>
+<span class="source-line-no">194</span><span id="line-194"></span>
+<span class="source-line-no">195</span><span id="line-195">        TalonFXConfig LEFT_ROLLER_CONFIG = // TODO: apply later</span>
+<span class="source-line-no">196</span><span id="line-196">                new TalonFXConfig()</span>
+<span class="source-line-no">197</span><span id="line-197">                        .withStatorCurrentLimit(50)</span>
+<span class="source-line-no">198</span><span id="line-198">                        .withInvertedValue( // not necessarily true, get inverted val</span>
+<span class="source-line-no">199</span><span id="line-199">                                InvertedValue.CounterClockwise_Positive)</span>
+<span class="source-line-no">200</span><span id="line-200">                        .withNeutralMode(NeutralModeValue.Coast)</span>
+<span class="source-line-no">201</span><span id="line-201">                        .withSensorToMechanismRatio(</span>
+<span class="source-line-no">202</span><span id="line-202">                                IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);</span>
+<span class="source-line-no">203</span><span id="line-203"></span>
+<span class="source-line-no">204</span><span id="line-204">        TalonFXConfig RIGHT_ROLLER_CONFIG = // TODO: apply later</span>
+<span class="source-line-no">205</span><span id="line-205">                new TalonFXConfig()</span>
+<span class="source-line-no">206</span><span id="line-206">                        .withStatorCurrentLimit(50)</span>
+<span class="source-line-no">207</span><span id="line-207">                        .withInvertedValue(InvertedValue.Clockwise_Positive)</span>
+<span class="source-line-no">208</span><span id="line-208">                        .withNeutralMode(NeutralModeValue.Coast)</span>
+<span class="source-line-no">209</span><span id="line-209">                        .withSensorToMechanismRatio(</span>
+<span class="source-line-no">210</span><span id="line-210">                                IntakeConstants.IntakeSettings.Roller.GEAR_RATIO);</span>
+<span class="source-line-no">211</span><span id="line-211">    }</span>
+<span class="source-line-no">212</span><span id="line-212">}</span>
 
 
 

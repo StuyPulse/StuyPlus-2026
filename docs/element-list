@@ -9,7 +9,6 @@ com.stuypulse.robot.commands.intake
 com.stuypulse.robot.commands.shooter
 com.stuypulse.robot.commands.swerve
 com.stuypulse.robot.commands.swerve.driveAligned
-com.stuypulse.robot.commands.swerve.PIDtoPose
 com.stuypulse.robot.commands.vision
 com.stuypulse.robot.constants
 com.stuypulse.robot.subsystems.feeder
@@ -19,14 +18,11 @@ com.stuypulse.robot.subsystems.shooter
 com.stuypulse.robot.subsystems.swerve
 com.stuypulse.robot.subsystems.vision
 com.stuypulse.robot.util
-com.stuypulse.robot.util.logged
-com.stuypulse.robot.util.logged.LoggedTalonFX
 com.stuypulse.robot.util.shooter
-com.stuypulse.robot.util.simulation
-com.stuypulse.robot.util.simulation.TalonFXSimulation
 com.stuypulse.robot.util.swerve
-com.stuypulse.robot.util.swerve.swerveinput
-com.stuypulse.robot.util.vision
+com.stuypulse.robot.util.talonfx.config
+com.stuypulse.robot.util.talonfx.logged
+com.stuypulse.robot.util.talonfx.sim
 tools.PathplannerFlip.AutonFlip
 tools.PathplannerFlip.PathFlip
 tools.PathplannerSearch

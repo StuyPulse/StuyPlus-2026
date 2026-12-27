@@ -13,7 +13,7 @@
 <script type="text/javascript" src="../../../../../script.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-3.7.1.min.js"></script>
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1797732125081" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../javadocs.js"></script><script defer type="module" src="../../../../../svgs.js"></script><script defer type="module" src="../../../../../utils.js"></script><script defer type="module" src="../../../../../theme.js"></script><link rel="icon" href="../../../../../favicon.ico?t=1798403740462" type="image/x-icon"></head>
 <body class="class-declaration-page">
 <script type="text/javascript">var pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
@@ -31,7 +31,6 @@ loadScripts(document, 'script');</script>
 <li><a href="package-summary.html">Package</a></li>
 <li class="nav-bar-cell1-rev">Class</li>
 <li><a href="package-tree.html">Tree</a></li>
-<li><a href="../../../../../deprecated-list.html">Deprecated</a></li>
 <li><a href="../../../../../index-all.html">Index</a></li>
 <li><a href="../../../../../help-doc.html#class">Help</a></li>
 </ul>
@@ -89,17 +88,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final com.pathplanner.lib.path.PathConstraints</code></div>
 <div class="col-second even-row-color"><code><a href="#DEFAULT_CONSTRAINTS" class="member-name-link">DEFAULT_CONSTRAINTS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final double</code></div>
-<div class="col-second odd-row-color"><code><a href="#MAX_ACCEL_M_PER_S_SQUARED" class="member-name-link">MAX_ACCEL_M_PER_S_SQUARED</a></code></div>
+<div class="col-first odd-row-color"><code>static final edu.wpi.first.units.measure.LinearAcceleration</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_ACCEL" class="member-name-link">MAX_ACCEL</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final double</code></div>
-<div class="col-second even-row-color"><code><a href="#MAX_ANGULAR_ACCEL_RAD_PER_S" class="member-name-link">MAX_ANGULAR_ACCEL_RAD_PER_S</a></code></div>
+<div class="col-first even-row-color"><code>static final edu.wpi.first.units.measure.AngularAcceleration</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_ANGULAR_ACCEL" class="member-name-link">MAX_ANGULAR_ACCEL</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final double</code></div>
-<div class="col-second odd-row-color"><code><a href="#MAX_ANGULAR_VEL_RAD_PER_S" class="member-name-link">MAX_ANGULAR_VEL_RAD_PER_S</a></code></div>
+<div class="col-first odd-row-color"><code>static final edu.wpi.first.units.measure.AngularVelocity</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_ANGULAR_VEL" class="member-name-link">MAX_ANGULAR_VEL</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static final double</code></div>
-<div class="col-second even-row-color"><code><a href="#MAX_VELOCITY_M_PER_S" class="member-name-link">MAX_VELOCITY_M_PER_S</a></code></div>
+<div class="col-first even-row-color"><code>static final edu.wpi.first.units.measure.LinearVelocity</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_VELOCITY" class="member-name-link">MAX_VELOCITY</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -114,43 +113,27 @@ loadScripts(document, 'script');</script>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="MAX_VELOCITY_M_PER_S">
-<h3>MAX_VELOCITY_M_PER_S</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-26">MAX_VELOCITY_M_PER_S</a></span></div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../../../../constant-values.html#com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings.Constraints.MAX_VELOCITY_M_PER_S">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
+<section class="detail" id="MAX_VELOCITY">
+<h3>MAX_VELOCITY</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.LinearVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-26">MAX_VELOCITY</a></span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="MAX_ACCEL_M_PER_S_SQUARED">
-<h3>MAX_ACCEL_M_PER_S_SQUARED</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-29">MAX_ACCEL_M_PER_S_SQUARED</a></span></div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../../../../constant-values.html#com.stuypulse.robot.subsystems.swerve.SwerveConstants.SwerveSettings.Constraints.MAX_ACCEL_M_PER_S_SQUARED">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
+<section class="detail" id="MAX_ACCEL">
+<h3>MAX_ACCEL</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.LinearAcceleration</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-29">MAX_ACCEL</a></span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="MAX_ANGULAR_VEL_RAD_PER_S">
-<h3>MAX_ANGULAR_VEL_RAD_PER_S</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-31">MAX_ANGULAR_VEL_RAD_PER_S</a></span></div>
+<section class="detail" id="MAX_ANGULAR_VEL">
+<h3>MAX_ANGULAR_VEL</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.AngularVelocity</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-31">MAX_ANGULAR_VEL</a></span></div>
 </section>
 </li>
 <li>
-<section class="detail" id="MAX_ANGULAR_ACCEL_RAD_PER_S">
-<h3>MAX_ANGULAR_ACCEL_RAD_PER_S</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-33">MAX_ANGULAR_ACCEL_RAD_PER_S</a></span></div>
+<section class="detail" id="MAX_ANGULAR_ACCEL">
+<h3>MAX_ANGULAR_ACCEL</h3>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">edu.wpi.first.units.measure.AngularAcceleration</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/stuypulse/robot/subsystems/swerve/SwerveConstants.SwerveSettings.Constraints.html#line-33">MAX_ANGULAR_ACCEL</a></span></div>
 </section>
 </li>
 <li>

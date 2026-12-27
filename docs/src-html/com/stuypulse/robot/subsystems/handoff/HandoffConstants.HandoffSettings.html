@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.handoff, interface: HandoffConstants, interface: HandoffSettings">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732127320" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1798403740731" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -22,7 +22,7 @@
 <span class="source-line-no">009</span><span id="line-9"></span>
 <span class="source-line-no">010</span><span id="line-10">import com.ctre.phoenix6.signals.InvertedValue;</span>
 <span class="source-line-no">011</span><span id="line-11">import com.ctre.phoenix6.signals.NeutralModeValue;</span>
-<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.constants.Motors.TalonFXConfig;</span>
+<span class="source-line-no">012</span><span id="line-12">import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;</span>
 <span class="source-line-no">013</span><span id="line-13">import edu.wpi.first.units.measure.Voltage;</span>
 <span class="source-line-no">014</span><span id="line-14"></span>
 <span class="source-line-no">015</span><span id="line-15">public interface HandoffConstants {</span>
@@ -52,7 +52,7 @@
 <span class="source-line-no">039</span><span id="line-39"></span>
 <span class="source-line-no">040</span><span id="line-40">        TalonFXConfig HANDOFF_MOTOR_CONFIG =</span>
 <span class="source-line-no">041</span><span id="line-41">                new TalonFXConfig()</span>
-<span class="source-line-no">042</span><span id="line-42">                        .withStatorCurrentLimitAmps(80)</span>
+<span class="source-line-no">042</span><span id="line-42">                        .withStatorCurrentLimit(80)</span>
 <span class="source-line-no">043</span><span id="line-43">                        .withNeutralMode(NeutralModeValue.Brake)</span>
 <span class="source-line-no">044</span><span id="line-44">                        .withInvertedValue(InvertedValue.CounterClockwise_Positive)</span>
 <span class="source-line-no">045</span><span id="line-45">                        .withSensorToMechanismRatio(HandoffConstants.HandoffSettings.GEAR_RATIO);</span>

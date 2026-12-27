@@ -7,7 +7,7 @@
 <meta name="description" content="source: package: com.stuypulse.robot.subsystems.intake, class: Intake, enum: IntakeState">
 <meta name="generator" content="javadoc/SourceToHTMLConverter">
 <link rel="stylesheet" type="text/css" href="../../../../../../betterjdocs.css" title="Style">
-<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1797732127427" type="image/x-icon"></head>
+<script>!function(){let s=localStorage.getItem("theme")||"system",e=s;"system"===s&&(e=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),document.documentElement.setAttribute("data-theme",e)}();</script><script defer type="module" src="../../../../../../javadocs.js"></script><script defer type="module" src="../../../../../../svgs.js"></script><script defer type="module" src="../../../../../../utils.js"></script><script defer type="module" src="../../../../../../theme.js"></script><link rel="icon" href="../../../../../../favicon.ico?t=1798403740734" type="image/x-icon"></head>
 <body class="source-page">
 <main role="main">
 <div class="source-container">
@@ -71,7 +71,7 @@
 <span class="source-line-no">058</span><span id="line-58">    private final IntakeIOInputsAutoLogged inputs;</span>
 <span class="source-line-no">059</span><span id="line-59">    private final IntakeIOOutputs outputs;</span>
 <span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">    @AutoLogOutput(key = "States/Intake")</span>
+<span class="source-line-no">061</span><span id="line-61">    @AutoLogOutput(key = "Intake/State")</span>
 <span class="source-line-no">062</span><span id="line-62">    private IntakeState state;</span>
 <span class="source-line-no">063</span><span id="line-63"></span>
 <span class="source-line-no">064</span><span id="line-64">    private Intake(IntakeIO io) {</span>
@@ -296,7 +296,12 @@
 <span class="source-line-no">283</span><span id="line-283">        }</span>
 <span class="source-line-no">284</span><span id="line-284">        this.lastLeftRollerStalling = isLeftRollerStalling;</span>
 <span class="source-line-no">285</span><span id="line-285">    }</span>
-<span class="source-line-no">286</span><span id="line-286">}</span>
+<span class="source-line-no">286</span><span id="line-286"></span>
+<span class="source-line-no">287</span><span id="line-287">    @Override</span>
+<span class="source-line-no">288</span><span id="line-288">    public void simulationPeriodic() {</span>
+<span class="source-line-no">289</span><span id="line-289">        IntakeVisualizer.getInstance().update(inputs.pivotMotorInputs.position);</span>
+<span class="source-line-no">290</span><span id="line-290">    }</span>
+<span class="source-line-no">291</span><span id="line-291">}</span>
 
 
 
