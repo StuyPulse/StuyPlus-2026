@@ -58,7 +58,7 @@ public class Intake extends FullSubsystem {
     private final IntakeIOInputsAutoLogged inputs;
     private final IntakeIOOutputs outputs;
 
-    @AutoLogOutput(key = "States/Intake")
+    @AutoLogOutput(key = "Intake/State")
     private IntakeState state;
 
     private Intake(IntakeIO io) {

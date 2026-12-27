@@ -6,17 +6,16 @@
 package com.stuypulse.robot.subsystems.intake;
 
 import static edu.wpi.first.units.Units.*;
-import edu.wpi.first.units.measure.*;
 
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;
-
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.VoltageUnit;
+import edu.wpi.first.units.measure.*;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
@@ -61,20 +60,21 @@ public interface IntakeConstants {
             Voltage STEP_VOLTAGE = Volts.of(1);
 
             // sim
-            Angle MIN_ANGLE = Degrees.of(0);
+            Angle MIN_ANGLE = STOW_ANGLE;
 
-            Angle MAX_ANGLE = Degrees.of(-102.0);
+            Angle MAX_ANGLE = DEPLOY_ANGLE;
 
             double GEAR_RATIO = 60.0;
 
             Distance PIVOT_ARM_LENGTH = Meters.of(0.1439822);
 
             Mass PIVOT_ARM_MASS = Pounds.of(15); // very rough estimate
-            
+
             // mass in kg
             MomentOfInertia MOI =
                     KilogramSquareMeters.of(
-                            SingleJointedArmSim.estimateMOI(PIVOT_ARM_LENGTH.in(Meters), PIVOT_ARM_MASS.in(Kilograms)));
+                            SingleJointedArmSim.estimateMOI(
+                                    PIVOT_ARM_LENGTH.in(Meters), PIVOT_ARM_MASS.in(Kilograms)));
         }
 
         public interface Roller {
@@ -96,29 +96,26 @@ public interface IntakeConstants {
     }
 
     public interface IntakeSimulationSettings {
-        Transform3d PIVOT_OFFSET = new Transform3d(
-            0.2393388152,
-            0.0,
-            0.19685,
-            new Rotation3d(
-                Units.degreesToRadians(-40),
-                0,
-                Units.degreesToRadians(90)
-            )
-        );
+        Angle STOW_ANGLE = IntakeSettings.Pivot.DEPLOY_ANGLE.plus(Degrees.of(-142.71));
+
+        Transform3d PIVOT_OFFSET =
+                new Transform3d(
+                        0.31,
+                        0.0,
+                        0.23,
+                        new Rotation3d(
+                                Units.degreesToRadians(99.15),
+                                Units.degreesToRadians(0),
+                                Units.degreesToRadians(90)));
 
         double PIVOT_END_X = 0;
 
-        Transform3d HOPPER_OFFSET = new Transform3d(
-            -0.06,
-            0,
-            0.25,
-            new Rotation3d(
-                Units.degreesToRadians(90),
-                0,
-                Units.degreesToRadians(90)
-            )
-        );
+        Transform3d HOPPER_OFFSET =
+                new Transform3d(
+                        -0.06,
+                        0,
+                        0.25,
+                        new Rotation3d(Units.degreesToRadians(90), 0, Units.degreesToRadians(90)));
         double MIN_HOPPER_X = -0.12;
         double EXPANDED_HOPPER_X = 0.082;
         double EXPANDED_TOLERANCE = 0.03;
