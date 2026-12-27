@@ -10,7 +10,6 @@ import static edu.wpi.first.units.Units.Meters;
 
 import com.stuypulse.robot.Robot;
 import com.stuypulse.robot.subsystems.swerve.Swerve;
-import com.stuypulse.robot.util.vision.AprilTag;
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -85,6 +84,8 @@ public interface Field {
 
     AprilTagFieldLayout APRIL_TAG_LAYOUT =
             AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded);
+
+    public record AprilTag(int id, Pose3d location) {}
 
     /** APRILTAGS ** */
     enum NamedTags {

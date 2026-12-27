@@ -5,16 +5,17 @@
 /***************************************************************/
 package com.stuypulse.robot.subsystems.intake;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.KilogramSquareMeters;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 
 import com.stuypulse.robot.constants.Settings;
-import com.stuypulse.robot.util.simulation.RobotVisualizer;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.SystemSim;
-import com.stuypulse.robot.util.simulation.TalonFXSimulation.TalonFXSimulation;
+import com.stuypulse.robot.util.talonfx.sim.SystemSim;
+import com.stuypulse.robot.util.talonfx.sim.TalonFXSimulation;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 
@@ -30,16 +31,15 @@ public class IntakeIOSim extends IntakeIOBase {
                             DCMotor.getKrakenX60Foc(1),
                             IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO,
                             IntakeConstants.IntakeSettings.Pivot.PIVOT_ARM_LENGTH.in(Meters),
+                            IntakeConstants.IntakeSimulationSettings.STOW_ANGLE.in(Radians),
                             IntakeConstants.IntakeSettings.Pivot.MAX_ANGLE.in(Radians),
-                            IntakeConstants.IntakeSettings.Pivot.MIN_ANGLE.in(
-                                    Radians), // reversed because negative?
                             true,
                             IntakeConstants.IntakeSettings.Pivot.INITIAL_ANGLE.in(Radians)));
 
     private static TalonFXSimulation getPivotMotor(int id) {
         final TalonFXSimulation pivotMotor =
                 new TalonFXSimulation(
-                        id, IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO, pivotSim);
+                        id, -IntakeConstants.IntakeSettings.Pivot.GEAR_RATIO, pivotSim);
         return pivotMotor;
     }
 
@@ -82,7 +82,31 @@ public class IntakeIOSim extends IntakeIOBase {
         this.rollerMotorLeft = rollerMotorLeft;
         this.rollerMotorRight = rollerMotorRight;
 
+        pivotMotor.refresh();
+        pivotMotor.setPosition(IntakeConstants.IntakeSettings.Pivot.INITIAL_ANGLE);
         rollerMotorLeft.linkToReference(rollerMotorRight);
+    }
+
+    @Override
+    public void applyOutputs(IntakeIOOutputs outputs) {
+        Angle requestedPosition = outputs.pivot.position;
+        if (outputs.pivot.outputMode == IntakeIOPivotOutputMode.POSITION
+                && requestedPosition.isNear(
+                        IntakeConstants.IntakeSettings.Pivot.STOW_ANGLE, Degrees.of(0.01))) {
+            outputs.pivot.position = IntakeConstants.IntakeSimulationSettings.STOW_ANGLE;
+            try {
+                super.applyOutputs(outputs);
+            } finally {
+                outputs.pivot.position = requestedPosition;
+            }
+        } else {
+            super.applyOutputs(outputs);
+        }
+    }
+
+    @Override
+    public void seedPivotAngle(Angle angle) {
+        // Position is always correct in sim, so no need to seed.
     }
 
     @Override
@@ -93,9 +117,7 @@ public class IntakeIOSim extends IntakeIOBase {
         rollerMotorLeft.refresh();
         rollerMotorRight.refresh();
         super.updateInputs(inputs);
-
-        RobotVisualizer.getInstance()
-                .updateIntake(
-                        inputs.pivotMotorInputs.position, inputs.leftRollerMotorInputs.velocity);
+        inputs.limitSwitchHit =
+                pivotSim.getMechanismPosition().gte(IntakeConstants.IntakeSettings.Pivot.MAX_ANGLE);
     }
 }

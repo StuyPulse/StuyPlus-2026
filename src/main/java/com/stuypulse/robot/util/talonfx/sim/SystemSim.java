@@ -3,7 +3,7 @@
 /* Use of this source code is governed by an MIT-style license */
 /* that can be found in the repository LICENSE file.           */
 /***************************************************************/
-package com.stuypulse.robot.util.simulation.TalonFXSimulation;
+package com.stuypulse.robot.util.talonfx.sim;
 
 import static edu.wpi.first.units.Units.*;
 
@@ -20,9 +20,6 @@ import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
  *
  * <p>This interface defines the contract for a system simulation, which can be used to abstract the
  * behavior of all WPILib linear system sims in one interface.
- *
- * @see TalonFXSimulation
- * @author Faizaan (https://github.com/Faizaan-J)
  */
 public interface SystemSim<T> {
     /**
@@ -91,7 +88,7 @@ public interface SystemSim<T> {
 
     static SystemSim<FlywheelSim> of(FlywheelSim flywheelSim) {
         return new SystemSim<FlywheelSim>() {
-            private Angle position = Rotations.of(0);
+            private Angle position = Rotations.zero();
 
             @Override
             public void setInputVoltage(Voltage voltage) {

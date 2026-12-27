@@ -8,7 +8,7 @@ package com.stuypulse.robot.subsystems.shooter;
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.VelocityTorqueCurrentFOC;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
-import com.stuypulse.robot.util.logged.LoggedTalonFX.LoggedTalonFX;
+import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 
 public abstract class ShooterIOBase implements ShooterIO {
     private final LoggedTalonFX shooterMotorLeft;

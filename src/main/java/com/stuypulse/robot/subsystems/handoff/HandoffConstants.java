@@ -9,7 +9,7 @@ import static edu.wpi.first.units.Units.*;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.stuypulse.robot.constants.Motors.TalonFXConfig;
+import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;
 import edu.wpi.first.units.measure.Voltage;
 
 public interface HandoffConstants {
@@ -39,7 +39,7 @@ public interface HandoffConstants {
 
         TalonFXConfig HANDOFF_MOTOR_CONFIG =
                 new TalonFXConfig()
-                        .withStatorCurrentLimitAmps(80)
+                        .withStatorCurrentLimit(80)
                         .withNeutralMode(NeutralModeValue.Brake)
                         .withInvertedValue(InvertedValue.CounterClockwise_Positive)
                         .withSensorToMechanismRatio(HandoffConstants.HandoffSettings.GEAR_RATIO);

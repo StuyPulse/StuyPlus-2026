@@ -5,26 +5,17 @@
 /***************************************************************/
 package com.stuypulse.robot.subsystems.intake;
 
-import static edu.wpi.first.units.Units.Amps;
-import static edu.wpi.first.units.Units.Degrees;
-import static edu.wpi.first.units.Units.KilogramSquareMeters;
-import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.Second;
-import static edu.wpi.first.units.Units.Seconds;
-import static edu.wpi.first.units.Units.Volts;
+import static edu.wpi.first.units.Units.*;
 
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.stuypulse.robot.constants.Motors.TalonFXConfig;
+import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.VoltageUnit;
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.units.measure.Distance;
-import edu.wpi.first.units.measure.MomentOfInertia;
-import edu.wpi.first.units.measure.Time;
-import edu.wpi.first.units.measure.Velocity;
-import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.units.measure.*;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
@@ -69,18 +60,21 @@ public interface IntakeConstants {
             Voltage STEP_VOLTAGE = Volts.of(1);
 
             // sim
-            Angle MIN_ANGLE = Degrees.of(0);
+            Angle MIN_ANGLE = STOW_ANGLE;
 
-            Angle MAX_ANGLE = Degrees.of(-102.0);
+            Angle MAX_ANGLE = DEPLOY_ANGLE;
 
             double GEAR_RATIO = 60.0;
 
             Distance PIVOT_ARM_LENGTH = Meters.of(0.1439822);
 
+            Mass PIVOT_ARM_MASS = Pounds.of(15); // very rough estimate
+
             // mass in kg
             MomentOfInertia MOI =
                     KilogramSquareMeters.of(
-                            SingleJointedArmSim.estimateMOI(PIVOT_ARM_LENGTH.in(Meters), 1));
+                            SingleJointedArmSim.estimateMOI(
+                                    PIVOT_ARM_LENGTH.in(Meters), PIVOT_ARM_MASS.in(Kilograms)));
         }
 
         public interface Roller {
@@ -99,6 +93,32 @@ public interface IntakeConstants {
 
             double OUTTAKE_DUTY_CYCLE = -1;
         }
+    }
+
+    public interface IntakeSimulationSettings {
+        Angle STOW_ANGLE = IntakeSettings.Pivot.DEPLOY_ANGLE.plus(Degrees.of(-142.71));
+
+        Transform3d PIVOT_OFFSET =
+                new Transform3d(
+                        0.31,
+                        0.0,
+                        0.23,
+                        new Rotation3d(
+                                Units.degreesToRadians(99.15),
+                                Units.degreesToRadians(0),
+                                Units.degreesToRadians(90)));
+
+        double PIVOT_END_X = 0;
+
+        Transform3d HOPPER_OFFSET =
+                new Transform3d(
+                        -0.06,
+                        0,
+                        0.25,
+                        new Rotation3d(Units.degreesToRadians(90), 0, Units.degreesToRadians(90)));
+        double MIN_HOPPER_X = -0.12;
+        double EXPANDED_HOPPER_X = 0.082;
+        double EXPANDED_TOLERANCE = 0.03;
     }
 
     public interface IntakeGains {
@@ -142,8 +162,8 @@ public interface IntakeConstants {
     public interface IntakeMotorConfigs {
         TalonFXConfig PIVOT_CONFIG =
                 new TalonFXConfig()
-                        .withSupplyCurrentLimitAmps(30)
-                        .withStatorCurrentLimitAmps(40)
+                        .withSupplyCurrentLimit(30)
+                        .withStatorCurrentLimit(40)
                         .withInvertedValue( // not necessarily true, get inverted val
                                 InvertedValue.Clockwise_Positive)
                         .withNeutralMode(NeutralModeValue.Brake)
@@ -174,7 +194,7 @@ public interface IntakeConstants {
 
         TalonFXConfig LEFT_ROLLER_CONFIG = // TODO: apply later
                 new TalonFXConfig()
-                        .withStatorCurrentLimitAmps(50)
+                        .withStatorCurrentLimit(50)
                         .withInvertedValue( // not necessarily true, get inverted val
                                 InvertedValue.CounterClockwise_Positive)
                         .withNeutralMode(NeutralModeValue.Coast)
@@ -183,7 +203,7 @@ public interface IntakeConstants {
 
         TalonFXConfig RIGHT_ROLLER_CONFIG = // TODO: apply later
                 new TalonFXConfig()
-                        .withStatorCurrentLimitAmps(50)
+                        .withStatorCurrentLimit(50)
                         .withInvertedValue(InvertedValue.Clockwise_Positive)
                         .withNeutralMode(NeutralModeValue.Coast)
                         .withSensorToMechanismRatio(

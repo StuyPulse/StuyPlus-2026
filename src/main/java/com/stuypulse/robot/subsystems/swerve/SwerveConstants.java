@@ -23,21 +23,18 @@ public interface SwerveConstants {
 
         public interface Constraints {
 
-            double MAX_VELOCITY_M_PER_S = 4.3;
+            LinearVelocity MAX_VELOCITY = MetersPerSecond.of(4.3);
 
             // TODO: revert to 15.0
-            double MAX_ACCEL_M_PER_S_SQUARED = 20.0;
+            LinearAcceleration MAX_ACCEL = MetersPerSecondPerSecond.of(20.0);
 
-            double MAX_ANGULAR_VEL_RAD_PER_S = Units.degreesToRadians(400.0);
+            AngularVelocity MAX_ANGULAR_VEL = DegreesPerSecond.of(400.0);
 
-            double MAX_ANGULAR_ACCEL_RAD_PER_S = Units.degreesToRadians(900.0);
+            AngularAcceleration MAX_ANGULAR_ACCEL = DegreesPerSecondPerSecond.of(900.0);
 
             PathConstraints DEFAULT_CONSTRAINTS =
                     new PathConstraints(
-                            MAX_VELOCITY_M_PER_S,
-                            MAX_ACCEL_M_PER_S_SQUARED,
-                            MAX_ANGULAR_VEL_RAD_PER_S,
-                            MAX_ANGULAR_ACCEL_RAD_PER_S);
+                            MAX_VELOCITY, MAX_ACCEL, MAX_ANGULAR_VEL, MAX_ANGULAR_ACCEL);
         }
 
         public interface Alignment {

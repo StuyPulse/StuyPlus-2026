@@ -6,7 +6,7 @@
 package com.stuypulse.robot.subsystems.handoff;
 
 import com.ctre.phoenix6.controls.VoltageOut;
-import com.stuypulse.robot.util.logged.LoggedTalonFX.LoggedTalonFX;
+import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 
 public abstract class HandoffIOBase implements HandoffIO {
     private final LoggedTalonFX handoffMotor;

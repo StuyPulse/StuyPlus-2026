@@ -10,7 +10,7 @@ import static edu.wpi.first.units.Units.Volts;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.stuypulse.robot.constants.Motors.TalonFXConfig;
+import com.stuypulse.robot.util.talonfx.config.TalonFXConfig;
 import edu.wpi.first.units.measure.MomentOfInertia;
 import edu.wpi.first.units.measure.Voltage;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
@@ -38,7 +38,7 @@ public interface FeederConstants {
         // TODO: get values after motor pinion swap
         TalonFXConfig LEADER_CONFIG =
                 new TalonFXConfig()
-                        .withStatorCurrentLimitAmps(80)
+                        .withStatorCurrentLimit(80)
                         .withNeutralMode(NeutralModeValue.Coast)
                         .withInvertedValue(InvertedValue.Clockwise_Positive)
                         .withSensorToMechanismRatio(FeederConstants.FeederSettings.GEAR_RATIO);
